@@ -2,40 +2,41 @@
 **Veranstaltungsmanagementsoftware für akademische Personalentwicklung**  
 **Projekt:** Entwicklung einer webbasierten Veranstaltungsmanagementsoftware  
 **Auftraggeber:** Bergische Universität Wuppertal, Andre Urban  
-**Datum:** 2025-11-03  
-**Version:** 0.1  
 
-## 1. Einleitung
+| Version | Autor    | Datum      | Kommentar                                                  |
+|---------|----------|------------|------------------------------------------------------------|
+| 0.1     | Stachura | 2025-10-28 | Erste Version                                              |
+| 0.2     | Stachura | 2025-10-29 | Konsolidierung mit Lastenheft, Ergänzung fehlender Details |
+| 0.3     | Wallrodt | 2025-11-04 | Übertragung nach Markdown                                  |
 
-### 1.1 Projektbeschreibung
+# 1 Einleitung
+## 1.1 Projektbeschreibung
 Die zu entwickelnde Software dient der Organisation, Durchführung und dem Monitoring von Workshops und
 Zertifikatskursen im Rahmen der akademischen Personalentwicklung an der Bergischen Universität Wuppertal. Das
 System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials für verschiedene Zielgruppen.
 
-### 1.2 Zielsetzung
+## 1.2 Zielsetzung
 * Optimierung der Veranstaltungsorganisation und -durchführung
 * Systematische Verwaltung von Teilnehmerportfolios
 * Integration und Verwaltung von Microcredentials
 * Umfassendes Monitoring und Reporting
 * Verbesserung der Kompetenzentwicklung der Zielgruppen
 
-### 1.3 Zielgruppen
+## 1.3 Zielgruppen
 * Studentische Tutor*innen
 * Wissenschaftliche Mitarbeitende
 * Professor*innen
 * Mitarbeitende externer Universitäten
 
-## 2. Systemarchitektur und technische Rahmenbedingungen
-
-### 2.1 Plattform
+# 2 Systemarchitektur und technische Rahmenbedingungen
+## 2.1 Plattform
 * **Art:** Webbasierte Anwendung
 * **Design:** Responsive Design für Desktop und mobile Endgeräte
 * **Hosting:** Zunächst Lokale Testversion, später auf Universitätsserver
 * **Architektur:** Modularer Aufbau für zukünftige Erweiterbarkeit
 
-### 2.2 Technische Anforderungen
-
-#### 2.2.1 Sicherheit
+## 2.2 Technische Anforderungen
+### 2.2.1 Sicherheit
 * Verschlüsselte Datenübertragung (TLS 1.3)
 * DSGVO-konforme Datenspeicherung und -verarbeitung
 * Implementierung eines Rechte- und Rollensystems
@@ -45,1122 +46,799 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Session-Management mit Timeout
 * Brute-Force-Schutz
 
-**2.2.2 Performance**
+### 2.2.2 Performance
+* Optimierung für parallele Nutzung durch mehrere hundert User
+* Ladezeiten unter 3 Sekunden für Standardseiten
+* Datenbankoptimierung für schnelle Abfragen
+* Caching-Mechanismen für häufig abgerufene Daten
 
-```
-Optimierung für parallele Nutzung durch mehrere hundert User
-Ladezeiten unter 3 Sekunden für Standardseiten
-Datenbankoptimierung für schnelle Abfragen
-Caching-Mechanismen für häufig abgerufene Daten
-```
-**2.2.3 Kompatibilität**
+### 2.2.3 Kompatibilität
+* Browserunabhängige Funktionalität (Chrome, Firefox, Safari, Edge)
+* Responsive Design für Tablets und Smartphones
+* Barrierefreiheit nach WCAG 2.1 Level AA
 
-```
-Browserunabhängige Funktionalität (Chrome, Firefox, Safari, Edge)
-Responsive Design für Tablets und Smartphones
-Barrierefreiheit nach WCAG 2.1 Level AA
-```
-### 2.3 Systemintegrationen
+## 2.3 Systemintegrationen
+### 2.3.1 Shibboleth Single Sign-On
+* Implementierung des Shibboleth-Protokolls (SAML 2.0) nach Universitätsrichtlinien
+* Authentifizierung über universitäre Zugangsdaten
+* Automatische Profilerstellung beim ersten Login
+* Rollenbasierte Zuordnung basierend auf Shibboleth-Metadaten
+* Automatische Synchronisation von Nutzerdaten
+* DSGVO-konforme Datenminimierung
 
-**2.3.1 Shibboleth Single Sign-On (Pflicht)**
-
-```
-Implementierung des Shibboleth-Protokolls (SAML 2.0) nach Universitätsrichtlinien
-Authentifizierung über universitäre Zugangsdaten
-Automatische Profilerstellung beim ersten Login
-Rollenbasierte Zuordnung basierend auf Shibboleth-Metadaten
-Automatische Synchronisation von Nutzerdaten
-DSGVO-konforme Datenminimierung
-```
 **Zu übertragende Metadaten:**
+* Name, Vorname
+* E-Mail-Adresse
+* Fakultät/Einrichtungszugehörigkeit
+* Nutzerrolle (Student, Mitarbeiter, Professor)
 
-```
-Name, Vorname
-E-Mail-Adresse
-Fakultät/Einrichtungszugehörigkeit
-Nutzerrolle (Student, Mitarbeiter, Professor)
-```
-**2.3.2 Zoom-API Integration**
+### 2.3.2 Zoom-API Integration
+* OAuth 2.0 Authentifizierung
+* Automatische Erstellung von Zoom-Meetings für Online-Workshops
+* Versand von Zoom-Links an Teilnehmende
+* Synchronisation von Meeting-Daten
+* Webhook für Meeting-Events
 
-```
-OAuth 2.0 Authentifizierung
-Automatische Erstellung von Zoom-Meetings für Online-Workshops
-Versand von Zoom-Links an Teilnehmende
-Synchronisation von Meeting-Daten
-Webhook für Meeting-Events
-```
-**2.3.3 Raumplanungssystem**
+### 2.3.3 Raumplanungssystem
+* [Zu klären: Welches Raumplanungssystem wird verwendet?]
+* Verfügbarkeitsabgleich von Räumen
+* Automatische Raumbuchung
+* RESTful API oder Webservice-Integration
 
-```
-[Zu klären: Welches Raumplanungssystem wird verwendet?]
-Verfügbarkeitsabgleich von Räumen
-Automatische Raumbuchung
-RESTful API oder Webservice-Integration
-```
-## 3. Funktionale Anforderungen
-
-### 3.1 Workshopplanung und -verwaltung
-
-**3.1.1 Workshop anlegen (Administrator)**
-
-
+# 3 Funktionale Anforderungen
+## 3.1 Workshopplanung und -verwaltung
+### 3.1.1 Workshop anlegen (Administrator)
 **Eingabefelder:**
+* Wochentag und Datum (Pflichtfeld)
+* Uhrzeit (Start- und Endzeit)
+* Format (Dropdown: Präsenz, Online via Zoom, Hybrid)
+* Raum (bei Präsenz/Hybrid mit Verfügbarkeitscheck)
+* Workshoptitel (Pflichtfeld, max. 200 Zeichen)
+* Name der Trainer*innen (Mehrfachauswahl möglich)
+* Anrechenbare Arbeitseinheiten (AE, numerisch, 1 AE = 45 Min.)
+* Ausführliche Workshopbeschreibung (Rich-Text-Editor)
+* Drei zentrale Lernziele (Textfelder)
+* Mindestteilnehmendenzahl (numerisch)
+* Höchstteilnehmendenzahl (numerisch)
+* Eingesetzte Methoden (Mehrfachauswahl/Tags)
+* Strukturierung Lernphasen (synchron/asynchron, Checkboxen)
+* Verantwortlicher Anmeldungslink (falls extern)
+* Verknüpfung mit Microcredentials (Mehrfachauswahl)
+* Verknüpfung mit Zertifikatsprogrammen (Mehrfachauswahl)
 
-```
-Wochentag und Datum (Pflichtfeld)
-Uhrzeit (Start- und Endzeit)
-Format (Dropdown: Präsenz, Online via Zoom, Hybrid)
-Raum (bei Präsenz/Hybrid mit Verfügbarkeitscheck)
-Workshoptitel (Pflichtfeld, max. 200 Zeichen)
-Name der Trainer*innen (Mehrfachauswahl möglich)
-Anrechenbare Arbeitseinheiten (AE, numerisch, 1 AE = 45 Min.)
-Ausführliche Workshopbeschreibung (Rich-Text-Editor)
-Drei zentrale Lernziele (Textfelder)
-Mindestteilnehmendenzahl (numerisch)
-Höchstteilnehmendenzahl (numerisch)
-Eingesetzte Methoden (Mehrfachauswahl/Tags)
-Strukturierung Lernphasen (synchron/asynchron, Checkboxen)
-Verantwortlicher Anmeldungslink (falls extern)
-Verknüpfung mit Microcredentials (Mehrfachauswahl)
-Verknüpfung mit Zertifikatsprogrammen (Mehrfachauswahl)
-```
 **Funktionen:**
+* Speichern als Entwurf
+* Veröffentlichen
+* Kopieren bestehender Workshops
+* Serienworkshops anlegen
+* Vorlagen für wiederkehrende Workshops
 
-```
-Speichern als Entwurf
-Veröffentlichen
-Kopieren bestehender Workshops
-Serienworkshops anlegen
-Vorlagen für wiederkehrende Workshops
-```
 **Validierung:**
+* Prüfung auf Raum- und Trainer*innen-Konflikte
+* Warnung bei unrealistischen Teilnehmendenzahlen
+* Vollständigkeitsprüfung vor Veröffentlichung
 
-```
-Prüfung auf Raum- und Trainer*innen-Konflikte
-Warnung bei unrealistischen Teilnehmendenzahlen
-Vollständigkeitsprüfung vor Veröffentlichung
-```
-**3.1.2 Workshopkalender (alle Nutzer)**
-
+### 3.1.2 Workshopkalender (alle Nutzer)
 **Ansichten:**
+* Monatsansicht
+* Wochenansicht
+* Listenansicht
+*Jahresübersicht
 
-```
-Monatsansicht
-Wochenansicht
-Listenansicht
-Jahresübersicht
-```
 **Filteroptionen:**
+* Nach Themenfeld/Kategorie
+* Nach Zielgruppe
+* Nach Format (Präsenz/Online/Hybrid)
+* Nach Trainer*in
+* Nach verfügbaren Plätzen
+* Nach Datum/Zeitraum
+* Nach Zertifikatsprogramm
+* Nach Microcredentials
 
-```
-Nach Themenfeld/Kategorie
-Nach Zielgruppe
-Nach Format (Präsenz/Online/Hybrid)
-Nach Trainer*in
-Nach verfügbaren Plätzen
-Nach Datum/Zeitraum
-Nach Zertifikatsprogramm
-Nach Microcredentials
-```
 **Funktionen:**
+* Farbcodierung nach Kategorie/Status
+* Export als iCal
+* Merkzettel-Funktion
+* Teilen-Funktion
 
-```
-Farbcodierung nach Kategorie/Status
-Export als iCal
-Merkzettel-Funktion
-Teilen-Funktion
-```
-
-**3.1.3 Workshop-Buchung (Teilnehmende)**
-
+### 3.1.3 Workshop-Buchung (Teilnehmende)
 **Buchungsprozess:**
-
 1. Workshop auswählen (Button "Jetzt buchen")
 2. Anmeldemaske mit folgenden Feldern:
-    Titel (Dropdown: Herr/Frau/Divers)
-    Name (automatisch aus Shibboleth übernommen, editierbar)
-    Vorname (automatisch aus Shibboleth übernommen, editierbar)
-    E-Mail (automatisch aus Shibboleth übernommen)
-    Einrichtung/Fakultät (automatisch aus Shibboleth übernommen, editierbar)
-    Angestrebtes Zertifikat (Dropdown mit "Keines" als Option)
-    Einverständnis Vorgesetzte*r (Checkbox, Pflichtfeld)
-    Zustimmung Datenschutzerklärung (Checkbox mit Link, Pflichtfeld)
-    Bemerkungen/besondere Bedürfnisse (optionales Textfeld)
+   * Titel (Dropdown: Herr/Frau/Divers)
+   * Name (automatisch aus Shibboleth übernommen, editierbar)
+   * Vorname (automatisch aus Shibboleth übernommen, editierbar)
+   * E-Mail (automatisch aus Shibboleth übernommen)
+   * Einrichtung/Fakultät (automatisch aus Shibboleth übernommen, editierbar)
+   * Angestrebtes Zertifikat (Dropdown mit "Keines" als Option)
+   * Einverständnis Vorgesetzte*r (Checkbox, Pflichtfeld)
+   * Zustimmung Datenschutzerklärung (Checkbox mit Link, Pflichtfeld)
+   * Bemerkungen/besondere Bedürfnisse (optionales Textfeld)
 
 **Nach Buchung:**
+* Automatische Bestätigungs-E-Mail mit:
+  * Workshop-Details
+  * Zoom-Link (bei Online-Workshops)
+  * Raumangabe (bei Präsenz)
+  * iCal-Anhang
+  * Stornierungslink
+  * Eintrag im persönlichen Portfolio
+  * Warteliste bei ausgebuchten Workshops
 
-```
-Automatische Bestätigungs-E-Mail mit:
-Workshop-Details
-Zoom-Link (bei Online-Workshops)
-Raumangabe (bei Präsenz)
-iCal-Anhang
-Stornierungslink
-Eintrag im persönlichen Portfolio
-Warteliste bei ausgebuchten Workshops
-```
 **Stornierungsfunktion:**
+* Selbstständige Stornierung bis X Tage vor Veranstaltung [Zu definieren]
+* Automatische Nachrückmeldung bei Warteliste
+* E-Mail-Benachrichtigung bei Stornierung
 
-```
-Selbstständige Stornierung bis X Tage vor Veranstaltung [Zu definieren]
-Automatische Nachrückmeldung bei Warteliste
-E-Mail-Benachrichtigung bei Stornierung
-```
-**3.1.4 Teilnehmendenverwaltung (Administrator)**
-
+### 3.1.4 Teilnehmendenverwaltung (Administrator)
 **Funktionen:**
+* Übersicht aller Anmeldungen pro Workshop
+* Teilnehmendenliste mit Exportfunktion (Excel, PDF)
+* Manuelles Hinzufügen/Entfernen von Teilnehmenden
+* Anwesenheitsliste (Checkbox pro Teilnehmer*in)
+* Wartelisten-Verwaltung
+* Massenmails an Teilnehmende
+* Notizen zu einzelnen Teilnehmenden
 
-```
-Übersicht aller Anmeldungen pro Workshop
-Teilnehmendenliste mit Exportfunktion (Excel, PDF)
-Manuelles Hinzufügen/Entfernen von Teilnehmenden
-Anwesenheitsliste (Checkbox pro Teilnehmer*in)
-Wartelisten-Verwaltung
-Massenmails an Teilnehmende
-Notizen zu einzelnen Teilnehmenden
-```
 **Status-Management:**
-
-```
 Angemeldet
 Teilgenommen
 Nicht teilgenommen (mit Grund)
 Storniert
 Warteliste
-```
-### 3.2 Teilnehmendenportfolio
 
-**3.2.1 Persönliches Dashboard**
-
+## 3.2 Teilnehmendenportfolio
+### 3.2.1 Persönliches Dashboard
 **Übersichtsbereich:**
+* Begrüßung mit Namen
+* Nächste gebuchte Workshops (Countdown)
+* Zertifikatsfortschritt (Progressbar)
+* Anzahl absolvierter AE
+* Erworbene Microcredentials (Badge-Anzeige)
 
-
-```
-Begrüßung mit Namen
-Nächste gebuchte Workshops (Countdown)
-Zertifikatsfortschritt (Progressbar)
-Anzahl absolvierter AE
-Erworbene Microcredentials (Badge-Anzeige)
-```
-**3.2.2 Meine Workshops**
-
+### 3.2.2 Meine Workshops
 **Bereiche:**
+* Gebuchte Workshops (zukünftig)
+* Absolvierte Workshops (mit Teilnahmebescheinigung)
+* Archivierte Workshops
 
-```
-Gebuchte Workshops (zukünftig)
-Absolvierte Workshops (mit Teilnahmebescheinigung)
-Archivierte Workshops
-```
 **Funktionen pro Workshop:**
+* Details anzeigen
+* Teilnahmebescheinigung herunterladen (PDF)
+* Notizen hinzufügen/bearbeiten
+* Workshop bewerten (nach Teilnahme)
+* Zum Kalender hinzufügen
 
-```
-Details anzeigen
-Teilnahmebescheinigung herunterladen (PDF)
-Notizen hinzufügen/bearbeiten
-Workshop bewerten (nach Teilnahme)
-Zum Kalender hinzufügen
-```
-**3.2.3 Zertifikatsfortschritt**
-
+### 3.2.3 Zertifikatsfortschritt
 **Anzeige:**
+* Übersicht aller verfügbaren Zertifikate
+* Aktuell verfolgtes Zertifikat (Detailansicht)
+* Absolvierte AE vs. benötigte AE
+* Erfüllte und offene Pflichtmodule
+* Wahlmodule und deren Status
+* Zeitlicher Fortschritt (Zeitleiste)
 
-```
-Übersicht aller verfügbaren Zertifikate
-Aktuell verfolgtes Zertifikat (Detailansicht)
-Absolvierte AE vs. benötigte AE
-Erfüllte und offene Pflichtmodule
-Wahlmodule und deren Status
-Zeitlicher Fortschritt (Zeitleiste)
-```
 **Funktionen:**
+* Zertifikat auswählen/ändern
+* Empfohlene Workshops zur Vervollständigung
+* Geschätzte Dauer bis Abschluss
+* Zertifikat-PDF nach Abschluss herunterladen
 
-```
-Zertifikat auswählen/ändern
-Empfohlene Workshops zur Vervollständigung
-Geschätzte Dauer bis Abschluss
-Zertifikat-PDF nach Abschluss herunterladen
-```
-**3.2.4 Microcredentials**
-
+### 3.2.4 Microcredentials
 **Übersicht:**
+* Erworbene Microcredentials (mit Badge)
+* In Bearbeitung befindliche Microcredentials
+* Verfügbare Microcredentials
 
-```
-Erworbene Microcredentials (mit Badge)
-In Bearbeitung befindliche Microcredentials
-Verfügbare Microcredentials
-```
 **Funktionen:**
+* Details zu jedem Microcredential
+* Nachweis herunterladen
+* Verknüpfte Workshops anzeigen
 
-```
-Details zu jedem Microcredential
-Nachweis herunterladen
-Verknüpfte Workshops anzeigen
-```
-**3.2.5 Dokumente und Nachweise**
-
+### 3.2.5 Dokumente und Nachweise
 **Downloadbereich:**
+* Alle Teilnahmebescheinigungen
+* Zertifikate
+* Microcredential-Nachweise
+* Kompetenzberichte
+* Sammelübersicht (alle Leistungen als PDF)
 
-```
-Alle Teilnahmebescheinigungen
-```
-
-```
-Zertifikate
-Microcredential-Nachweise
-Kompetenzberichte
-Sammelübersicht (alle Leistungen als PDF)
-```
-### 3.3 Verwaltung von Microcredentials
-
-**3.3.1 Microcredential-Erstellung (Administrator)**
-
+## 3.3 Verwaltung von Microcredentials
+### 3.3.1 Microcredential-Erstellung (Administrator)
 **Eingabefelder:**
+* Bezeichnung (Pflichtfeld)
+* Beschreibung
+* Kategorie/Kompetenzbereich
+* Erforderliche Workshops (Mehrfachauswahl)
+* Alternative Nachweismöglichkeiten
+* Badge-Design (Upload)
+* Gültigkeitsdauer (optional)
 
-```
-Bezeichnung (Pflichtfeld)
-Beschreibung
-Kategorie/Kompetenzbereich
-Erforderliche Workshops (Mehrfachauswahl)
-Alternative Nachweismöglichkeiten
-Badge-Design (Upload)
-Gültigkeitsdauer (optional)
-```
 **Funktionen:**
+* Verknüpfung mit Workshops
+* Verknüpfung mit Zertifikatsprogrammen
+* Veröffentlichen/Archivieren
+* Stapelbearbeitung
 
-```
-Verknüpfung mit Workshops
-Verknüpfung mit Zertifikatsprogrammen
-Veröffentlichen/Archivieren
-Stapelbearbeitung
-```
-**3.3.2 Vergabe von Microcredentials**
-
+### 3.3.2 Vergabe von Microcredentials
 **Automatische Vergabe:**
+* Nach Abschluss definierter Workshops
+* Bei Erreichen von AE-Schwellwerten
+* Nach bestandener Prüfung/Evaluation
 
-```
-Nach Abschluss definierter Workshops
-Bei Erreichen von AE-Schwellwerten
-Nach bestandener Prüfung/Evaluation
-```
 **Manuelle Vergabe:**
+* Durch Administrator
+* Nach Prüfung externer Nachweise
+* Mit Begründungsfeld
 
-```
-Durch Administrator
-Nach Prüfung externer Nachweise
-Mit Begründungsfeld
-```
-**3.3.3 Microcredential-Tracking**
-
+### 3.3.3 Microcredential-Tracking
 **Statistiken:**
+* Anzahl vergebener Microcredentials
+* Beliebteste Microcredentials
+* Verteilung nach Zielgruppen
+* Zeitlicher Verlauf
 
-```
-Anzahl vergebener Microcredentials
-Beliebteste Microcredentials
-Verteilung nach Zielgruppen
-Zeitlicher Verlauf
-```
-### 3.4 Reporting und Monitoring
-
-**3.4.1 Teilnehmendenstatistiken**
-
+## 3.4 Reporting und Monitoring
+### 3.4.1 Teilnehmendenstatistiken
 **Auswertungen:**
+* Teilnehmendenzahlen pro Workshop
+* Aufschlüsselung nach Zielgruppen
+* Verteilung nach Fakultäten/Einrichtungen
+* Teilnahmequoten (Anmeldung vs. tatsächliche Teilnahme)
+* No-Show-Rate mit Gründen
+* Durchschnittliche Bewertungen
 
-```
-Teilnehmendenzahlen pro Workshop
-Aufschlüsselung nach Zielgruppen
-Verteilung nach Fakultäten/Einrichtungen
-```
-
-```
-Teilnahmequoten (Anmeldung vs. tatsächliche Teilnahme)
-No-Show-Rate mit Gründen
-Durchschnittliche Bewertungen
-```
 **Filteroptionen:**
+* Zeitraum (Monat, Semester, Jahr, Custom)
+* Zielgruppe
+* Fakultät/Einrichtung
+* Format (Präsenz/Online/Hybrid)
+* Trainer*in
+* Zertifikatsprogramm
 
-```
-Zeitraum (Monat, Semester, Jahr, Custom)
-Zielgruppe
-Fakultät/Einrichtung
-Format (Präsenz/Online/Hybrid)
-Trainer*in
-Zertifikatsprogramm
-```
-**3.4.2 Workshop-Reporting**
-
+### 3.4.2 Workshop-Reporting
 **Kennzahlen:**
+* Gesamtzahl durchgeführter Workshops
+* Kategorisierung nach Themenfeldern
+* Durchschnittliche Teilnehmendenzahl
+* Auslastungsquoten (Min/Max vs. tatsächlich)
+* Stornierungsquoten
+* Bewertungsdurchschnitt
 
-```
-Gesamtzahl durchgeführter Workshops
-Kategorisierung nach Themenfeldern
-Durchschnittliche Teilnehmendenzahl
-Auslastungsquoten (Min/Max vs. tatsächlich)
-Stornierungsquoten
-Bewertungsdurchschnitt
-```
 **Visualisierungen:**
+* Diagramme (Balken, Linien, Torten)
+* Heatmaps nach Wochentag/Uhrzeit
+* Trendanalysen
 
-```
-Diagramme (Balken, Linien, Torten)
-Heatmaps nach Wochentag/Uhrzeit
-Trendanalysen
-```
-**3.4.3 Zertifikats-Monitoring**
-
+### 3.4.3 Zertifikats-Monitoring
 **Übersichten:**
+* Aktive Teilnehmende pro Zertifikat
+* Abschlussquoten
+* Durchschnittliche Dauer bis Abschluss
+* Verteilung nach Zielgruppen
+* Beliebte vs. wenig genutzte Zertifikate
 
-```
-Aktive Teilnehmende pro Zertifikat
-Abschlussquoten
-Durchschnittliche Dauer bis Abschluss
-Verteilung nach Zielgruppen
-Beliebte vs. wenig genutzte Zertifikate
-```
 **Detailansichten pro Zertifikat:**
+* Liste aller Teilnehmenden mit Status
+* Fortschrittsverteilung
+* Kritische Teilnehmende (lange Inaktivität)
 
-```
-Liste aller Teilnehmenden mit Status
-Fortschrittsverteilung
-Kritische Teilnehmende (lange Inaktivität)
-```
-**3.4.4 Datenexport**
-
+### 3.4.4 Datenexport
 **Formate:**
+* Excel (.xlsx)
+* CSV
+* PDF (formatierte Berichte)
+* JSON (für Drittsysteme)
 
-```
-Excel (.xlsx)
-CSV
-PDF (formatierte Berichte)
-JSON (für Drittsysteme)
-```
 **Vordefinierte Berichte:**
+* Jahresbericht
+* Semesterbericht
+* Fakultätsbericht
+* Zertifikatsbericht
+* Trainer*innen-Bericht
 
-```
-Jahresbericht
-Semesterbericht
-```
-
-```
-Fakultätsbericht
-Zertifikatsbericht
-Trainer*innen-Bericht
-```
 **Custom Reports:**
+* Individuell konfigurierbare Berichte
+* Speichern von Report-Templates
+* Automatischer Versand (geplante Reports)
 
-```
-Individuell konfigurierbare Berichte
-Speichern von Report-Templates
-Automatischer Versand (geplante Reports)
-```
-**3.4.5 Dashboards**
-
+### 3.4.5 Dashboards
 **Administrator-Dashboard:**
+* Übersicht aller wichtigen KPIs
+* Aktuelle Workshops und Buchungen
+* Warnungen (Unterauslastung, Überbuchungen)
+* Neueste Feedbacks
+* System-Benachrichtigungen
 
-```
-Übersicht aller wichtigen KPIs
-Aktuelle Workshops und Buchungen
-Warnungen (Unterauslastung, Überbuchungen)
-Neueste Feedbacks
-System-Benachrichtigungen
-```
 **Zertifikatskoordinator*innen-Dashboard:**
+* Teilnehmende des eigenen Zertifikats
+* Fortschrittsübersicht
+* Anstehende Workshops
+* Statistiken des eigenen Programms
 
-```
-Teilnehmende des eigenen Zertifikats
-Fortschrittsübersicht
-Anstehende Workshops
-Statistiken des eigenen Programms
-```
 **Trainer*innen-Dashboard:**
+* Eigene Workshops
+* Teilnehmendenlisten
+* Bewertungen und Feedback
+* Anstehende Termine
 
-```
-Eigene Workshops
-Teilnehmendenlisten
-Bewertungen und Feedback
-Anstehende Termine
-```
-### 3.5 Feedback- und Evaluationssystem
-
-**3.5.1 Workshop-Evaluation**
-
+## 3.5 Feedback- und Evaluationssystem
+### 3.5.1 Workshop-Evaluation
 **Zeitpunkt:**
+* Automatische E-Mail nach Workshop-Ende
+* Erinnerung nach X Tagen bei fehlender Evaluation [Zu definieren]
+* Optional: Pre-Workshop-Survey
 
-```
-Automatische E-Mail nach Workshop-Ende
-Erinnerung nach X Tagen bei fehlender Evaluation [Zu definieren]
-Optional: Pre-Workshop-Survey
-```
 **Fragebogen - Standardfragen (Skala 1-5):**
+* Gesamtzufriedenheit
+* Erreichung der Lernziele
+* Qualität der Inhalte
+* Kompetenz der Trainer*in
+* Organisation
+* Praxisrelevanz
 
-```
-Gesamtzufriedenheit
-Erreichung der Lernziele
-Qualität der Inhalte
-Kompetenz der Trainer*in
-Organisation
-Praxisrelevanz
-```
 **Freitextfelder:**
-
-```
-Was hat Ihnen besonders gefallen?
-Verbesserungsvorschläge
-Kompetenzzuwachs (Selbsteinschätzung)
-Workshop-spezifische Zusatzfragen (optional)
-```
+* Was hat Ihnen besonders gefallen?
+* Verbesserungsvorschläge
+* Kompetenzzuwachs (Selbsteinschätzung)
+* Workshop-spezifische Zusatzfragen (optional)
 
 **Auswertung:**
+* Automatische Zusammenfassung
+* Anzeige für Trainer*innen und Administratoren
+* Anonymisierung bei Freitextantworten (optional)
 
-```
-Automatische Zusammenfassung
-Anzeige für Trainer*innen und Administratoren
-Anonymisierung bei Freitextantworten (optional)
-```
-**3.5.2 Kompetenzbasierte Selbsteinschätzung**
-
+### 3.5.2 Kompetenzbasierte Selbsteinschätzung
 **Pre-Post-Vergleich:**
+* Selbsteinschätzung vor Workshop (optional)
+* Selbsteinschätzung nach Workshop
+* Visualisierung des Kompetenzzuwachses
 
-```
-Selbsteinschätzung vor Workshop (optional)
-Selbsteinschätzung nach Workshop
-Visualisierung des Kompetenzzuwachses
-```
 **Kompetenzskala:**
+* 1 = Keine Kenntnisse
+* 2 = Grundkenntnisse
+* 3 = Fortgeschritten
+* 4 = Kompetent
+* 5 = Expert*in
 
-```
-1 = Keine Kenntnisse
-2 = Grundkenntnisse
-3 = Fortgeschritten
-4 = Kompetent
-5 = Expert*in
-```
-## 4. Zusatzfunktionen (optional, priorisiert)
+# 4 Zusatzfunktionen (optional, priorisiert)
+## 4.1 Priorität A (Wünschenswert für Phase 1)
+### 4.1.1 Kompetenzframework-Integration
+* Definition von Kompetenzbereichen (z.B. DigCompEdu)
+* Mapping von Workshops zu Kompetenzen
+* Visualisierung des Kompetenzprofils (Kompetenzrad)
+* Aggregierte Kompetenzanalysen
 
-### 4.1 Priorität A (Wünschenswert für Phase 1)
+### 4.1.2 Personalisierte Entwicklungspläne
+* Definition persönlicher Entwicklungsziele
+* Workshop-Empfehlungen basierend auf Zielen
+* Zeitplanung zur Zielerreichung
+* Meilensteine und Erinnerungen
 
-**4.1.1 Kompetenzframework-Integration**
+### 4.1.3 Wartelisten-Management
+* Automatische Warteschlange
+* Benachrichtigung bei freiem Platz
+* Priorisierung nach Anmeldezeitpunkt
+* Manuelle Platzvergabe durch Admin
 
-```
-Definition von Kompetenzbereichen (z.B. DigCompEdu)
-Mapping von Workshops zu Kompetenzen
-Visualisierung des Kompetenzprofils (Kompetenzrad)
-Aggregierte Kompetenzanalysen
-```
-**4.1.2 Personalisierte Entwicklungspläne**
+## 4.2 Priorität B (Phase 2)
+### 4.2.1 Gamification-Elemente
+* Badge-System für Achievements
+* Fortschrittsbalken und Level
+* Motivations-Notifications
 
-```
-Definition persönlicher Entwicklungsziele
-Workshop-Empfehlungen basierend auf Zielen
-Zeitplanung zur Zielerreichung
-Meilensteine und Erinnerungen
-```
-**4.1.3 Wartelisten-Management**
+### 4.2.2 Interaktive Visualisierungen
+* Kompetenzrad mit Drill-Down
+* Zeitleisten des Lernfortschritts
+* Interaktive Dashboards
 
-```
-Automatische Warteschlange
-Benachrichtigung bei freiem Platz
-Priorisierung nach Anmeldezeitpunkt
-Manuelle Platzvergabe durch Admin
-```
-### 4.2 Priorität B (Phase 2)
+### 4.2.3 Peer-Feedback
+* Feedback von Kolleg*innen einholen
+* Gruppenbewertungen
 
-**4.2.1 Gamification-Elemente**
+## 4.3 Priorität C (Langfristig/Phase 3)
+### 4.3.1 LMS-Integration
+* Anbindung an Moodle/ILIAS
+* Synchronisation von Kursmaterialien
+* Single Sign-On übergreifend
 
-```
-Badge-System für Achievements
-Fortschrittsbalken und Level
-Motivations-Notifications
-```
+### 4.3.2 OER-Bibliothek
+* Zugriff auf Open Educational Resources
+* Verlinkung mit Workshops
+* Empfehlungen für Selbstlernphasen
 
-**4.2.2 Interaktive Visualisierungen**
+### 4.3.3 Alumni-Netzwerk
+* Absolventen-Bereich
+* Networking-Funktionen
+* Langzeit-Tracking der Karriereentwicklung
 
-```
-Kompetenzrad mit Drill-Down
-Zeitleisten des Lernfortschritts
-Interaktive Dashboards
-```
-**4.2.3 Peer-Feedback**
-
-```
-Feedback von Kolleg*innen einholen
-Gruppenbewertungen
-```
-### 4.3 Priorität C (Langfristig/Phase 3)
-
-**4.3.1 LMS-Integration**
-
-```
-Anbindung an Moodle/ILIAS
-Synchronisation von Kursmaterialien
-Single Sign-On übergreifend
-```
-**4.3.2 OER-Bibliothek**
-
-```
-Zugriff auf Open Educational Resources
-Verlinkung mit Workshops
-Empfehlungen für Selbstlernphasen
-```
-**4.3.3 Alumni-Netzwerk**
-
-```
-Absolventen-Bereich
-Networking-Funktionen
-Langzeit-Tracking der Karriereentwicklung
-```
-## 5. Benutzerrollen und Berechtigungen
-
-### 5.1 Rollenkonzept
-
-**5.1.1 Superadministrator**
-
+# 5 Benutzerrollen und Berechtigungen
+## 5.1 Rollenkonzept
+### 5.1.1 Superadministrator
 **Berechtigungen:**
+* Alle Systemfunktionen
+* Nutzerverwaltung
+* Rollenvergabe
+* Systemkonfiguration
+* Datenbankzugriff (lesend)
 
-```
-Alle Systemfunktionen
-Nutzerverwaltung
-Rollenvergabe
-Systemkonfiguration
-Datenbankzugriff (lesend)
-```
-**5.1.2 Administrator**
-
+### 5.1.2 Administrator
 **Berechtigungen:**
+* Workshop-Verwaltung (alle)
+* Teilnehmenden-Verwaltung
+* Reporting (alle Daten)
+* Zertifikatsprogramm-Verwaltung
+* Microcredential-Verwaltung
+* Massen-E-Mails
 
-```
-Workshop-Verwaltung (alle)
-Teilnehmenden-Verwaltung
-Reporting (alle Daten)
-Zertifikatsprogramm-Verwaltung
-Microcredential-Verwaltung
-Massen-E-Mails
-```
-
-**5.1.3 Zertifikatskoordinator*in**
-
+### 5.1.3 Zertifikatskoordinator*in
 **Berechtigungen:**
+* Workshop-Verwaltung (eigenes Zertifikat)
+* Teilnehmenden-Verwaltung (eigenes Zertifikat)
+* Reporting (eigenes Zertifikat)
+* Microcredential-Vergabe (eigener Bereich)
 
-```
-Workshop-Verwaltung (eigenes Zertifikat)
-Teilnehmenden-Verwaltung (eigenes Zertifikat)
-Reporting (eigenes Zertifikat)
-Microcredential-Vergabe (eigener Bereich)
-```
-**5.1.4 Trainer*in**
-
+### 5.1.4 Trainer*in
 **Berechtigungen:**
+* Einsicht in eigene Workshops
+* Teilnehmendenlisten (eigene Workshops)
+* Anwesenheit erfassen
+* Feedback einsehen
+* Profil bearbeiten
 
-```
-Einsicht in eigene Workshops
-Teilnehmendenlisten (eigene Workshops)
-Anwesenheit erfassen
-Feedback einsehen
-Profil bearbeiten
-```
-**5.1.5 Teilnehmer** **_in (Studentische Tutor_** **innen)**
-
+### 5.1.5 Teilnehmer (Studentische Tutor*innen)
 **Berechtigungen:**
+* Workshop-Buchung
+* Portfolio-Verwaltung
+* Bewertungen abgeben
+* Profil bearbeiten
 
-```
-Workshop-Buchung
-Portfolio-Verwaltung
-Bewertungen abgeben
-Profil bearbeiten
-```
-**5.1.6 Teilnehmer*in (Wissenschaftliche Mitarbeitende)**
-
+### 5.1.6 Teilnehmer*in (Wissenschaftliche Mitarbeitende)
 **Berechtigungen:**
+* Wie Tutor*innen
+* Zugriff auf erweiterte Zertifikatsprogramme
 
-```
-Wie Tutor*innen
-Zugriff auf erweiterte Zertifikatsprogramme
-```
-**5.1.7 Teilnehmer** **_in (Professor_** **innen)**
-
+### 5.1.7 Teilnehmer\*in (Professor\*innen)
 **Berechtigungen:**
+* Wie Mitarbeitende
+* Zugriff auf spezifische Professorenprogramme
 
-```
-Wie Mitarbeitende
-Zugriff auf spezifische Professorenprogramme
-```
-**5.1.8 Gast (extern)**
-
+### 5.1.8 Gast (extern)
 **Berechtigungen:**
+* Ansicht öffentlicher Workshops
+* Buchung nach Freischaltung
+* Eingeschränktes Portfolio
 
-```
-Ansicht öffentlicher Workshops
-Buchung nach Freischaltung
-Eingeschränktes Portfolio
-```
-### 5.2 Rechteverwaltung
-
+## 5.2 Rechteverwaltung
 **Funktionen:**
+* Granulare Rechtevergabe
+* Zeitlich befristete Rollen
+* Vererbung von Rechten
+* Audit-Log für Rechteänderungen
 
-```
-Granulare Rechtevergabe
-Zeitlich befristete Rollen
-Vererbung von Rechten
-Audit-Log für Rechteänderungen
-```
+# 6 Benutzeroberfläche und User Experience
+## 6.1 Design-Anforderungen
+### 6.1.1 Corporate Design
+* Integration des CI der Bergischen Universität Wuppertal
+* Farbschema gemäß Universitätsvorgaben
+* Logo-Einbindung
+* Typografie nach CD-Manual
 
-## 6. Benutzeroberfläche und User Experience
+### 6.1.2 Usability-Prinzipien
+* Intuitive Navigation (max. 3 Klicks zum Ziel)
+* Konsistente Bedienelemente
+* Klare Informationsarchitektur
+* Barrierefreiheit (WCAG 2.1 Level AA)
+* Progressive Disclosure (nur relevante Infos zeigen)
 
-### 6.1 Design-Anforderungen
+### 6.1.3 Responsive Design
+* Mobile-First-Ansatz
+* Breakpoints für Tablet und Desktop
+* Touch-optimierte Bedienelemente
+* Optimierte Ladezeiten für mobile Daten
 
-**6.1.1 Corporate Design**
+## 6.2 Navigation
+### 6.2.1 Hauptnavigation
+* Dashboard
+* Workshops (Kalender/Liste)
+* Mein Portfolio
+* Zertifikate
+* Microcredentials
+* [Admin] Verwaltung
+* [Admin] Reporting
+* Hilfe
 
-```
-Integration des CI der Bergischen Universität Wuppertal
-Farbschema gemäß Universitätsvorgaben
-Logo-Einbindung
-Typografie nach CD-Manual
-```
-**6.1.2 Usability-Prinzipien**
+### 6.2.2 Sekundärnavigation
+* Suchfunktion (prominent)
+* Benutzermenü (Profil, Einstellungen, Logout)
+* Benachrichtigungen (Bell-Icon mit Badge)
+* Sprachwahl (DE/EN)
 
-```
-Intuitive Navigation (max. 3 Klicks zum Ziel)
-Konsistente Bedienelemente
-Klare Informationsarchitektur
-Barrierefreiheit (WCAG 2.1 Level AA)
-Progressive Disclosure (nur relevante Infos zeigen)
-```
-**6.1.3 Responsive Design**
+## 6.3 Hilfe- und Support-System
+### 6.3.1 Integrierte Hilfe
+* Kontextsensitive Hilfetexte (Tooltips)
+* Video-Tutorials
+* FAQ-Bereich
+* Guided Tours für neue Nutzer*innen
 
-```
-Mobile-First-Ansatz
-Breakpoints für Tablet und Desktop
-Touch-optimierte Bedienelemente
-Optimierte Ladezeiten für mobile Daten
-```
-### 6.2 Navigation
+### 6.3.2 Support-Kontakt
+* Kontaktformular
+* E-Mail-Support
+* Ticketsystem-Integration (optional)
 
-**6.2.1 Hauptnavigation**
+# 7 Mehrsprachigkeit
+## 7.1 Unterstützte Sprachen
+* Deutsch (Standardsprache)
+* Englisch
+* [Optional] Weitere Sprachen
 
-```
-Dashboard
-Workshops (Kalender/Liste)
-Mein Portfolio
-Zertifikate
-Microcredentials
-[Admin] Verwaltung
-[Admin] Reporting
-Hilfe
-```
-**6.2.2 Sekundärnavigation**
+## 7.2 Übersetzungsumfang
+* Vollständige UI-Übersetzung
+* Workshop-Inhalte mehrsprachig pflegbar
+* Automatische E-Mails mehrsprachig
+* Hilfetexte und Dokumentation mehrsprachig
 
-```
-Suchfunktion (prominent)
-Benutzermenü (Profil, Einstellungen, Logout)
-Benachrichtigungen (Bell-Icon mit Badge)
-Sprachwahl (DE/EN)
-```
-### 6.3 Hilfe- und Support-System
+## 7.3 Sprachwahl
+* Automatische Erkennung (Browser)
+* Manuelle Umschaltung
+* Speicherung der Präferenz
 
-**6.3.1 Integrierte Hilfe**
+# 8 Benachrichtigungssystem
+## 8.1 E-Mail-Benachrichtigungen
+### 8.1.1 Teilnehmende
+* Buchungsbestätigung
+* Erinnerung (X Tage vor Workshop) [Zu definieren]
+* Absage/Verschiebung
+* Nachrücken von Warteliste
+* Aufforderung zur Evaluation
+* Teilnahmebescheinigung verfügbar
+* Zertifikat abgeschlossen
+* Microcredential erworben
 
-```
-Kontextsensitive Hilfetexte (Tooltips)
-Video-Tutorials
-FAQ-Bereich
-Guided Tours für neue Nutzer*innen
-```
+### 8.1.2 Administratoren/Koordinatoren
+* Neue Buchung
+* Stornierung
+* Workshop unterausgelastet
+* Workshop ausgebucht
+* Evaluation eingegangen
+* Systemwarnungen
 
-**6.3.2 Support-Kontakt**
+## 8.2 In-App-Benachrichtigungen
+* Notification-Center
+* Push-Benachrichtigungen (optional)
+* Badge-Counter
+* Read/Unread-Status
 
-```
-Kontaktformular
-E-Mail-Support
-Ticketsystem-Integration (optional)
-```
-## 7. Mehrsprachigkeit
+## 8.3 Benachrichtigungseinstellungen
+* Granulare Kontrolle (welche Benachrichtigungen)
+* Häufigkeit (sofort, täglich, wöchentlich)
+* Kanal (E-Mail, In-App)
 
-### 7.1 Unterstützte Sprachen
+# 9 Datenschutz und Sicherheit
+## 9.1 DSGVO-Konformität
+### 9.1.1 Datenminimierung
+* Nur notwendige Daten erfassen
+* Zweckbindung dokumentieren
+* Regelmäßige Löschung alter Daten
 
-```
-Deutsch (Standardsprache)
-Englisch
-[Optional] Weitere Sprachen
-```
-### 7.2 Übersetzungsumfang
+### 9.1.2 Betroffenenrechte
+* Auskunft über gespeicherte Daten
+* Datenportabilität (Export)
+* Löschung (Recht auf Vergessenwerden)
+* Widerspruch gegen Verarbeitung
 
-```
-Vollständige UI-Übersetzung
-Workshop-Inhalte mehrsprachig pflegbar
-Automatische E-Mails mehrsprachig
-Hilfetexte und Dokumentation mehrsprachig
-```
-### 7.3 Sprachwahl
+### 9.1.3 Datenschutzerklärung
+* Verständlich formuliert
+* Aktuell gehalten
+* Bei Anmeldung zustimmungspflichtig
+* Versionierung und Änderungshistorie
 
-```
-Automatische Erkennung (Browser)
-Manuelle Umschaltung
-Speicherung der Präferenz
-```
-## 8. Benachrichtigungssystem
+## 9.2 Datensicherheit
+### 9.2.1 Verschlüsselung
+* TLS 1.3 für Datenübertragung
+* Verschlüsselung sensibler Daten in Datenbank
+* Sichere Passwort-Hashing (Argon2/bcrypt)
 
-### 8.1 E-Mail-Benachrichtigungen
+### 9.2.2 Zugriffsschutz
+* Multi-Faktor-Authentifizierung (optional)
+* Session-Management mit Timeout
+* IP-basierte Zugriffsbeschränkung (optional)
+* Brute-Force-Schutz
 
-**8.1.1 Teilnehmende**
+### 9.2.3 Audit-Logging
+* Protokollierung sicherheitsrelevanter Events
+* Manipulationssichere Logs
+* Aufbewahrung gemäß Compliance-Anforderungen
 
-```
-Buchungsbestätigung
-Erinnerung (X Tage vor Workshop) [Zu definieren]
-Absage/Verschiebung
-Nachrücken von Warteliste
-Aufforderung zur Evaluation
-Teilnahmebescheinigung verfügbar
-Zertifikat abgeschlossen
-Microcredential erworben
-```
-**8.1.2 Administratoren/Koordinatoren**
+## 9.3 Backup und Recovery
+### 9.3.1 Backup-Strategie
+* Tägliche automatische Backups
+* Inkrementelle und Full-Backups
+* Geografisch getrennte Speicherung
+* Verschlüsselte Backup-Daten
 
-```
-Neue Buchung
-Stornierung
-Workshop unterausgelastet
-Workshop ausgebucht
-Evaluation eingegangen
-Systemwarnungen
-```
+### 9.3.2 Disaster Recovery
+* Recovery Time Objective (RTO): [Zu definieren]
+* Recovery Point Objective (RPO): [Zu definieren]
+* Dokumentierter Wiederherstellungsprozess
+* Regelmäßige Recovery-Tests
 
-### 8.2 In-App-Benachrichtigungen
+# 10 Schnittstellen und Integrationen
+## 10.1 Bestehende Systeme
+### 10.1.1 Shibboleth SSO
+* SAML 2.0 Protokoll
+* Metadaten-Exchange
+* Attribute Mapping
+* Session-Synchronisation
 
-```
-Notification-Center
-Push-Benachrichtigungen (optional)
-Badge-Counter
-Read/Unread-Status
-```
-### 8.3 Benachrichtigungseinstellungen
+### 10.1.2 Zoom API
+* OAuth 2.0 Authentifizierung
+* Meeting-Erstellung
+* Teilnehmer-Management
+* Webhook für Meeting-Events
 
-```
-Granulare Kontrolle (welche Benachrichtigungen)
-Häufigkeit (sofort, täglich, wöchentlich)
-Kanal (E-Mail, In-App)
-```
-## 9. Datenschutz und Sicherheit
+### 10.1.3 Raumplanungssystem
+* [System zu spezifizieren]
+* RESTful API oder Webservice
+* Verfügbarkeitsabfrage
+* Buchungsschnittstelle
 
-### 9.1 DSGVO-Konformität
+## 10.2 Zukünftige Integrationen (optional)
+### 10.2.1 Learning Management System
+* Moodle/ILIAS Web Services
+* Kurssynchronisation
+* Notenaustausch
+* SSO-Integration
 
-**9.1.1 Datenminimierung**
+### 10.2.2 HR-System
+* Mitarbeiterdaten-Synchronisation
+* Personalentwicklungspläne
+* Reporting-Schnittstelle
 
-```
-Nur notwendige Daten erfassen
-Zweckbindung dokumentieren
-Regelmäßige Löschung alter Daten
-```
-**9.1.2 Betroffenenrechte**
+# 11 Testing und Qualitätssicherung
+## 11.1 Teststrategie
+### 11.1.1 Unit-Tests
+* Code-Coverage-Ziel: Minimum 80%
+* Automatisierte Test-Suites
+* Continuous Integration
 
-```
-Auskunft über gespeicherte Daten
-Datenportabilität (Export)
-Löschung (Recht auf Vergessenwerden)
-Widerspruch gegen Verarbeitung
-```
-**9.1.3 Datenschutzerklärung**
+### 11.1.2 Integrationstests
+* API-Tests
+* Datenbankinteraktionstests
+* Schnittstellentests
 
-```
-Verständlich formuliert
-Aktuell gehalten
-Bei Anmeldung zustimmungspflichtig
-Versionierung und Änderungshistorie
-```
-### 9.2 Datensicherheit
+### 11.1.3 Systemtests
+* End-to-End-Tests
+* Performance-Tests
+* Lasttests (min. 500 parallele User)
+* Sicherheitstests
 
-**9.2.1 Verschlüsselung**
+### 11.1.4 User Acceptance Testing (UAT)
+* Feedbackrunden mit Vertreter*innen der Zielgruppen
+* Beta-Testphase mit repräsentativen Endnutzer*innen
+* Usability-Tests
+* Barrierefreiheitstests
 
-```
-TLS 1.3 für Datenübertragung
-Verschlüsselung sensibler Daten in Datenbank
-Sichere Passwort-Hashing (Argon2/bcrypt)
-```
-**9.2.2 Zugriffsschutz**
-
-```
-Multi-Faktor-Authentifizierung (optional)
-Session-Management mit Timeout
-IP-basierte Zugriffsbeschränkung (optional)
-Brute-Force-Schutz
-```
-**9.2.3 Audit-Logging**
-
-
-```
-Protokollierung sicherheitsrelevanter Events
-Manipulationssichere Logs
-Aufbewahrung gemäß Compliance-Anforderungen
-```
-### 9.3 Backup und Recovery
-
-**9.3.1 Backup-Strategie**
-
-```
-Tägliche automatische Backups
-Inkrementelle und Full-Backups
-Geografisch getrennte Speicherung
-Verschlüsselte Backup-Daten
-```
-**9.3.2 Disaster Recovery**
-
-```
-Recovery Time Objective (RTO): [Zu definieren]
-Recovery Point Objective (RPO): [Zu definieren]
-Dokumentierter Wiederherstellungsprozess
-Regelmäßige Recovery-Tests
-```
-## 10. Schnittstellen und Integrationen
-
-### 10.1 Bestehende Systeme
-
-**10.1.1 Shibboleth SSO (Pflicht)**
-
-```
-SAML 2.0 Protokoll
-Metadaten-Exchange
-Attribute Mapping
-Session-Synchronisation
-```
-**10.1.2 Zoom API**
-
-```
-OAuth 2.0 Authentifizierung
-Meeting-Erstellung
-Teilnehmer-Management
-Webhook für Meeting-Events
-```
-**10.1.3 Raumplanungssystem**
-
-```
-[System zu spezifizieren]
-RESTful API oder Webservice
-Verfügbarkeitsabfrage
-Buchungsschnittstelle
-```
-### 10.2 Zukünftige Integrationen (optional)
-
-**10.2.1 Learning Management System**
-
-```
-Moodle/ILIAS Web Services
-Kurssynchronisation
-Notenaustausch
-SSO-Integration
-```
-
-**10.2.2 HR-System**
-
-```
-Mitarbeiterdaten-Synchronisation
-Personalentwicklungspläne
-Reporting-Schnittstelle
-```
-## 11. Testing und Qualitätssicherung
-
-### 11.1 Teststrategie
-
-**11.1.1 Unit-Tests**
-
-```
-Code-Coverage-Ziel: Minimum 80%
-Automatisierte Test-Suites
-Continuous Integration
-```
-**11.1.2 Integrationstests**
-
-```
-API-Tests
-Datenbankinteraktionstests
-Schnittstellentests
-```
-**11.1.3 Systemtests**
-
-```
-End-to-End-Tests
-Performance-Tests
-Lasttests (min. 500 parallele User)
-Sicherheitstests
-```
-**11.1.4 User Acceptance Testing (UAT)**
-
-```
-Feedbackrunden mit Vertreter*innen der Zielgruppen
-Beta-Testphase mit repräsentativen Endnutzer*innen
-Usability-Tests
-Barrierefreiheitstests
-```
-## 12. Projektmanagement
-
-### 12.1 Meilensteine
-
+# 12 Projektmanagement
+## 12.1 Meilensteine
 **Meilenstein 1: Anforderungsanalyse**
+* Workshop mit Auftraggeber zur Detailabstimmung
+* Priorisierung der Features
+* Klärung technischer Rahmenbedingungen
 
-```
-Workshop mit Auftraggeber zur Detailabstimmung
-Priorisierung der Features
-Klärung technischer Rahmenbedingungen
-```
 **Meilenstein 2: Prototyping**
+* Entwicklung eines klickbaren Prototyps
+* Veranschaulichung der Benutzeroberfläche
+* Feedback-Runde mit Stakeholdern
 
-```
-Entwicklung eines klickbaren Prototyps
-Veranschaulichung der Benutzeroberfläche
-Feedback-Runde mit Stakeholdern
-```
 **Meilenstein 3: Implementierung Phase 1**
+* Workshopverwaltung
+* Shibboleth-Integration
+* Grundlegendes Portfolio
 
-
-```
-Workshopverwaltung
-Shibboleth-Integration
-Grundlegendes Portfolio
-```
 **Meilenstein 4: Implementierung Phase 2**
+* Microcredentials
+* Reporting und Monitoring
+* Evaluation-System
 
-```
-Microcredentials
-Reporting und Monitoring
-Evaluation-System
-```
 **Meilenstein 5: Testing**
+* Interne Tests
+* Feedbackrunden mit Zielgruppen
+* Bugfixing
 
-```
-Interne Tests
-Feedbackrunden mit Zielgruppen
-Bugfixing
-```
 **Meilenstein 6: Go-Live**
+* Rollout der Software
+* Schulung der Mitarbeitenden
+* Dokumentation
 
-```
-Rollout der Software
-Schulung der Mitarbeitenden
-Dokumentation
-```
-### 12.2 Kommunikation und Reporting
+## 12.2 Kommunikation und Reporting
+### 12.2.1 Regelmäßige Meetings
+* Wöchentliche oder zweiwöchentliche Statusmeetings
+* Monatliche Review-Meetings mit Stakeholdern
 
-**12.2.1 Regelmäßige Meetings**
+### 12.2.2 Ansprechpartner
+* Feste Ansprechpartner*innen auf beiden Seiten
+* Eskalationspfad definiert
 
-```
-Wöchentliche oder zweiwöchentliche Statusmeetings
-Monatliche Review-Meetings mit Stakeholdern
-```
-**12.2.2 Ansprechpartner**
+### 12.2.3 Berichterstattung
+* Regelmäßige Statusberichte
+* Dokumentation von Fortschritten
+* Transparenz bei Herausforderungen
 
-```
-Feste Ansprechpartner*innen auf beiden Seiten
-Eskalationspfad definiert
-```
-**12.2.3 Berichterstattung**
+# 13 Abnahmekriterien
+## 13.1 Funktionale Abnahme
+* Alle in Kapitel 3 beschriebenen Kernfunktionen sind umgesetzt
+* Erfolgreich durchgeführte Tests gemäß Kapitel 1 1
+* Keine kritischen oder schwerwiegenden Bugs
+* Erfolgreiche Integration aller Pflichtsysteme (Shibboleth, Zoom)
 
-```
-Regelmäßige Statusberichte
-Dokumentation von Fortschritten
-Transparenz bei Herausforderungen
-```
-## 13. Abnahmekriterien
+## 13.2 Nicht-funktionale Abnahme
+* Performance-Anforderungen erfüllt (siehe 2.2.2)
+* Sicherheitsanforderungen erfüllt (siehe 2.2.1)
+* Barrierefreiheit nach WCAG 2.1 Level AA nachgewiesen
+* DSGVO-Konformität bestätigt
 
-### 13.1 Funktionale Abnahme
+## 13.3 Usability-Abnahme
+* Positive Rückmeldungen von Testnutzenden
+* Erfolgreiche Durchführung von Usability-Tests
+* Intuitive Bedienbarkeit für alle Zielgruppen nachgewiesen
 
-```
-Alle in Kapitel 3 beschriebenen Kernfunktionen sind umgesetzt
-Erfolgreich durchgeführte Tests gemäß Kapitel 1 1
-Keine kritischen oder schwerwiegenden Bugs
-Erfolgreiche Integration aller Pflichtsysteme (Shibboleth, Zoom)
-```
-### 13.2 Nicht-funktionale Abnahme
+## 13.4 Dokumentation
+* Vollständige technische Dokumentation
+* Benutzerhandbuch für alle Rollen
+* Administrator-Dokumentation
+* API-Dokumentation (falls zutreffend)
 
-```
-Performance-Anforderungen erfüllt (siehe 2.2.2)
-Sicherheitsanforderungen erfüllt (siehe 2.2.1)
-Barrierefreiheit nach WCAG 2.1 Level AA nachgewiesen
-DSGVO-Konformität bestätigt
-```
+# 14 Schulung und Support
+## 14.1 Schulungskonzept
+* Schulungen für Administratoren
+* Schulungen für Zertifikatskoordinatoren
+* Schulungen für Trainer*innen
+* Einführungsvideos für Teilnehmende
 
-### 13.3 Usability-Abnahme
+## 14.2 Support-Modell
+* Definition der Supportzeiten
+* Ticketsystem für Support-Anfragen
+* Eskalationsprozess
+* Wartungsvertrag und SLA [Zu definieren]
 
-```
-Positive Rückmeldungen von Testnutzenden
-Erfolgreiche Durchführung von Usability-Tests
-Intuitive Bedienbarkeit für alle Zielgruppen nachgewiesen
-```
-### 13.4 Dokumentation
+## 14.3 Dokumentation
+* Online-Hilfe und FAQ
+* Video-Tutorials
+* Best-Practice-Leitfäden
+* Changelog für Updates
 
-```
-Vollständige technische Dokumentation
-Benutzerhandbuch für alle Rollen
-Administrator-Dokumentation
-API-Dokumentation (falls zutreffend)
-```
-## 14. Schulung und Support
+# 15 Offene Punkte und Klärungsbedarf
+## 15.1 Technische Klärungen
+* Hosting-Entscheidung: Universitäre Server oder externes Hosting?
+* Welches Raumplanungssystem wird verwendet?
+* Spezifikation der Schnittstelle zum Raumplanungssystem
+* Bevorzugte Technologie-Stack (Backend, Frontend, Datenbank)
+* Verfügbarkeit und Dokumentation der Shibboleth-Infrastruktur
 
-### 14.1 Schulungskonzept
+## 15.2 Organisatorische Klärungen
+* Stornierungsfrist für Workshops (X Tage vor Veranstaltung)
+* Erinnerungszeitpunkt für Evaluationen (X Tage nach Workshop)
+* Definition der Recovery Time Objective (RTO)
+* Definition der Recovery Point Objective (RPO)
+* Zielgrößen: Erwartete Teilnehmendenzahlen pro Jahr
+* Budget und Zeitrahmen für Projektphasen
 
-```
-Schulungen für Administratoren
-Schulungen für Zertifikatskoordinatoren
-Schulungen für Trainer*innen
-Einführungsvideos für Teilnehmende
-```
-### 14.2 Support-Modell
+## 15.3 Inhaltliche Klärungen
+* Priorisierung bei Budget- oder Zeitbeschränkungen
+* Detaillierung der Kompetenzframeworks (z.B. DigCompEdu)
+* Definition der Zertifikatsprogramme und deren Anforderungen
+* Gestaltung der Badge-Designs für Microcredentials
+* Festlegung der Evaluationsfragebögen
 
-```
-Definition der Supportzeiten
-Ticketsystem für Support-Anfragen
-Eskalationsprozess
-Wartungsvertrag und SLA [Zu definieren]
-```
-### 14.3 Dokumentation
+## 15.4 Rechtliche Klärungen
+* Abstimmung mit Datenschutzbeauftragten der Universität
+* Prüfung der Zoom-Nutzung bzgl. DSGVO
+* Klärung der Datenaufbewahrungsfristen
+* Regelungen für externe Teilnehmende
 
-```
-Online-Hilfe und FAQ
-Video-Tutorials
-Best-Practice-Leitfäden
-Changelog für Updates
-```
-## 15. Offene Punkte und Klärungsbedarf
-
-### 15.1 Technische Klärungen
-
-```
-Hosting-Entscheidung: Universitäre Server oder externes Hosting?
-Welches Raumplanungssystem wird verwendet?
-Spezifikation der Schnittstelle zum Raumplanungssystem
-Bevorzugte Technologie-Stack (Backend, Frontend, Datenbank)
-Verfügbarkeit und Dokumentation der Shibboleth-Infrastruktur
-```
-### 15.2 Organisatorische Klärungen
-
-```
-Stornierungsfrist für Workshops (X Tage vor Veranstaltung)
-Erinnerungszeitpunkt für Evaluationen (X Tage nach Workshop)
-Definition der Recovery Time Objective (RTO)
-Definition der Recovery Point Objective (RPO)
-Zielgrößen: Erwartete Teilnehmendenzahlen pro Jahr
-```
-
-```
-Budget und Zeitrahmen für Projektphasen
-```
-### 15.3 Inhaltliche Klärungen
-
-```
-Priorisierung bei Budget- oder Zeitbeschränkungen
-Detaillierung der Kompetenzframeworks (z.B. DigCompEdu)
-Definition der Zertifikatsprogramme und deren Anforderungen
-Gestaltung der Badge-Designs für Microcredentials
-Festlegung der Evaluationsfragebögen
-```
-### 15.4 Rechtliche Klärungen
-
-```
-Abstimmung mit Datenschutzbeauftragten der Universität
-Prüfung der Zoom-Nutzung bzgl. DSGVO
-Klärung der Datenaufbewahrungsfristen
-Regelungen für externe Teilnehmende
-```
-## 16. Anhänge
-
-### 16.1 Glossar
-
+# 16 Anhänge
+## 16.1 Glossar
 **AE (Arbeitseinheit):** 45 Minuten Lernzeit
 
 **Microcredential:** Kleinteiliger, nachweisbarer Kompetenznachweis für spezifische Fähigkeiten
@@ -1175,79 +853,42 @@ Regelungen für externe Teilnehmende
 
 **LMS:** Learning Management System - Lernmanagementsystem
 
-### 16.2 User Stories (Zusammenfassung)
-
+## 16.2 User Stories (Zusammenfassung)
 **Workshopplanung**
+* Als Administrator möchte ich Workshops mit allen relevanten Details anlegen, um ein vollständiges Programm zu erstellen
+* Als Administrator möchte ich Raumkonflikte automatisch erkennen, um Doppelbuchungen zu vermeiden
+* Als Teilnehmer*in möchte ich Workshops einfach filtern und buchen können
 
-```
-Als Administrator möchte ich Workshops mit allen relevanten Details anlegen, um ein vollständiges Programm zu
-erstellen
-Als Administrator möchte ich Raumkonflikte automatisch erkennen, um Doppelbuchungen zu vermeiden
-Als Teilnehmer*in möchte ich Workshops einfach filtern und buchen können
-```
 **Portfolio**
+* Als Teilnehmer*in möchte ich meinen Zertifikatsfortschritt in Echtzeit einsehen
+* Als Teilnehmer*in möchte ich alle meine Bescheinigungen zentral verwalten und herunterladen
 
-```
-Als Teilnehmer*in möchte ich meinen Zertifikatsfortschritt in Echtzeit einsehen
-Als Teilnehmer*in möchte ich alle meine Bescheinigungen zentral verwalten und herunterladen
-```
 **Microcredentials**
+* Als Administrator möchte ich Microcredentials mit Workshops verknüpfen
+* Als Teilnehmer*in möchte ich meinen Fortschritt bei Microcredentials visualisiert sehen
 
-```
-Als Administrator möchte ich Microcredentials mit Workshops verknüpfen
-Als Teilnehmer*in möchte ich meinen Fortschritt bei Microcredentials visualisiert sehen
-```
 **Monitoring**
+* Als Administrator möchte ich Teilnehmendenzahlen nach verschiedenen Kriterien auswerten
+* Als Zertifikatskoordinator*in möchte ich den Status meines Programms überwachen
+* Als Administrator möchte ich No-Show-Raten analysieren, um Verbesserungen zu identifizieren
 
-
-```
-Als Administrator möchte ich Teilnehmendenzahlen nach verschiedenen Kriterien auswerten
-Als Zertifikatskoordinator*in möchte ich den Status meines Programms überwachen
-Als Administrator möchte ich No-Show-Raten analysieren, um Verbesserungen zu identifizieren
-```
 **Evaluation**
+* Als Teilnehmer*in möchte ich einfach und schnell Feedback zu Workshops geben
+* Als Trainer*in möchte ich Evaluationsergebnisse einsehen, um meine Workshops zu verbessern
 
-```
-Als Teilnehmer*in möchte ich einfach und schnell Feedback zu Workshops geben
-Als Trainer*in möchte ich Evaluationsergebnisse einsehen, um meine Workshops zu verbessern
-```
-### 16.3 Referenzen und Standards
-
+## 16.3 Referenzen und Standards
 **Technische Standards:**
+* SAML 2.0 (Shibboleth)
+* OAuth 2.0 (Zoom API)
+* TLS 1.
+* WCAG 2.1 Level AA
 
-```
-SAML 2.0 (Shibboleth)
-OAuth 2.0 (Zoom API)
-TLS 1.
-WCAG 2.1 Level AA
-```
 **Rechtliche Grundlagen:**
+* DSGVO (Datenschutz-Grundverordnung)
+* Landesdatenschutzgesetz NRW
+* Universitäre Datenschutzrichtlinien
 
-```
-DSGVO (Datenschutz-Grundverordnung)
-Landesdatenschutzgesetz NRW
-Universitäre Datenschutzrichtlinien
-```
 **Best Practices:**
-
-```
-ISO/IEC 27001 (Informationssicherheit)
-OWASP Top 10 (Web Application Security)
-Barrierefreiheit nach BITV 2.
-```
-## 17. Änderungshistorie
-
-```
-Version Datum Autor Änderungen
-1.
-1.1 Konsolidierung mit Lastenheft, Ergänzung fehlender Details
-```
-**Ende des Pflichtenhefts**
-
-```
-29.10.2025 Stachura, Aleks
-```
-```
-28.10.2025 Stachura, Aleks Erstversion
-```
-
+* ISO/IEC 27001 (Informationssicherheit)
+* OWASP Top 10 (Web Application Security)
+* Barrierefreiheit nach BITV 2.
