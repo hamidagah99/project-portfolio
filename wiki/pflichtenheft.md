@@ -57,7 +57,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Responsive Design für Tablets und Smartphones
 * Barrierefreiheit nach WCAG 2.1 Level AA
 
-## 2.3 Systemintegrationen
+## 2.3 Optionale Systemintegrationen
 ### 2.3.1 Shibboleth Single Sign-On
 * Implementierung des Shibboleth-Protokolls (SAML 2.0) nach Universitätsrichtlinien
 * Authentifizierung über universitäre Zugangsdaten
@@ -80,10 +80,24 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Webhook für Meeting-Events
 
 ### 2.3.3 Raumplanungssystem
-* [Zu klären: Welches Raumplanungssystem wird verwendet?]
+* [Zu klären: Welches Raumplanungssystem wird verwendet? hisinone?]
 * Verfügbarkeitsabgleich von Räumen
 * Automatische Raumbuchung
 * RESTful API oder Webservice-Integration
+
+### 2.3.5 Learning Management System
+* Moodle/ILIAS Web Services
+* Kurssynchronisation
+* Notenaustausch
+* SSO-Integration
+
+### 2.3.6 HR-System
+* Mitarbeiterdaten-Synchronisation
+* Personalentwicklungspläne
+* Reporting-Schnittstelle
+
+### 2.3.7 Ticketsystem
+* Für Supportanfragen
 
 # 3 Funktionale Anforderungen
 ## 3.1 Workshopplanung und -verwaltung
@@ -662,38 +676,6 @@ Warteliste
 * Recovery Point Objective (RPO): [Zu definieren]
 * Dokumentierter Wiederherstellungsprozess
 * Regelmäßige Recovery-Tests
-
-# 10 Schnittstellen und Integrationen
-## 10.1 Bestehende Systeme
-### 10.1.1 Shibboleth SSO
-* SAML 2.0 Protokoll
-* Metadaten-Exchange
-* Attribute Mapping
-* Session-Synchronisation
-
-### 10.1.2 Zoom API
-* OAuth 2.0 Authentifizierung
-* Meeting-Erstellung
-* Teilnehmer-Management
-* Webhook für Meeting-Events
-
-### 10.1.3 Raumplanungssystem
-* [System zu spezifizieren]
-* RESTful API oder Webservice
-* Verfügbarkeitsabfrage
-* Buchungsschnittstelle
-
-## 10.2 Zukünftige Integrationen (optional)
-### 10.2.1 Learning Management System
-* Moodle/ILIAS Web Services
-* Kurssynchronisation
-* Notenaustausch
-* SSO-Integration
-
-### 10.2.2 HR-System
-* Mitarbeiterdaten-Synchronisation
-* Personalentwicklungspläne
-* Reporting-Schnittstelle
 
 # 11 Testing und Qualitätssicherung
 ## 11.1 Teststrategie
