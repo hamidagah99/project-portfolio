@@ -9,7 +9,7 @@
 | 0.2     | Stachura | 2025-10-29 | Konsolidierung mit Lastenheft, Ergänzung fehlender Details |
 | 0.3     | Wallrodt | 2025-11-04 | Übertragung nach Markdown                                  |
 
-# 1 Einleitung
+# 1 Einleitung A
 ## 1.1 Projektbeschreibung
 Die zu entwickelnde Software dient der Organisation, Durchführung und dem Monitoring von Workshops und
 Zertifikatskursen im Rahmen der akademischen Personalentwicklung an der Bergischen Universität Wuppertal. Das
