@@ -371,39 +371,46 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Sammelübersicht (alle Leistungen als PDF)
 
 ## 3.3 Verwaltung von Microcredentials
-### 3.3.1 Microcredential-Erstellung (Administrator)
-**Eingabefelder:**
-* Bezeichnung (Pflichtfeld)
-* Beschreibung
-* Kategorie/Kompetenzbereich
-* Erforderliche Workshops (Mehrfachauswahl)
-* Alternative Nachweismöglichkeiten
-* Badge-Design (Upload)
-* Gültigkeitsdauer (optional)
 
-**Funktionen:**
-* Verknüpfung mit Workshops
-* Verknüpfung mit Zertifikatsprogrammen
-* Veröffentlichen/Archivieren
-* Stapelbearbeitung
+### 3.3.1 Microcredential-Erstellung (Administrator)
+#### /F 331/ (&rarr; /LF 3.3.1/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Microcredential erstellen |
+| **Beschreibung**       | Ermöglicht Administratoren die Erstellung von Microcredentials inklusive Beschreibung, Kategorie, erforderlichen Workshops und alternativen Nachweisen |
+| **Eingabedaten**       | Bezeichnung (Pflichtfeld), Beschreibung, Kategorie/Kompetenzbereich, erforderliche Workshops (Mehrfachauswahl), alternative Nachweismöglichkeiten, Badge-Design (Upload), Gültigkeitsdauer (optional) |
+| **Ausgabedaten**       | Neues Microcredential ist erstellt und gespeichert |
+| **Aktion**             | Das System ermöglicht die Eingabe aller Felder im Editor <br> Verknüpft das Microcredential mit Workshops und Zertifikatsprogrammen <br> Ermöglicht Veröffentlichung oder Archivierung <br> Unterstützt Stapelbearbeitung |
+| **Vorbedingung**       | Benutzer ist als Administrator authentifiziert |
+| **Nachbedingung**      | Microcredential ist gespeichert und verfügbar |
+| **Seiteneffekte**      | Erstellung wird im System-Log protokolliert |
 
 ### 3.3.2 Vergabe von Microcredentials
-**Automatische Vergabe:**
-* Nach Abschluss definierter Workshops
-* Bei Erreichen von AE-Schwellwerten
-* Nach bestandener Prüfung/Evaluation
-
-**Manuelle Vergabe:**
-* Durch Administrator
-* Nach Prüfung externer Nachweise
-* Mit Begründungsfeld
+#### /F 332/ (&rarr; /LF 3.3.2/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Microcredential vergeben |
+| **Beschreibung**       | Ermöglicht die automatische oder manuelle Vergabe von Microcredentials an Teilnehmende |
+| **Eingabedaten**       | Benutzer, Microcredential, Trigger-Kriterien (Workshopabschluss, AE-Schwellwerte, bestandene Prüfung), manuelle Vergabe (Begründung, Prüfung externer Nachweise) |
+| **Ausgabedaten**       | Microcredential ist an Teilnehmende vergeben |
+| **Aktion**             | Das System prüft automatisch definierte Kriterien <br> Verleiht Microcredentials bei Erfüllung der Bedingungen <br> Administrator kann manuell vergeben und Begründung hinzufügen |
+| **Vorbedingung**       | Microcredential ist definiert, Benutzer ist berechtigt |
+| **Nachbedingung**      | Vergabe ist dokumentiert und nachvollziehbar |
+| **Seiteneffekte**      | Vergabe wird im System-Log erfasst |
 
 ### 3.3.3 Microcredential-Tracking
-**Statistiken:**
-* Anzahl vergebener Microcredentials
-* Beliebteste Microcredentials
-* Verteilung nach Zielgruppen
-* Zeitlicher Verlauf
+#### /F 333/ (&rarr; /LF 3.3.3/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Microcredential-Tracking durchführen |
+| **Beschreibung**       | Stellt Statistiken über vergebene Microcredentials bereit und analysiert Verteilung, Beliebtheit und zeitlichen Verlauf |
+| **Eingabedaten**       | Zeitraum, Zielgruppe, Kategorie, Microcredential-IDs |
+| **Ausgabedaten**       | Anzahl vergebener Microcredentials, beliebteste Microcredentials, Verteilung nach Zielgruppen, zeitlicher Verlauf |
+| **Aktion**             | Das System aggregiert alle Vergaben <br> Berechnet statistische Kennzahlen <br> Visualisiert Beliebtheit, Verteilung und zeitliche Entwicklung |
+| **Vorbedingung**       | Microcredentials sind definiert und Vergaben vorhanden |
+| **Nachbedingung**      | Tracking-Daten stehen für Auswertung und Reporting bereit |
+| **Seiteneffekte**      | Zugriff wird im Log protokolliert |
+
 
 ## 3.4 Reporting und Monitoring
 ### 3.4.1 Teilnehmendenstatistiken
