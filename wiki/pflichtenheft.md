@@ -413,88 +413,123 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 
 
 ## 3.4 Reporting und Monitoring
-### 3.4.1 Teilnehmendenstatistiken
-**Auswertungen:**
-* Teilnehmendenzahlen pro Workshop
-* Aufschlüsselung nach Zielgruppen
-* Verteilung nach Fakultäten/Einrichtungen
-* Teilnahmequoten (Anmeldung vs. tatsächliche Teilnahme)
-* No-Show-Rate mit Gründen
-* Durchschnittliche Bewertungen
+## 3.4.1 Teilnehmendenstatistiken
 
-**Filteroptionen:**
-* Zeitraum (Monat, Semester, Jahr, Custom)
-* Zielgruppe
-* Fakultät/Einrichtung
-* Format (Präsenz/Online/Hybrid)
-* Trainer*in
-* Zertifikatsprogramm
+#### /F 340/ (&rarr; /LF 3.4.1/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Teilnehmendenstatistiken generieren |
+| **Beschreibung**       | Ermöglicht die statistische Auswertung von Teilnehmendendaten mit verschiedenen Kennzahlen und Filteroptionen zur Analyse von Teilnahmeverhalten und -quoten |
+| **Eingabedaten**       | Zeitraum (Monat, Semester, Jahr, Custom), Zielgruppe, Fakultät/Einrichtung, Format (Präsenz/Online/Hybrid), Trainer*in, Zertifikatsprogramm |
+| **Ausgabedaten**       | Teilnehmendenzahlen pro Workshop, Aufschlüsselung nach Zielgruppen, Verteilung nach Fakultäten/Einrichtungen, Teilnahmequoten, No-Show-Rate mit Gründen, Durchschnittliche Bewertungen |
+| **Aktion**             | Das System ruft nach Auswahl der Filterkriterien relevante Daten aus der Datenbank ab, aggregiert und berechnet statistische Kennzahlen und stellt die Ergebnisse in tabellarischer und grafischer Form dar |
+| **Vorbedingung**       | Benutzer ist als Administrator oder Zertifikatskoordinator*in authentifiziert, Workshopdaten und Teilnehmendendaten sind vorhanden |
+| **Nachbedingung**      | Statistiken werden angezeigt und können exportiert werden |
+| **Seiteneffekte**      | Aufruf wird im Log protokolliert |
 
-### 3.4.2 Workshop-Reporting
-**Kennzahlen:**
-* Gesamtzahl durchgeführter Workshops
-* Kategorisierung nach Themenfeldern
-* Durchschnittliche Teilnehmendenzahl
-* Auslastungsquoten (Min/Max vs. tatsächlich)
-* Stornierungsquoten
-* Bewertungsdurchschnitt
+## 3.4.2 Workshop-Reporting
 
-**Visualisierungen:**
-* Diagramme (Balken, Linien, Torten)
-* Heatmaps nach Wochentag/Uhrzeit
-* Trendanalysen
+#### /F 341/ (&rarr; /LF 3.4.2/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop-Report erstellen |
+| **Beschreibung**       | Generiert umfassende Reports über durchgeführte Workshops mit Kennzahlen und Visualisierungen zur Analyse von Workshop-Performance und Trends |
+| **Eingabedaten**       | Zeitraum, Workshop-IDs (optional), Kategorien, Trainer*innen |
+| **Ausgabedaten**       | Gesamtzahl durchgeführter Workshops, Kategorisierung nach Themenfeldern, Durchschnittliche Teilnehmendenzahl, Auslastungsquoten, Stornierungsquoten, Bewertungsdurchschnitt, Diagramme, Heatmaps, Trendanalysen 
+| **Aktion**             | Das System sammelt nach Festlegung der Reportparameter relevante Workshop-Daten, berechnet Kennzahlen und Durchschnittswerte, erstellt Visualisierungen und generiert ein Report-Dokument |
+| **Vorbedingung**       | Benutzer ist als Administrator authentifiziert, Workshop-Daten sind vorhanden |
+| **Nachbedingung**      | Workshop-Report ist erstellt und kann weiterverarbeitet werden |
+| **Seiteneffekte**      | Report-Generierung wird geloggt, temporäre Dateien werden bei Export erstellt |
 
-### 3.4.3 Zertifikats-Monitoring
-**Übersichten:**
-* Aktive Teilnehmende pro Zertifikat
-* Abschlussquoten
-* Durchschnittliche Dauer bis Abschluss
-* Verteilung nach Zielgruppen
-* Beliebte vs. wenig genutzte Zertifikate
+## 3.4.3 Zertifikats-Monitoring
 
-**Detailansichten pro Zertifikat:**
-* Liste aller Teilnehmenden mit Status
-* Fortschrittsverteilung
-* Kritische Teilnehmende (lange Inaktivität)
+#### /F 342/ (&rarr; /LF 3.4.3/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Zertifikats-Monitoring durchführen |
+| **Beschreibung**       | Ermöglicht die Überwachung und Analyse von Zertifikatsprogrammen mit Kennzahlen zu aktiven Teilnehmenden, Abschlussquoten und Fortschrittsverteilung |
+| **Eingabedaten**       | Zertifikatsprogramm-ID (optional für Detailansicht), Zeitraum, Zielgruppe |
+| **Ausgabedaten**       | Aktive Teilnehmende pro Zertifikat, Abschlussquoten, Durchschnittliche Dauer bis Abschluss, Verteilung nach Zielgruppen, Beliebte vs. wenig genutzte Zertifikate, Teilnehmendenliste mit Status,             |Fortschrittsverteilung, Kritische Teilnehmende |
+| **Aktion**             | Das System lädt nach Auswahl der Ansicht Zertifikatsdaten und Teilnehmendenfortschritte, berechnet Statistiken, identifiziert kritische Teilnehmende und visualisiert die Fortschrittsverteilung |
+| **Vorbedingung**       | Benutzer ist als Administrator oder Zertifikatskoordinator*in authentifiziert, Zertifikatsprogramme sind definiert |
+| **Nachbedingung**      | Monitoring-Daten sind aktualisiert und angezeigt, bei Bedarf können Maßnahmen für kritische Teilnehmende eingeleitet werden |
+| **Seiteneffekte**      | Zugriff wird protokolliert, eventuell Trigger für automatische Benachrichtigungen an inaktive Teilnehmende |
 
-### 3.4.4 Datenexport
-**Formate:**
-* Excel (.xlsx)
-* CSV
-* PDF (formatierte Berichte)
-* JSON (für Drittsysteme)
+## 3.4.4 Datenexport
 
-**Vordefinierte Berichte:**
-* Jahresbericht
-* Semesterbericht
-* Fakultätsbericht
-* Zertifikatsbericht
-* Trainer*innen-Bericht
+#### /F 343/ (&rarr; /LF 3.4.4/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Datenexport durchführen |
+| **Beschreibung**       | Ermöglicht den Export von Reporting-Daten in verschiedenen Formaten, sowohl als vordefinierte Berichte als auch als individuell konfigurierbare Custom Reports |
+| **Eingabedaten**       | Exportformat (Excel, CSV, PDF, JSON), Berichtstyp (vordefiniert oder custom), Filterparameter, Report-Template (bei Custom Reports) |
+| **Ausgabedaten**       | Exportdatei im gewählten Format mit den angeforderten Daten |
+| **Aktion**             | Das System sammelt nach Auswahl von Exportformat und Berichtstyp sowie Konfiguration der Filter relevante Daten, formatiert sie entsprechend dem gewählten Format, generiert die Exportdatei und bietet einen |Download-Link an. Optional erfolgt bei geplanten Reports automatischer Versand per E-Mail |
+| **Vorbedingung**       | Benutzer verfügt über Export-Berechtigung, relevante Daten sind vorhanden |
+| **Nachbedingung**      | Exportdatei ist erstellt und steht zum Download bereit oder wurde versendet |
+| **Seiteneffekte**      | Temporäre Datei wird auf Server erstellt, Export wird geloggt, bei geplanten Reports wird E-Mail versendet |
 
-**Custom Reports:**
-* Individuell konfigurierbare Berichte
-* Speichern von Report-Templates
-* Automatischer Versand (geplante Reports)
+#### /F 344/ (&rarr; /LF 3.4.4/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Custom Report Template verwalten |
+| **Beschreibung**       | Ermöglicht das Erstellen, Speichern und Verwalten von individuell konfigurierbaren Report-Templates für wiederkehrende Auswertungen |
+| **Eingabedaten**       | Template-Name, Beschreibung, Datenquellen, Filterkriterien, Ausgabeformat, Visualisierungsoptionen, Zeitplan (für automatischen Versand) |
+| **Ausgabedaten**       | Gespeichertes Report-Template, Bestätigung der erfolgreichen Speicherung |
+| **Aktion**             | Das System ermöglicht im Template-Editor die Konfiguration von Report-Parametern, testet das Template mit aktuellen Daten, validiert die Konfiguration und speichert das Template in der Datenbank. Optional |wird ein Cronjob für automatischen Versand erstellt |
+| **Vorbedingung**       | Benutzer ist als Administrator authentifiziert |
+| **Nachbedingung**      | Template ist gespeichert und kann für zukünftige Exports verwendet werden |
+| **Seiteneffekte**      | Template wird in Datenbank gespeichert, bei Zeitplan wird Cronjob erstellt |
 
-### 3.4.5 Dashboards
-**Administrator-Dashboard:**
-* Übersicht aller wichtigen KPIs
-* Aktuelle Workshops und Buchungen
-* Warnungen (Unterauslastung, Überbuchungen)
-* Neueste Feedbacks
-* System-Benachrichtigungen
+## 3.4.5 Dashboards
 
-**Zertifikatskoordinator*innen-Dashboard:**
-* Teilnehmende des eigenen Zertifikats
-* Fortschrittsübersicht
-* Anstehende Workshops
-* Statistiken des eigenen Programms
+#### /F 345/ (&rarr; /LF 3.4.5/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Administrator-Dashboard anzeigen |
+| **Beschreibung**       | Stellt eine zentrale Übersicht aller wichtigen KPIs, aktuellen Workshops, Buchungen, Warnungen und System-Benachrichtigungen für Administratoren dar |
+| **Eingabedaten**       | Benutzer-Authentifizierung, optionale Filter für Zeitraum |
+| **Ausgabedaten**       | Übersicht aller wichtigen KPIs, Liste aktueller Workshops und Buchungen, Warnungen (Unterauslastung, Überbuchungen), Neueste Feedbacks, System-Benachrichtigungen |
+| **Aktion**             | Das System authentifiziert den Benutzer als Administrator, lädt aktuelle KPI-Daten, identifiziert kritische Situationen, lädt neueste Feedbacks und Benachrichtigungen, aggregiert alle Informationen und zeigt |das Dashboard mit regelmäßiger Auto-Aktualisierung an |
+| **Vorbedingung**       | Benutzer ist als Administrator authentifiziert, System ist initialisiert |
+| **Nachbedingung**      | Dashboard ist angezeigt und zeigt aktuelle Systeminformationen |
+| **Seiteneffekte**      | Dashboard-Zugriff wird geloggt, regelmäßige Datenbankabfragen für Auto-Refresh |
 
-**Trainer*innen-Dashboard:**
-* Eigene Workshops
-* Teilnehmendenlisten
-* Bewertungen und Feedback
-* Anstehende Termine
+#### /F 346/ (&rarr; /LF 3.4.5/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Zertifikatskoordinator*innen-Dashboard anzeigen |
+| **Beschreibung**       | Bietet Zertifikatskoordinatoren eine spezifische Übersicht über Teilnehmende, Fortschritte und Statistiken des eigenen Zertifikatsprogramms |
+| **Eingabedaten**       | Benutzer-Authentifizierung, Zertifikatsprogramm-Zuordnung |
+| **Ausgabedaten**       | Teilnehmende des eigenen Zertifikats, Fortschrittsübersicht (grafisch), Liste anstehender Workshops, Statistiken des eigenen Programms |
+| **Aktion**             | Das System authentifiziert den Benutzer als Zertifikatskoordinator*in, ermittelt das zugeordnete Zertifikatsprogramm, lädt Teilnehmendendaten, berechnet Fortschritte und Statistiken und zeigt das Dashboard |mit programmspezifischen Daten an |
+| **Vorbedingung**       | Benutzer ist als Zertifikatskoordinator*in authentifiziert und einem Programm zugeordnet |
+| **Nachbedingung**      | Dashboard zeigt aktuelle Informationen zum zugeordneten Zertifikatsprogramm |
+| **Seiteneffekte**      | Dashboard-Zugriff wird geloggt |
+
+#### /F 347/ (&rarr; /LF 3.4.5/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Trainer*innen-Dashboard anzeigen |
+| **Beschreibung**       | Stellt Trainern eine persönliche Übersicht ihrer Workshops, Teilnehmendenlisten, Bewertungen und anstehenden Termine bereit |
+| **Eingabedaten**       | Benutzer-Authentifizierung, Trainer-ID |
+| **Ausgabedaten**       | Liste eigener Workshops (vergangene und zukünftige), Teilnehmendenlisten der eigenen Workshops, Bewertungen und Feedback, Anstehende Termine |
+| **Aktion**             | Das System authentifiziert den Benutzer als Trainer* in, lädt alle Workshops der Trainer*in, lädt Teilnehmendenlisten, ruft Bewertungen und Feedback ab, identifiziert kommende Termine und zeigt das Dashboard |mit trainerspezifischen Daten an |
+| **Vorbedingung**       | Benutzer ist als Trainer*in authentifiziert und mindestens einem Workshop zugeordnet |
+| **Nachbedingung**      | Dashboard zeigt aktuelle Informationen zu den eigenen Workshops |
+| **Seiteneffekte**      | Dashboard-Zugriff wird geloggt, Trainer*in kann Anwesenheit erfassen über das Dashboard |
+
+#### /F 348/ (&rarr; /LF 3.4.5/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Dashboard-Warnung generieren |
+| **Beschreibung**       | Automatisches System zur Identifikation und Anzeige von kritischen Situationen (Unterauslastung, Überbuchungen, lange Inaktivität) auf den Dashboards |
+| **Eingabedaten**       | Workshop-Daten (Buchungsstatus, Min/Max Teilnehmende), Teilnehmendendaten (letzte Aktivität), Systemschwellwerte |
+| **Ausgabedaten**       | Warnmeldungen mit Priorität (kritisch, wichtig, informativ), betroffene Entitäten (Workshop-ID, Teilnehmer-ID), empfohlene Aktionen |
+| **Aktion**             | Das System prüft kontinuierlich definierte Schwellwerte, vergleicht bei Unterauslastung aktuelle Buchungen mit Mindestteilnehmendenzahl, prüft auf Überbuchungen, identifiziert inaktive Teilnehmende, |generiert Warnungen mit entsprechendem Schweregrad und zeigt diese auf relevanten Dashboards an |
+| **Vorbedingung**       | Schwellwerte für Warnungen sind definiert, relevante Daten sind vorhanden |
+| **Nachbedingung**      | Warnung ist erstellt und auf Dashboard(s) sichtbar, optional wurde Benachrichtigung versendet |
+| **Seiteneffekte**      | Warnung wird in Datenbank gespeichert, eventuell automatische E-Mail-Benachrichtigung, Log-Eintrag wird erstellt |
 
 ## 3.5 Feedback- und Evaluationssystem
 ### 3.5.1 Workshop-Evaluation
