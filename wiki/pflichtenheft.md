@@ -497,43 +497,33 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Anstehende Termine
 
 ## 3.5 Feedback- und Evaluationssystem
+
 ### 3.5.1 Workshop-Evaluation
-**Zeitpunkt:**
-* Automatische E-Mail nach Workshop-Ende
-* Erinnerung nach X Tagen bei fehlender Evaluation [Zu definieren]
-* Optional: Pre-Workshop-Survey
-
-**Fragebogen - Standardfragen (Skala 1-5):**
-* Gesamtzufriedenheit
-* Erreichung der Lernziele
-* Qualität der Inhalte
-* Kompetenz der Trainer*in
-* Organisation
-* Praxisrelevanz
-
-**Freitextfelder:**
-* Was hat Ihnen besonders gefallen?
-* Verbesserungsvorschläge
-* Kompetenzzuwachs (Selbsteinschätzung)
-* Workshop-spezifische Zusatzfragen (optional)
-
-**Auswertung:**
-* Automatische Zusammenfassung
-* Anzeige für Trainer*innen und Administratoren
-* Anonymisierung bei Freitextantworten (optional)
+#### /F 351/ (&rarr; /LF 3.5.1/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop-Evaluation durchführen |
+| **Beschreibung**       | Erfasst Feedback der Teilnehmenden zu Workshops, inklusive standardisierter Fragen, Freitextfeldern und optionaler Pre-Workshop-Surveys |
+| **Eingabedaten**       | Zeitpunkt der Evaluation (automatische E-Mail nach Workshop, Erinnerung nach X Tagen, optional Pre-Workshop-Survey), Antworten auf Standardfragen (Skala 1-5), Freitextantworten, optionale Workshop-spezifische Zusatzfragen |
+| **Ausgabedaten**       | Zusammenfassung der Evaluation, Anzeige für Trainer*innen und Administratoren, optional anonymisierte Freitextantworten |
+| **Aktion**             | System sendet automatische E-Mail an Teilnehmende <br> Aggregiert Antworten nach Auswertungszeitpunkt <br> Berechnet Durchschnittswerte der Standardfragen <br> Visualisiert Ergebnisse für Trainer*innen und Administratoren <br> Optional: Anonymisierung der Freitextantworten |
+| **Vorbedingung**       | Benutzer ist als Administrator oder Trainer*in authentifiziert, Workshop ist abgeschlossen |
+| **Nachbedingung**      | Ergebnisse der Workshop-Evaluation stehen für Analyse und Feedback bereit |
+| **Seiteneffekte**      | Versand- und Zugriffsvorgänge werden im Log protokolliert |
 
 ### 3.5.2 Kompetenzbasierte Selbsteinschätzung
-**Pre-Post-Vergleich:**
-* Selbsteinschätzung vor Workshop (optional)
-* Selbsteinschätzung nach Workshop
-* Visualisierung des Kompetenzzuwachses
+#### /F 352/ (&rarr; /LF 3.5.2/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Selbsteinschätzung der Teilnehmenden erfassen und vergleichen |
+| **Beschreibung**       | Erfasst die Kompetenz der Teilnehmenden vor und nach Workshops, um den Lernfortschritt zu visualisieren |
+| **Eingabedaten**       | Selbsteinschätzung vor Workshop (optional), Selbsteinschätzung nach Workshop, Kompetenzskala 1-5 |
+| **Ausgabedaten**       | Visualisierung des Kompetenzzuwachses, Vergleich Pre-Post, aggregierte Statistiken |
+| **Aktion**             | System sammelt Selbsteinschätzungen <br> Berechnet Veränderung des Kompetenzniveaus <br> Visualisiert Fortschritt für Trainer*innen und Administratoren |
+| **Vorbedingung**       | Benutzer hat Workshop besucht und Selbsteinschätzungen abgegeben |
+| **Nachbedingung**      | Kompetenzzuwachs ist sichtbar und auswertbar |
+| **Seiteneffekte**      | Zugriff und Auswertung werden im System-Log protokolliert |
 
-**Kompetenzskala:**
-* 1 = Keine Kenntnisse
-* 2 = Grundkenntnisse
-* 3 = Fortgeschritten
-* 4 = Kompetent
-* 5 = Expert*in
 
 # 4 Zusatzfunktionen (optional, priorisiert)
 ## 4.1 Priorität A (Wünschenswert für Phase 1)
