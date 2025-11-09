@@ -1,15 +1,18 @@
 # Pflichtenheft
+
 **Veranstaltungsmanagementsoftware für akademische Personalentwicklung**  
 **Projekt:** Entwicklung einer webbasierten Veranstaltungsmanagementsoftware  
 **Auftraggeber:** Bergische Universität Wuppertal, Andre Urban  
 
-| Version | Autor    | Datum      | Kommentar                                                  |
-|---------|----------|------------|------------------------------------------------------------|
-| 0.1     | Stachura | 2025-10-28 | Erste Version                                              |
-| 0.2     | Stachura | 2025-10-29 | Konsolidierung mit Lastenheft, Ergänzung fehlender Details |
-| 0.3     | Wallrodt | 2025-11-04 | Übertragung nach Markdown                                  |
+| Version | Datum      | Kommentar                                                  |
+|---------|------------|------------------------------------------------------------|
+| 0.1     | 2025-10-28 | Erste Version                                              |
+| 0.2     | 2025-10-29 | Konsolidierung mit Lastenheft, Ergänzung fehlender Details |
+| 0.3     | 2025-11-04 | Übertragung nach Markdown                                  |
+| 1.0     | 2025-11-09 | Überarbeitung und hinzufügen von Funktionsbeschreibungen   |
 
-# 1 Einleitung 
+# 1 Einleitung
+
 ## 1.1 Projektbeschreibung
 Die zu entwickelnde Software dient der Organisation, Durchführung und dem Monitoring von Workshops und
 Zertifikatskursen im Rahmen der akademischen Personalentwicklung an der Bergischen Universität Wuppertal. Das
@@ -29,13 +32,15 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Mitarbeitende externer Universitäten
 
 # 2 Systemarchitektur und technische Rahmenbedingungen
+
 ## 2.1 Plattform
-* **Art:** Webbasierte Anwendung
+* **Art:** Webbasierte Anwendung (Vaadin-Framework für Frontend und Backend, und MariaDB als Datenbank)
 * **Design:** Responsive Design für Desktop und mobile Endgeräte
 * **Hosting:** Zunächst Lokale Testversion, später auf Universitätsserver
 * **Architektur:** Modularer Aufbau für zukünftige Erweiterbarkeit
 
 ## 2.2 Technische Anforderungen
+
 ### 2.2.1 Sicherheit
 * Verschlüsselte Datenübertragung (TLS 1.3)
 * DSGVO-konforme Datenspeicherung und -verarbeitung
@@ -57,54 +62,13 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Responsive Design für Tablets und Smartphones
 * Barrierefreiheit nach WCAG 2.1 Level AA
 
-## 2.3 Optionale Systemintegrationen
-### 2.3.1 Shibboleth Single Sign-On
-* Implementierung des Shibboleth-Protokolls (SAML 2.0) nach Universitätsrichtlinien
-* Authentifizierung über universitäre Zugangsdaten
-* Automatische Profilerstellung beim ersten Login
-* Rollenbasierte Zuordnung basierend auf Shibboleth-Metadaten
-* Automatische Synchronisation von Nutzerdaten
-* DSGVO-konforme Datenminimierung
-
-**Zu übertragende Metadaten:**
-* Name, Vorname
-* E-Mail-Adresse
-* Fakultät/Einrichtungszugehörigkeit
-* Nutzerrolle (Student, Mitarbeiter, Professor)
-
-### 2.3.2 Zoom-API Integration
-* OAuth 2.0 Authentifizierung
-* Automatische Erstellung von Zoom-Meetings für Online-Workshops
-* Versand von Zoom-Links an Teilnehmende
-* Synchronisation von Meeting-Daten
-* Webhook für Meeting-Events
-
-### 2.3.3 Raumplanungssystem
-* [Zu klären: Welches Raumplanungssystem wird verwendet? hisinone?]
-* Verfügbarkeitsabgleich von Räumen
-* Automatische Raumbuchung
-* RESTful API oder Webservice-Integration
-
-### 2.3.5 Learning Management System
-* Moodle/ILIAS Web Services
-* Kurssynchronisation
-* Notenaustausch
-* SSO-Integration
-
-### 2.3.6 HR-System
-* Mitarbeiterdaten-Synchronisation
-* Personalentwicklungspläne
-* Reporting-Schnittstelle
-
-### 2.3.7 Ticketsystem
-* Für Supportanfragen
-
 # 3 Funktionale Anforderungen
+
 ## 3.1 Workshopplanung und -verwaltung
 
 ### 3.1.1 Workshop verwalten
 
-#### /F 10/ (&rarr; /LF 3.1.1/)
+#### /F 10/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop Daten speichern/bearbeiten |
@@ -116,7 +80,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
-#### /F 11/ (&rarr; /LF 3.1.1/)
+#### /F 11/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop veröffentlichen |
@@ -128,7 +92,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
-#### /F 12/ (&rarr; /LF 3.1.1/)
+#### /F 12/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop zurücknehmen |
@@ -140,7 +104,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
-#### /F 13/ (&rarr; /LF 3.1.1/)
+#### /F 13/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop duplizieren |
@@ -152,7 +116,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Neuer Workshop ist noch nicht veröffentlicht |
 | **Seiteneffekte**      | Keine |
 
-#### /F 14/ (&rarr; /LF 3.1.1/)
+#### /F 14/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop in Serie umwandeln |
@@ -166,7 +130,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 
 ### 3.1.2 Workshopkalender
 
-#### /F 20/ (&rarr; /LF 3.1.2/)
+#### /F 20/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshopkalender ansehen |
@@ -178,7 +142,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
-#### /F 21/ (&rarr; /LF 3.1.2/)
+#### /F 21/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshopkalender exportieren/teilen |
@@ -192,19 +156,19 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 
 ### 3.1.3 Workshop-Buchung
 
-#### /F 30/ (&rarr; /LF 3.1.3/)
+#### /F 30/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop buchen |
 | **Beschreibung**       | Nutzer können ausgewähte Workshops belegen. |
 | **Eingabedaten**       | Workshop <br> Titel (Dropdown: Herr/Frau/Divers) <br> Name (automatisch aus Shibboleth übernommen, editierbar) <br> Vorname (automatisch aus Shibboleth übernommen, editierbar) <br> E-Mail (automatisch aus Shibboleth übernommen) <br> Einrichtung/Fakultät (automatisch aus Shibboleth übernommen, editierbar) <br> Angestrebtes Zertifikat (Dropdown mit "Keines" als Option) <br> Einverständnis Vorgesetzte*r (Checkbox, Pflichtfeld) <br> Zustimmung Datenschutzerklärung (Checkbox mit Link, Pflichtfeld) <br> Bemerkungen/besondere Bedürfnisse (optionales Textfeld) |
-| **Ausgabedaten**       | Bestätigungs-E-Mail mit: <br> Workshop-Details <br> Zoom-Link (bei Online-Workshops) <br> Raumangabe (bei Präsenz) <br> iCal-Anhang <br> Stornierungslink <br> Eintrag im persönlichen Portfolio <br> Warteliste bei ausgebuchten Workshops |
+| **Ausgabedaten**       | Bestätigungs-E-Mail mit: <br> • Workshop-Details <br> • Zoom-Link (bei Online-Workshops) <br> • Raumangabe (bei Präsenz) <br> • iCal-Anhang <br> • Stornierungslink <br> • Eintrag im persönlichen Portfolio <br> • Warteliste bei ausgebuchten Workshops |
 | **Aktion**             | 1. Workshop auswählen <br> 2. Formular ausfüllen |
 | **Vorbedingung**       | Angemeldet |
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Bei Warteliste nachrücken |
 
-#### /F 31/ (&rarr; /LF 3.1.3/)
+#### /F 31/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop automatisch stornieren |
@@ -216,9 +180,21 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
+#### /F 31/ (&rarr; /LF 3.1/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop stornieren |
+| **Beschreibung**       | Nutzer werden aus Workshops abgemeldet, wenn diese den Workshop stornieren |
+| **Eingabedaten**       | Workshop |
+| **Ausgabedaten**       | Keine |
+| **Aktion**             | 1. Workshop auswählen <br> 2. Workshop stornieren |
+| **Vorbedingung**       | Angemeldet |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
+
 ### 3.1.4 Teilnehmendenverwaltung
 
-#### /F 40/ (&rarr; /LF 3.1.4/)
+#### /F 40/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop Teilnehmende anzeigen |
@@ -230,7 +206,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
-#### /F 41/ (&rarr; /LF 3.1.4/)
+#### /F 41/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop Teilnehmende exportieren |
@@ -242,7 +218,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
-#### /F 42/ (&rarr; /LF 3.1.4/)
+#### /F 42/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop Teilnehmende manuell hinzufügen/entfernen |
@@ -254,7 +230,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
-#### /F 43/ (&rarr; /LF 3.1.4/)
+#### /F 43/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop Teilnehmender Anwesenheit bestätigen |
@@ -266,7 +242,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
-#### /F 44/ (&rarr; /LF 3.1.4/)
+#### /F 44/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop Teilnehmende manuell zur Wartelsite hinzufügen/entfernen |
@@ -278,7 +254,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
-#### /F 45/ (&rarr; /LF 3.1.4/)
+#### /F 45/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop Teilnehmende Globales Mailing |
@@ -290,7 +266,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
-#### /F 46/ (&rarr; /LF 3.1.4/)
+#### /F 46/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop Teilnehmende Notiz |
@@ -302,7 +278,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Keine |
 | **Seiteneffekte**      | Keine |
 
-#### /F 47/ (&rarr; /LF 3.1.4/)
+#### /F 47/ (&rarr; /LF 3.1/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop Teilnehmende Status |
@@ -315,9 +291,10 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Seiteneffekte**      | Keine |
 
 ## 3.2 Teilnehmendenportfolio
-## 3.2.1 Persönliches Dashboard
 
-#### /F 010/ (&rarr; /LF 3.2.1/)
+### 3.2.1 Persönliches Dashboard
+
+#### /F 060/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Dashboard-Übersicht anzeigen |
@@ -329,9 +306,9 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Dashboard wird angezeigt, keine Datenänderungen |
 | **Seiteneffekte**      | Keine |
 
-## 3.2.2 Meine Workshops
+### 3.2.2 Meine Workshops
 
-#### /F 020/ (&rarr; /LF 3.2.2/)
+#### /F 070/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop-Übersicht anzeigen |
@@ -343,7 +320,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Workshop-Liste wird angezeigt, keine Datenänderungen |
 | **Seiteneffekte**      | Keine |
 
-#### /F 030/ (&rarr; /LF 3.2.2/)
+#### /F 071/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop-Details anzeigen |
@@ -355,7 +332,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Detailansicht wird angezeigt, keine Datenänderungen |
 | **Seiteneffekte**      | Keine |
 
-#### /F 040/ (&rarr; /LF 3.2.2/)
+#### /F 072/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Teilnahmebescheinigung herunterladen |
@@ -367,7 +344,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | PDF wird generiert und zum Download angeboten, Download-Zeitpunkt wird in Datenbank protokolliert |
 | **Seiteneffekte**      | Keine |
 
-#### /F 050/ (&rarr; /LF 3.2.2/)
+#### /F 073/ (&rarr; /LF 3.2)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop-Notizen hinzufügen/bearbeiten |
@@ -379,7 +356,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Notizen sind im Workshop-Datensatz des Benutzers in der Datenbank hinterlegt |
 | **Seiteneffekte**      | Keine |
 
-#### /F 060/ (&rarr; /LF 3.2.2/)
+#### /F 074/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop bewerten |
@@ -391,21 +368,9 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Bewertung ist in der Datenbank hinterlegt, Workshop ist als bewertet markiert |
 | **Seiteneffekte**      | Durchschnittsbewertung des Workshops wird aktualisiert |
 
-#### /F 070/ (&rarr; /LF 3.2.2/)
-|                        |                        |
-|------------------------|------------------------|
-| **Funktion**           | Workshop zum Kalender hinzufügen |
-| **Beschreibung**       | Generiert eine Kalenderdatei (iCal/ICS) für einen gebuchten Workshop |
-| **Eingabedaten**       | Workshop-ID, Benutzer-ID |
-| **Ausgabedaten**       | ICS-Datei zum Download oder Kalenderintegration |
-| **Aktion**             | Das System generiert eine standardisierte Kalenderdatei (iCal-Format) mit den Workshop-Informationen (Titel, Datum, Uhrzeit, Ort, Beschreibung) und bietet diese zum Download an oder ermöglicht die direkte Integration in den Kalender des Benutzers |
-| **Vorbedingung**       | Workshop ist gebucht |
-| **Nachbedingung**      | ICS-Datei wird generiert und zum Download angeboten |
-| **Seiteneffekte**      | Keine |
+### 3.2.3 Zertifikatsfortschritt
 
-## 3.2.3 Zertifikatsfortschritt
-
-#### /F 080/ (&rarr; /LF 3.2.3/)
+#### /F 080/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Zertifikatsübersicht anzeigen |
@@ -417,7 +382,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Zertifikatsübersicht wird angezeigt, keine Datenänderungen |
 | **Seiteneffekte**      | Keine |
 
-#### /F 090/ (&rarr; /LF 3.2.3/)
+#### /F 081/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Zertifikatsdetails anzeigen |
@@ -429,7 +394,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Detailansicht wird angezeigt, keine Datenänderungen |
 | **Seiteneffekte**      | Keine |
 
-#### /F 100/ (&rarr; /LF 3.2.3/)
+#### /F 082/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Zertifikat auswählen/ändern |
@@ -441,7 +406,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Zertifikatsauswahl ist im Benutzerprofil in der Datenbank hinterlegt |
 | **Seiteneffekte**      | Dashboard wird aktualisiert und zeigt Fortschritt des neuen Zertifikats an |
 
-#### /F 110/ (&rarr; /LF 3.2.3/)
+#### /F 083/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Empfohlene Workshops zur Vervollständigung anzeigen |
@@ -453,7 +418,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Empfehlungsliste wird angezeigt, keine Datenänderungen |
 | **Seiteneffekte**      | Keine |
 
-#### /F 120/ (&rarr; /LF 3.2.3/)
+#### /F 084/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Abschlussdauer schätzen |
@@ -465,7 +430,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Schätzung wird angezeigt und in Datenbank gespeichert |
 | **Seiteneffekte**      | Keine |
 
-#### /F 130/ (&rarr; /LF 3.2.3/)
+#### /F 085/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Zertifikat-PDF herunterladen |
@@ -477,9 +442,9 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | PDF wird generiert, Download-Zeitpunkt wird in Datenbank protokolliert |
 | **Seiteneffekte**      | Zertifikat wird als "heruntergeladen" markiert |
 
-## 3.2.4 Microcredentials
+### 3.2.4 Microcredentials
 
-#### /F 140/ (&rarr; /LF 3.2.4/)
+#### /F 100/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Microcredentials-Übersicht anzeigen |
@@ -491,7 +456,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Microcredentials-Übersicht wird angezeigt, keine Datenänderungen |
 | **Seiteneffekte**      | Keine |
 
-#### /F 150/ (&rarr; /LF 3.2.4/)
+#### /F 101/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Microcredential-Details anzeigen |
@@ -503,7 +468,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Detailansicht wird angezeigt, keine Datenänderungen |
 | **Seiteneffekte**      | Keine |
 
-#### /F 160/ (&rarr; /LF 3.2.4/)
+#### /F 102/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Microcredential-Nachweis herunterladen |
@@ -515,7 +480,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | PDF wird generiert, Download-Zeitpunkt wird in Datenbank protokolliert |
 | **Seiteneffekte**      | Keine |
 
-#### /F 170/ (&rarr; /LF 3.2.4/)
+#### /F 103/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Verknüpfte Workshops zu Microcredential anzeigen |
@@ -527,9 +492,9 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Workshop-Liste wird angezeigt, keine Datenänderungen |
 | **Seiteneffekte**      | Keine |
 
-## 3.2.5 Dokumente und Nachweise
+### 3.2.5 Dokumente und Nachweise
 
-#### /F 180/ (&rarr; /LF 3.2.5/)
+#### /F 120/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Dokumentenübersicht anzeigen |
@@ -541,7 +506,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Dokumentenübersicht wird angezeigt, keine Datenänderungen |
 | **Seiteneffekte**      | Keine |
 
-#### /F 190/ (&rarr; /LF 3.2.5/)
+#### /F 121/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Einzelnes Dokument herunterladen |
@@ -553,7 +518,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | PDF wird zum Download angeboten, Download-Zeitpunkt wird protokolliert |
 | **Seiteneffekte**      | Keine |
 
-#### /F 200/ (&rarr; /LF 3.2.5/)
+#### /F 122/ (&rarr; /LF 3.2/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Sammelübersicht generieren |
@@ -565,22 +530,11 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | PDF wird generiert und zum Download angeboten, Generierungszeitpunkt wird protokolliert |
 | **Seiteneffekte**      | Keine |
 
-#### /F 210/ (&rarr; /LF 3.2.5/)
-|                        |                        |
-|------------------------|------------------------|
-| **Funktion**           | Kompetenzbericht generieren |
-| **Beschreibung**       | Erstellt einen detaillierten Kompetenzbericht basierend auf absolvierten Workshops |
-| **Eingabedaten**       | Benutzer-ID, optionale Filterparameter (Kompetenzbereich, Zeitraum) |
-| **Ausgabedaten**       | PDF-Datei mit Kompetenzbericht |
-| **Aktion**             | Das System analysiert alle absolvierten Workshops und erstellt einen Kompetenzbericht, der folgende Elemente enthält: <br>- Übersicht erworbener Kompetenzen nach Kategorien <br>- Detaillierung der Kompetenzen mit zugeordneten Workshops <br>- Kompetenzniveau (falls im System hinterlegt) <br>- Empfehlungen für weiterführende Qualifizierungen |
-| **Vorbedingung**       | Benutzer hat mindestens einen Workshop absolviert |
-| **Nachbedingung**      | PDF wird generiert und zum Download angeboten, Generierungszeitpunkt wird protokolliert |
-| **Seiteneffekte**      | Keine |
-
 ## 3.3 Verwaltung von Microcredentials
 
 ### 3.3.1 Microcredential-Erstellung (Administrator)
-#### /F 331/ (&rarr; /LF 3.3.1/)
+
+#### /F 140/ (&rarr; /LF 3.3/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Microcredential erstellen |
@@ -593,7 +547,8 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Seiteneffekte**      | Erstellung wird im System-Log protokolliert |
 
 ### 3.3.2 Vergabe von Microcredentials
-#### /F 332/ (&rarr; /LF 3.3.2/)
+
+#### /F 150/ (&rarr; /LF 3.3/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Microcredential vergeben |
@@ -606,7 +561,8 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Seiteneffekte**      | Vergabe wird im System-Log erfasst |
 
 ### 3.3.3 Microcredential-Tracking
-#### /F 333/ (&rarr; /LF 3.3.3/)
+
+#### /F 160/ (&rarr; /LF 3.3/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Microcredential-Tracking durchführen |
@@ -620,9 +576,10 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 
 
 ## 3.4 Reporting und Monitoring
-## 3.4.1 Teilnehmendenstatistiken
 
-#### /F 340/ (&rarr; /LF 3.4.1/)
+### 3.4.1 Teilnehmendenstatistiken
+
+#### /F 170/ (&rarr; /LF 3.4/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Teilnehmendenstatistiken generieren |
@@ -634,9 +591,9 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Statistiken werden angezeigt und können exportiert werden |
 | **Seiteneffekte**      | Aufruf wird im Log protokolliert |
 
-## 3.4.2 Workshop-Reporting
+### 3.4.2 Workshop-Reporting
 
-#### /F 341/ (&rarr; /LF 3.4.2/)
+#### /F 180/ (&rarr; /LF 3.4/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop-Report erstellen |
@@ -648,9 +605,9 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Workshop-Report ist erstellt und kann weiterverarbeitet werden |
 | **Seiteneffekte**      | Report-Generierung wird geloggt, temporäre Dateien werden bei Export erstellt |
 
-## 3.4.3 Zertifikats-Monitoring
+### 3.4.3 Zertifikats-Monitoring
 
-#### /F 342/ (&rarr; /LF 3.4.3/)
+#### /F 190/ (&rarr; /LF 3.4/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Zertifikats-Monitoring durchführen |
@@ -662,9 +619,9 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Monitoring-Daten sind aktualisiert und angezeigt, bei Bedarf können Maßnahmen für kritische Teilnehmende eingeleitet werden |
 | **Seiteneffekte**      | Zugriff wird protokolliert, eventuell Trigger für automatische Benachrichtigungen an inaktive Teilnehmende |
 
-## 3.4.4 Datenexport
+### 3.4.4 Datenexport
 
-#### /F 343/ (&rarr; /LF 3.4.4/)
+#### /F 200/ (&rarr; /LF 3.4/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Datenexport durchführen |
@@ -676,7 +633,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Exportdatei ist erstellt und steht zum Download bereit oder wurde versendet |
 | **Seiteneffekte**      | Temporäre Datei wird auf Server erstellt, Export wird geloggt, bei geplanten Reports wird E-Mail versendet |
 
-#### /F 344/ (&rarr; /LF 3.4.4/)
+#### /F 201/ (&rarr; /LF 3.4/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Custom Report Template verwalten |
@@ -688,9 +645,9 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Template ist gespeichert und kann für zukünftige Exports verwendet werden |
 | **Seiteneffekte**      | Template wird in Datenbank gespeichert, bei Zeitplan wird Cronjob erstellt |
 
-## 3.4.5 Dashboards
+### 3.4.5 Dashboards
 
-#### /F 345/ (&rarr; /LF 3.4.5/)
+#### /F 210/ (&rarr; /LF 3.4/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Administrator-Dashboard anzeigen |
@@ -702,7 +659,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Dashboard ist angezeigt und zeigt aktuelle Systeminformationen |
 | **Seiteneffekte**      | Dashboard-Zugriff wird geloggt, regelmäßige Datenbankabfragen für Auto-Refresh |
 
-#### /F 346/ (&rarr; /LF 3.4.5/)
+#### /F 211/ (&rarr; /LF 3.4/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Zertifikatskoordinator*innen-Dashboard anzeigen |
@@ -714,7 +671,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Dashboard zeigt aktuelle Informationen zum zugeordneten Zertifikatsprogramm |
 | **Seiteneffekte**      | Dashboard-Zugriff wird geloggt |
 
-#### /F 347/ (&rarr; /LF 3.4.5/)
+#### /F 212/ (&rarr; /LF 3.4/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Trainer*innen-Dashboard anzeigen |
@@ -726,7 +683,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Dashboard zeigt aktuelle Informationen zu den eigenen Workshops |
 | **Seiteneffekte**      | Dashboard-Zugriff wird geloggt, Trainer*in kann Anwesenheit erfassen über das Dashboard |
 
-#### /F 348/ (&rarr; /LF 3.4.5/)
+#### /F 213/ (&rarr; /LF 3.4/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Dashboard-Warnung generieren |
@@ -741,7 +698,8 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 ## 3.5 Feedback- und Evaluationssystem
 
 ### 3.5.1 Workshop-Evaluation
-#### /F 351/ (&rarr; /LF 3.5.1/)
+
+#### /F 230/ (&rarr; /LF 3.5/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Workshop-Evaluation durchführen |
@@ -754,7 +712,8 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Seiteneffekte**      | Versand- und Zugriffsvorgänge werden im Log protokolliert |
 
 ### 3.5.2 Kompetenzbasierte Selbsteinschätzung
-#### /F 352/ (&rarr; /LF 3.5.2/)
+
+#### /F 240/ (&rarr; /LF 3.5/)
 |                        |                        |
 |------------------------|------------------------|
 | **Funktion**           | Selbsteinschätzung der Teilnehmenden erfassen und vergleichen |
@@ -766,9 +725,109 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 | **Nachbedingung**      | Kompetenzzuwachs ist sichtbar und auswertbar |
 | **Seiteneffekte**      | Zugriff und Auswertung werden im System-Log protokolliert |
 
+## 3.6 Mehrsprachigkeit
+
+### 3.6.1 Unterstützte Sprachen
+
+#### /F 250/ (→ /LF 3.5/)
+| Funktion | Sprachen festlegen |
+| :--- | :--- |
+| **Beschreibung** | Festlegung der Sprachen, die in der Anwendung unterstützt werden. |
+| **Eingabedaten** | Keine |
+| **Ausgabedaten** | Liste der verfügbaren Sprachen. |
+| **Aktion** | Unterstützung der folgenden Sprachen: <br> • Deutsch (Standardsprache)<br> • Englisch<br> • [Optional] Weitere Sprachen |
+| **Vorbedingung** | Die Sprachressourcen müssen vorliegen. |
+| **Nachbedingung** | Die Sprachen sind zur Auswahl verfügbar. |
+| **Seiteneffekte** | Keine |
+
+### 3.6.2 Übersetzungsumfang
+
+#### /F 260/ (→ /LF 3.5/)
+| Funktion | Übersetzungsinhalte |
+| :--- | :--- |
+| **Beschreibung** | Definition, welche Komponenten und Inhalte mehrsprachig verfügbar sein müssen. |
+| **Eingabedaten** | Keine |
+| **Ausgabedaten** | Übersetzte Komponenten. |
+| **Aktion** | Sicherstellung der Mehrsprachigkeit für: <br> • Vollständige UI-Übersetzung<br> • Workshop-Inhalte (pflegbar)<br> • Automatische E-Mails<br> • Hilfetexte und Dokumentation |
+| **Vorbedingung** | Redaktionelle Übersetzungen müssen vorliegen. |
+| **Nachbedingung** | Alle definierten Bereiche sind mehrsprachig. |
+| **Seiteneffekte** | Erhöhter Pflegeaufwand für Inhalte. |
+
+### 3.6.3 Sprachwahl
+
+#### /F 270/ (→ /LF 3.5/)
+| Funktion | Sprachmechanismus |
+| :--- | :--- |
+| **Beschreibung** | Definition der Mechanismen, über die Nutzer die Sprache der Anwendung festlegen können. |
+| **Eingabedaten** | Browsereinstellungen (optional), manuelle Benutzerauswahl. |
+| **Ausgabedaten** | Die Benutzeroberfläche in der gewählten Sprache. |
+| **Aktion** | Implementierung folgender Sprachwahl-Mechanismen: <br> • Automatische Erkennung (Browser)<br> • Manuelle Umschaltung<br> • Speicherung der Präferenz (im Profil) |
+| **Vorbedingung** | Die Sprachen aus 7.1 sind verfügbar. |
+| **Nachbedingung** | Die UI wird in der gewünschten Sprache angezeigt. |
+| **Seiteneffekte** | Keine |
+
+## 3.7 Benachrichtigungssystem
+
+### 3.7.1 E-Mail-Benachrichtigungen (Teilnehmende)
+
+#### /F 280/ (&rarr; /LF 3.1/)
+| | |
+|------------------------|------------------------|
+| **Funktion** | Buchungsbestätigung senden |
+| **Beschreibung** | Das System sendet automatisch eine E-Mail an Teilnehmende, um eine erfolgreiche Workshop-Buchung zu bestätigen. |
+| **Eingabedaten** | Teilnehmerdaten (Name, E-Mail), Workshop-Daten (Name, Datum, Ort), Buchungs-ID |
+| **Ausgabedaten** | Bestätigungs-E-Mail |
+| **Aktion** | 1. Teilnehmender schließt Buchung ab.<br>2. System generiert E-Mail-Inhalt.<br>3. System sendet E-Mail an Teilnehmer. |
+| **Vorbedingung** | Buchung ist erfolgreich abgeschlossen und im System gespeichert. |
+| **Nachbedingung** | E-Mail-Versand wird protokolliert. Teilnehmer erhält die Bestätigungs-E-Mail. |
+| **Seiteneffekte** | Keine (außer der Protokollierung). |
+
+### 3.7.2 E-Mail-Benachrichtigungen (Administratoren/Koordinatoren)
+
+#### /F 290/ (&rarr; /LF 3.1/)
+| | |
+|------------------------|------------------------|
+| **Funktion** | Neue Buchung benachrichtigen (Admin) |
+| **Beschreibung** | Benachrichtigung an Administratoren/Koordinatoren, sobald eine neue Buchung für einen Workshop eingegangen ist. |
+| **Eingabedaten** | Buchungs-ID, Teilnehmer-E-Mail, Workshop-ID, Admin-E-Mail-Liste |
+| **Ausgabedaten** | E-Mail-Benachrichtigung an Admin |
+| **Aktion** | 1. Buchung wird erfolgreich gespeichert.<br>2. System prüft, ob Admin-Benachrichtigung aktiv ist.<br>3. System sendet E-Mail mit Buchungsdetails an alle Administratoren/Koordinatoren. |
+| **Vorbedingung** | Eine neue, gültige Buchung wurde abgeschlossen. |
+| **Nachbedingung** | Admin-Benachrichtigungs-E-Mail wurde gesendet und der Vorgang protokolliert. |
+| **Seiteneffekte** | Mögliche Aktualisierung des Auslastungs-Counters. |
+
+### 3.7.3 In-App-Benachrichtigungen
+
+#### /F 300/ (&rarr; /LF 3.1/)
+| | |
+|------------------------|------------------------|
+| **Funktion** | Anzeigen des Notification-Centers |
+| **Beschreibung** | Das In-App Notification-Center zeigt alle ungelesenen und gelesenen Benachrichtigungen des Nutzers gesammelt an (z.B. neue Mitteilungen, Aktualisierungen, etc.). |
+| **Eingabedaten** | Benutzer-ID, Benachrichtigungsstatus (gelesen/ungelesen), Benachrichtigungsdaten |
+| **Ausgabedaten** | Liste formatierter Benachrichtigungen im Notification-Center-UI |
+| **Aktion** | 1. Nutzer klickt auf das Notification-Center-Icon.<br>2. System lädt Benachrichtigungen des Nutzers.<br>3. Benachrichtigungen werden nach Datum/Priorität im Center angezeigt. |
+| **Vorbedingung** | Nutzer ist in der App/Web-Anwendung angemeldet. |
+| **Nachbedingung** | Das Notification-Center wird dem Nutzer mit den aktuellen Benachrichtigungen dargestellt. |
+| **Seiteneffekte** | Ggf. Aktualisierung des Badge-Counters nach dem Klick (wenn alle als gelesen markiert werden). |
+
+### 3.7.4 Benachrichtigungseinstellungen
+
+#### /F 310/ (&rarr; /LF 3.1/)
+| | |
+|------------------------|------------------------|
+| **Funktion** | Speichern der Benachrichtigungseinstellungen |
+| **Beschreibung** | Ermöglicht dem Benutzer, feingranulare Kontrollen (welche Benachrichtigung, welcher Kanal) für das Benachrichtigungssystem zu speichern. |
+| **Eingabedaten** | Benutzer-ID, Liste der Einstellungs-Parameter (z.B. E-Mail an/aus für Buchungsbestätigung, Kanal-Wahl) |
+| **Ausgabedaten** | Gespeicherte Konfigurationsdaten |
+| **Aktion** | 1. Nutzer ändert Einstellungen im UI.<br>2. Nutzer klickt auf "Speichern".<br>3. System validiert und speichert die neuen Einstellungen in der Nutzerdatenbank. |
+| **Vorbedingung** | Nutzer ist angemeldet und die Einstellungs-Seite ist geladen. |
+| **Nachbedingung** | Die neuen Benachrichtigungseinstellungen sind für zukünftige Benachrichtigungsereignisse aktiv. |
+| **Seiteneffekte** | Keine. |
 
 # 4 Zusatzfunktionen (optional, priorisiert)
+
 ## 4.1 Priorität A (Wünschenswert für Phase 1)
+
 ### 4.1.1 Kompetenzframework-Integration
 * Definition von Kompetenzbereichen (z.B. DigCompEdu)
 * Mapping von Workshops zu Kompetenzen
@@ -788,6 +847,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Manuelle Platzvergabe durch Admin
 
 ## 4.2 Priorität B (Phase 2)
+
 ### 4.2.1 Gamification-Elemente
 * Badge-System für Achievements
 * Fortschrittsbalken und Level
@@ -803,6 +863,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Gruppenbewertungen
 
 ## 4.3 Priorität C (Langfristig/Phase 3)
+
 ### 4.3.1 LMS-Integration
 * Anbindung an Moodle/ILIAS
 * Synchronisation von Kursmaterialien
@@ -818,8 +879,54 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Networking-Funktionen
 * Langzeit-Tracking der Karriereentwicklung
 
+## 4.4 Optionale Systemintegrationen
+
+### 4.4.1 Shibboleth Single Sign-On
+* Implementierung des Shibboleth-Protokolls (SAML 2.0) nach Universitätsrichtlinien
+* Authentifizierung über universitäre Zugangsdaten
+* Automatische Profilerstellung beim ersten Login
+* Rollenbasierte Zuordnung basierend auf Shibboleth-Metadaten
+* Automatische Synchronisation von Nutzerdaten
+* DSGVO-konforme Datenminimierung
+
+**Zu übertragende Metadaten:**
+* Name, Vorname
+* E-Mail-Adresse
+* Fakultät/Einrichtungszugehörigkeit
+* Nutzerrolle (Student, Mitarbeiter, Professor)
+
+### 4.4.2 Zoom-API Integration
+* OAuth 2.0 Authentifizierung
+* Automatische Erstellung von Zoom-Meetings für Online-Workshops
+* Versand von Zoom-Links an Teilnehmende
+* Synchronisation von Meeting-Daten
+* Webhook für Meeting-Events
+
+### 4.4.3 Raumplanungssystem
+* [Zu klären: Welches Raumplanungssystem wird verwendet? hisinone?]
+* Verfügbarkeitsabgleich von Räumen
+* Automatische Raumbuchung
+* RESTful API oder Webservice-Integration
+
+### 4.4.5 Learning Management System
+* Moodle/ILIAS Web Services
+* Kurssynchronisation
+* Notenaustausch
+* SSO-Integration
+
+### 4.4.6 HR-System
+* Mitarbeiterdaten-Synchronisation
+* Personalentwicklungspläne
+* Reporting-Schnittstelle
+
+### 4.4.7 Ticketsystem
+* Für Supportanfragen
+
+
 # 5 Benutzerrollen und Berechtigungen
+
 ## 5.1 Rollenkonzept
+
 ### 5.1.1 Superadministrator
 **Berechtigungen:**
 * Alle Systemfunktionen
@@ -883,7 +990,9 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Audit-Log für Rechteänderungen
 
 # 6 Benutzeroberfläche und User Experience
+
 ## 6.1 Design-Anforderungen
+
 ### 6.1.1 Corporate Design
 * Integration des CI der Bergischen Universität Wuppertal
 * Farbschema gemäß Universitätsvorgaben
@@ -904,6 +1013,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Optimierte Ladezeiten für mobile Daten
 
 ## 6.2 Navigation
+
 ### 6.2.1 Hauptnavigation
 * Dashboard
 * Workshops (Kalender/Liste)
@@ -921,6 +1031,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Sprachwahl (DE/EN)
 
 ## 6.3 Hilfe- und Support-System
+
 ### 6.3.1 Integrierte Hilfe
 * Kontextsensitive Hilfetexte (Tooltips)
 * Video-Tutorials
@@ -932,181 +1043,88 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * E-Mail-Support
 * Ticketsystem-Integration (optional)
 
-# 7 Mehrsprachigkeit
-### 7.1 Unterstützte Sprachen
-/F 701/ (→ /LF 7.1.1/)
-| Funktion | Sprachen festlegen |
-| :--- | :--- |
-| **Beschreibung** | Festlegung der Sprachen, die in der Anwendung unterstützt werden. |
-| **Eingabedaten** | Keine |
-| **Ausgabedaten** | Liste der verfügbaren Sprachen. |
-| **Aktion** | Unterstützung der folgenden Sprachen: <br> • Deutsch (Standardsprache)<br> • Englisch<br> • [Optional] Weitere Sprachen |
-| **Vorbedingung** | Die Sprachressourcen müssen vorliegen. |
-| **Nachbedingung** | Die Sprachen sind zur Auswahl verfügbar. |
-| **Seiteneffekte** | Keine |
+# 7 Datenschutz und Sicherheit
 
-### 7.2 Übersetzungsumfang
-/F 702/ (→ /LF 7.2.1/)
-| Funktion | Übersetzungsinhalte |
-| :--- | :--- |
-| **Beschreibung** | Definition, welche Komponenten und Inhalte mehrsprachig verfügbar sein müssen. |
-| **Eingabedaten** | Keine |
-| **Ausgabedaten** | Übersetzte Komponenten. |
-| **Aktion** | Sicherstellung der Mehrsprachigkeit für: <br> • Vollständige UI-Übersetzung<br> • Workshop-Inhalte (pflegbar)<br> • Automatische E-Mails<br> • Hilfetexte und Dokumentation |
-| **Vorbedingung** | Redaktionelle Übersetzungen müssen vorliegen. |
-| **Nachbedingung** | Alle definierten Bereiche sind mehrsprachig. |
-| **Seiteneffekte** | Erhöhter Pflegeaufwand für Inhalte. |
+## 7.1 DSGVO-Konformität
 
-### 7.3 Sprachwahl
-/F 703/ (→ /LF 7.3.1/)
-| Funktion | Sprachmechanismus |
-| :--- | :--- |
-| **Beschreibung** | Definition der Mechanismen, über die Nutzer die Sprache der Anwendung festlegen können. |
-| **Eingabedaten** | Browsereinstellungen (optional), manuelle Benutzerauswahl. |
-| **Ausgabedaten** | Die Benutzeroberfläche in der gewählten Sprache. |
-| **Aktion** | Implementierung folgender Sprachwahl-Mechanismen: <br> • Automatische Erkennung (Browser)<br> • Manuelle Umschaltung<br> • Speicherung der Präferenz (im Profil) |
-| **Vorbedingung** | Die Sprachen aus 7.1 sind verfügbar. |
-| **Nachbedingung** | Die UI wird in der gewünschten Sprache angezeigt. |
-| **Seiteneffekte** | Keine |
-
-# 8 Benachrichtigungssystem
-## 8.1.1 E-Mail-Benachrichtigungen (Teilnehmende)
-
-#### /F 811/ (&rarr; /LF 8.1.1.1/)
-| | |
-|------------------------|------------------------|
-| **Funktion** | Buchungsbestätigung senden |
-| **Beschreibung** | Das System sendet automatisch eine E-Mail an Teilnehmende, um eine erfolgreiche Workshop-Buchung zu bestätigen. |
-| **Eingabedaten** | Teilnehmerdaten (Name, E-Mail), Workshop-Daten (Name, Datum, Ort), Buchungs-ID |
-| **Ausgabedaten** | Bestätigungs-E-Mail |
-| **Aktion** | 1. Teilnehmender schließt Buchung ab.<br>2. System generiert E-Mail-Inhalt.<br>3. System sendet E-Mail an Teilnehmer. |
-| **Vorbedingung** | Buchung ist erfolgreich abgeschlossen und im System gespeichert. |
-| **Nachbedingung** | E-Mail-Versand wird protokolliert. Teilnehmer erhält die Bestätigungs-E-Mail. |
-| **Seiteneffekte** | Keine (außer der Protokollierung). |
-
-
-
-## 8.1.2 E-Mail-Benachrichtigungen (Administratoren/Koordinatoren)
-
-#### /F 812/ (&rarr; /LF 8.1.2.1/)
-| | |
-|------------------------|------------------------|
-| **Funktion** | Neue Buchung benachrichtigen (Admin) |
-| **Beschreibung** | Benachrichtigung an Administratoren/Koordinatoren, sobald eine neue Buchung für einen Workshop eingegangen ist. |
-| **Eingabedaten** | Buchungs-ID, Teilnehmer-E-Mail, Workshop-ID, Admin-E-Mail-Liste |
-| **Ausgabedaten** | E-Mail-Benachrichtigung an Admin |
-| **Aktion** | 1. Buchung wird erfolgreich gespeichert.<br>2. System prüft, ob Admin-Benachrichtigung aktiv ist.<br>3. System sendet E-Mail mit Buchungsdetails an alle Administratoren/Koordinatoren. |
-| **Vorbedingung** | Eine neue, gültige Buchung wurde abgeschlossen. |
-| **Nachbedingung** | Admin-Benachrichtigungs-E-Mail wurde gesendet und der Vorgang protokolliert. |
-| **Seiteneffekte** | Mögliche Aktualisierung des Auslastungs-Counters. |
-
-
-## 8.2 In-App-Benachrichtigungen
-
-#### /F 820/ (&rarr; /LF 8.2.1/)
-| | |
-|------------------------|------------------------|
-| **Funktion** | Anzeigen des Notification-Centers |
-| **Beschreibung** | Das In-App Notification-Center zeigt alle ungelesenen und gelesenen Benachrichtigungen des Nutzers gesammelt an (z.B. neue Mitteilungen, Aktualisierungen, etc.). |
-| **Eingabedaten** | Benutzer-ID, Benachrichtigungsstatus (gelesen/ungelesen), Benachrichtigungsdaten |
-| **Ausgabedaten** | Liste formatierter Benachrichtigungen im Notification-Center-UI |
-| **Aktion** | 1. Nutzer klickt auf das Notification-Center-Icon.<br>2. System lädt Benachrichtigungen des Nutzers.<br>3. Benachrichtigungen werden nach Datum/Priorität im Center angezeigt. |
-| **Vorbedingung** | Nutzer ist in der App/Web-Anwendung angemeldet. |
-| **Nachbedingung** | Das Notification-Center wird dem Nutzer mit den aktuellen Benachrichtigungen dargestellt. |
-| **Seiteneffekte** | Ggf. Aktualisierung des Badge-Counters nach dem Klick (wenn alle als gelesen markiert werden). |
-
-
-
-
-## 8.3 Benachrichtigungseinstellungen
-
-#### /F 830/ (&rarr; /LF 8.3.1/)
-| | |
-|------------------------|------------------------|
-| **Funktion** | Speichern der Benachrichtigungseinstellungen |
-| **Beschreibung** | Ermöglicht dem Benutzer, feingranulare Kontrollen (welche Benachrichtigung, welcher Kanal) für das Benachrichtigungssystem zu speichern. |
-| **Eingabedaten** | Benutzer-ID, Liste der Einstellungs-Parameter (z.B. E-Mail an/aus für Buchungsbestätigung, Kanal-Wahl) |
-| **Ausgabedaten** | Gespeicherte Konfigurationsdaten |
-| **Aktion** | 1. Nutzer ändert Einstellungen im UI.<br>2. Nutzer klickt auf "Speichern".<br>3. System validiert und speichert die neuen Einstellungen in der Nutzerdatenbank. |
-| **Vorbedingung** | Nutzer ist angemeldet und die Einstellungs-Seite ist geladen. |
-| **Nachbedingung** | Die neuen Benachrichtigungseinstellungen sind für zukünftige Benachrichtigungsereignisse aktiv. |
-| **Seiteneffekte** | Keine. |
-
-# 9 Datenschutz und Sicherheit
-## 9.1 DSGVO-Konformität
-### 9.1.1 Datenminimierung
+### 7.1.1 Datenminimierung
 * Nur notwendige Daten erfassen
 * Zweckbindung dokumentieren
 * Regelmäßige Löschung alter Daten
 
-### 9.1.2 Betroffenenrechte
+### 7.1.2 Betroffenenrechte
 * Auskunft über gespeicherte Daten
 * Datenportabilität (Export)
 * Löschung (Recht auf Vergessenwerden)
 * Widerspruch gegen Verarbeitung
 
-### 9.1.3 Datenschutzerklärung
+### 7.1.3 Datenschutzerklärung
 * Verständlich formuliert
 * Aktuell gehalten
 * Bei Anmeldung zustimmungspflichtig
 * Versionierung und Änderungshistorie
 
-## 9.2 Datensicherheit
-### 9.2.1 Verschlüsselung
+## 7.2 Datensicherheit
+
+### 7.2.1 Verschlüsselung
 * TLS 1.3 für Datenübertragung
 * Verschlüsselung sensibler Daten in Datenbank
 * Sichere Passwort-Hashing (Argon2/bcrypt)
 
-### 9.2.2 Zugriffsschutz
+### 7.2.2 Zugriffsschutz
 * Multi-Faktor-Authentifizierung (optional)
 * Session-Management mit Timeout
 * IP-basierte Zugriffsbeschränkung (optional)
 * Brute-Force-Schutz
 
-### 9.2.3 Audit-Logging
+### 7.2.3 Audit-Logging
 * Protokollierung sicherheitsrelevanter Events
 * Manipulationssichere Logs
 * Aufbewahrung gemäß Compliance-Anforderungen
 
-## 9.3 Backup und Recovery
-### 9.3.1 Backup-Strategie
+## 7.3 Backup und Recovery
+
+### 7.3.1 Backup-Strategie
 * Tägliche automatische Backups
 * Inkrementelle und Full-Backups
 * Geografisch getrennte Speicherung
 * Verschlüsselte Backup-Daten
 
-### 9.3.2 Disaster Recovery
+### 7.3.2 Disaster Recovery
 * Recovery Time Objective (RTO): [Zu definieren]
 * Recovery Point Objective (RPO): [Zu definieren]
 * Dokumentierter Wiederherstellungsprozess
 * Regelmäßige Recovery-Tests
 
-# 11 Testing und Qualitätssicherung
-## 11.1 Teststrategie
-### 11.1.1 Unit-Tests
+# 8 Testing und Qualitätssicherung
+
+## 8.1 Teststrategie
+
+### 8.1.1 Unit-Tests
 * Code-Coverage-Ziel: Minimum 80%
 * Automatisierte Test-Suites
 * Continuous Integration
 
-### 11.1.2 Integrationstests
+### 8.1.2 Integrationstests
 * API-Tests
 * Datenbankinteraktionstests
 * Schnittstellentests
 
-### 11.1.3 Systemtests
+### 8.1.3 Systemtests
 * End-to-End-Tests
 * Performance-Tests
 * Lasttests (min. 500 parallele User)
 * Sicherheitstests
 
-### 11.1.4 User Acceptance Testing (UAT)
+### 8.1.4 User Acceptance Testing (UAT)
 * Feedbackrunden mit Vertreter*innen der Zielgruppen
 * Beta-Testphase mit repräsentativen Endnutzer*innen
 * Usability-Tests
 * Barrierefreiheitstests
 
-# 12 Projektmanagement
-## 12.1 Meilensteine
+# 9 Projektmanagement
+
+## 9.1 Meilensteine
 **Meilenstein 1: Anforderungsanalyse**
 * Workshop mit Auftraggeber zur Detailabstimmung
 * Priorisierung der Features
@@ -1137,72 +1155,76 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Schulung der Mitarbeitenden
 * Dokumentation
 
-## 12.2 Kommunikation und Reporting
-### 12.2.1 Regelmäßige Meetings
+## 9.2 Kommunikation und Reporting
+
+### 9.2.1 Regelmäßige Meetings
 * Wöchentliche oder zweiwöchentliche Statusmeetings
 * Monatliche Review-Meetings mit Stakeholdern
 
-### 12.2.2 Ansprechpartner
+### 9.2.2 Ansprechpartner
 * Feste Ansprechpartner*innen auf beiden Seiten
 * Eskalationspfad definiert
 
-### 12.2.3 Berichterstattung
+### 9.2.3 Berichterstattung
 * Regelmäßige Statusberichte
 * Dokumentation von Fortschritten
 * Transparenz bei Herausforderungen
 
-# 13 Abnahmekriterien
-## 13.1 Funktionale Abnahme
+# 10 Abnahmekriterien
+
+## 10.1 Funktionale Abnahme
 * Alle in Kapitel 3 beschriebenen Kernfunktionen sind umgesetzt
 * Erfolgreich durchgeführte Tests gemäß Kapitel 1 1
 * Keine kritischen oder schwerwiegenden Bugs
 * Erfolgreiche Integration aller Pflichtsysteme (Shibboleth, Zoom)
 
-## 13.2 Nicht-funktionale Abnahme
+## 10.2 Nicht-funktionale Abnahme
 * Performance-Anforderungen erfüllt (siehe 2.2.2)
 * Sicherheitsanforderungen erfüllt (siehe 2.2.1)
 * Barrierefreiheit nach WCAG 2.1 Level AA nachgewiesen
 * DSGVO-Konformität bestätigt
 
-## 13.3 Usability-Abnahme
+## 10.3 Usability-Abnahme
 * Positive Rückmeldungen von Testnutzenden
 * Erfolgreiche Durchführung von Usability-Tests
 * Intuitive Bedienbarkeit für alle Zielgruppen nachgewiesen
 
-## 13.4 Dokumentation
+## 10.4 Dokumentation
 * Vollständige technische Dokumentation
 * Benutzerhandbuch für alle Rollen
 * Administrator-Dokumentation
 * API-Dokumentation (falls zutreffend)
 
-# 14 Schulung und Support
-## 14.1 Schulungskonzept
+# 11 Schulung und Support
+
+## 11.1 Schulungskonzept
 * Schulungen für Administratoren
 * Schulungen für Zertifikatskoordinatoren
 * Schulungen für Trainer*innen
 * Einführungsvideos für Teilnehmende
 
-## 14.2 Support-Modell
+## 11.2 Support-Modell
 * Definition der Supportzeiten
 * Ticketsystem für Support-Anfragen
 * Eskalationsprozess
 * Wartungsvertrag und SLA [Zu definieren]
 
-## 14.3 Dokumentation
+## 11.3 Dokumentation
 * Online-Hilfe und FAQ
 * Video-Tutorials
 * Best-Practice-Leitfäden
 * Changelog für Updates
 
-# 15 Offene Punkte und Klärungsbedarf
-## 15.1 Technische Klärungen
+# 12 Offene Punkte und Klärungsbedarf
+
+## 12.1 Technische Klärungen
 * Hosting-Entscheidung: Universitäre Server oder externes Hosting?
 * Welches Raumplanungssystem wird verwendet?
 * Spezifikation der Schnittstelle zum Raumplanungssystem
 * Bevorzugte Technologie-Stack (Backend, Frontend, Datenbank)
 * Verfügbarkeit und Dokumentation der Shibboleth-Infrastruktur
 
-## 15.2 Organisatorische Klärungen
+## 12.2 Organisatorische Klärungen
 * Stornierungsfrist für Workshops (X Tage vor Veranstaltung)
 * Erinnerungszeitpunkt für Evaluationen (X Tage nach Workshop)
 * Definition der Recovery Time Objective (RTO)
@@ -1210,21 +1232,22 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Zielgrößen: Erwartete Teilnehmendenzahlen pro Jahr
 * Budget und Zeitrahmen für Projektphasen
 
-## 15.3 Inhaltliche Klärungen
+## 12.3 Inhaltliche Klärungen
 * Priorisierung bei Budget- oder Zeitbeschränkungen
 * Detaillierung der Kompetenzframeworks (z.B. DigCompEdu)
 * Definition der Zertifikatsprogramme und deren Anforderungen
 * Gestaltung der Badge-Designs für Microcredentials
 * Festlegung der Evaluationsfragebögen
 
-## 15.4 Rechtliche Klärungen
+## 12.4 Rechtliche Klärungen
 * Abstimmung mit Datenschutzbeauftragten der Universität
 * Prüfung der Zoom-Nutzung bzgl. DSGVO
 * Klärung der Datenaufbewahrungsfristen
 * Regelungen für externe Teilnehmende
 
-# 16 Anhänge
-## 16.1 Glossar
+# 13 Anhänge
+
+## 13.1 Glossar
 **AE (Arbeitseinheit):** 45 Minuten Lernzeit
 
 **Microcredential:** Kleinteiliger, nachweisbarer Kompetenznachweis für spezifische Fähigkeiten
@@ -1239,7 +1262,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 
 **LMS:** Learning Management System - Lernmanagementsystem
 
-## 16.2 User Stories (Zusammenfassung)
+## 13.2 User Stories (Zusammenfassung)
 **Workshopplanung**
 * Als Administrator möchte ich Workshops mit allen relevanten Details anlegen, um ein vollständiges Programm zu erstellen
 * Als Administrator möchte ich Raumkonflikte automatisch erkennen, um Doppelbuchungen zu vermeiden
@@ -1262,7 +1285,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Als Teilnehmer*in möchte ich einfach und schnell Feedback zu Workshops geben
 * Als Trainer*in möchte ich Evaluationsergebnisse einsehen, um meine Workshops zu verbessern
 
-## 16.3 Referenzen und Standards
+## 13.3 Referenzen und Standards
 **Technische Standards:**
 * SAML 2.0 (Shibboleth)
 * OAuth 2.0 (Zoom API)
