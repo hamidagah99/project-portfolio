@@ -933,21 +933,41 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 * Ticketsystem-Integration (optional)
 
 # 7 Mehrsprachigkeit
-## 7.1 Unterstützte Sprachen
-* Deutsch (Standardsprache)
-* Englisch
-* [Optional] Weitere Sprachen
+### 7.1 Unterstützte Sprachen
+/F 701/ (→ /LF 7.1.1/)
+| Funktion | Die Anwendung muss mindestens zwei Sprachen unterstützen. |
+| :--- | :--- |
+| **Beschreibung** | Festlegung der Sprachen, die in der Anwendung unterstützt werden. |
+| **Eingabedaten** | Keine |
+| **Ausgabedaten** | Liste der verfügbaren Sprachen. |
+| **Aktion** | Unterstützung der folgenden Sprachen: <br> • Deutsch (Standardsprache)<br> • Englisch<br> • [Optional] Weitere Sprachen |
+| **Vorbedingung** | Die Sprachressourcen müssen vorliegen. |
+| **Nachbedingung** | Die Sprachen sind zur Auswahl verfügbar. |
+| **Seiteneffekte** | Keine |
 
-## 7.2 Übersetzungsumfang
-* Vollständige UI-Übersetzung
-* Workshop-Inhalte mehrsprachig pflegbar
-* Automatische E-Mails mehrsprachig
-* Hilfetexte und Dokumentation mehrsprachig
+### 7.2 Übersetzungsumfang
+/F 702/ (→ /LF 7.2.1/)
+| Funktion | Die Anwendung muss den gesamten Umfang übersetzen. |
+| :--- | :--- |
+| **Beschreibung** | Definition, welche Komponenten und Inhalte mehrsprachig verfügbar sein müssen. |
+| **Eingabedaten** | Keine |
+| **Ausgabedaten** | Übersetzte Komponenten. |
+| **Aktion** | Sicherstellung der Mehrsprachigkeit für: <br> • Vollständige UI-Übersetzung<br> • Workshop-Inhalte (pflegbar)<br> • Automatische E-Mails<br> • Hilfetexte und Dokumentation |
+| **Vorbedingung** | Redaktionelle Übersetzungen müssen vorliegen. |
+| **Nachbedingung** | Alle definierten Bereiche sind mehrsprachig. |
+| **Seiteneffekte** | Erhöhter Pflegeaufwand für Inhalte. |
 
-## 7.3 Sprachwahl
-* Automatische Erkennung (Browser)
-* Manuelle Umschaltung
-* Speicherung der Präferenz
+### 7.3 Sprachwahl
+/F 703/ (→ /LF 7.3.1/)
+| Funktion | Die Anwendung muss eine flexible Sprachauswahl ermöglichen. |
+| :--- | :--- |
+| **Beschreibung** | Definition der Mechanismen, über die Nutzer die Sprache der Anwendung festlegen können. |
+| **Eingabedaten** | Browsereinstellungen (optional), manuelle Benutzerauswahl. |
+| **Ausgabedaten** | Die Benutzeroberfläche in der gewählten Sprache. |
+| **Aktion** | Implementierung folgender Sprachwahl-Mechanismen: <br> • Automatische Erkennung (Browser)<br> • Manuelle Umschaltung<br> • Speicherung der Präferenz (im Profil) |
+| **Vorbedingung** | Die Sprachen aus 7.1 sind verfügbar. |
+| **Nachbedingung** | Die UI wird in der gewünschten Sprache angezeigt. |
+| **Seiteneffekte** | Keine |
 
 # 8 Benachrichtigungssystem
 ## 8.1.1 E-Mail-Benachrichtigungen (Teilnehmende)
