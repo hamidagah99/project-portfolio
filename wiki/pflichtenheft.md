@@ -598,35 +598,67 @@ Warteliste
 * Speicherung der Präferenz
 
 # 8 Benachrichtigungssystem
-## 8.1 E-Mail-Benachrichtigungen
-### 8.1.1 Teilnehmende
-* Buchungsbestätigung
-* Erinnerung (X Tage vor Workshop) [Zu definieren]
-* Absage/Verschiebung
-* Nachrücken von Warteliste
-* Aufforderung zur Evaluation
-* Teilnahmebescheinigung verfügbar
-* Zertifikat abgeschlossen
-* Microcredential erworben
+## 8.1.1 E-Mail-Benachrichtigungen (Teilnehmende)
 
-### 8.1.2 Administratoren/Koordinatoren
-* Neue Buchung
-* Stornierung
-* Workshop unterausgelastet
-* Workshop ausgebucht
-* Evaluation eingegangen
-* Systemwarnungen
+#### /F 811/ (&rarr; /LF 8.1.1.1/)
+| | |
+|------------------------|------------------------|
+| **Funktion** | Buchungsbestätigung senden |
+| **Beschreibung** | Das System sendet automatisch eine E-Mail an Teilnehmende, um eine erfolgreiche Workshop-Buchung zu bestätigen. |
+| **Eingabedaten** | Teilnehmerdaten (Name, E-Mail), Workshop-Daten (Name, Datum, Ort), Buchungs-ID |
+| **Ausgabedaten** | Bestätigungs-E-Mail |
+| **Aktion** | 1. Teilnehmender schließt Buchung ab.<br>2. System generiert E-Mail-Inhalt.<br>3. System sendet E-Mail an Teilnehmer. |
+| **Vorbedingung** | Buchung ist erfolgreich abgeschlossen und im System gespeichert. |
+| **Nachbedingung** | E-Mail-Versand wird protokolliert. Teilnehmer erhält die Bestätigungs-E-Mail. |
+| **Seiteneffekte** | Keine (außer der Protokollierung). |
+
+
+
+## 8.1.2 E-Mail-Benachrichtigungen (Administratoren/Koordinatoren)
+
+#### /F 812/ (&rarr; /LF 8.1.2.1/)
+| | |
+|------------------------|------------------------|
+| **Funktion** | Neue Buchung benachrichtigen (Admin) |
+| **Beschreibung** | Benachrichtigung an Administratoren/Koordinatoren, sobald eine neue Buchung für einen Workshop eingegangen ist. |
+| **Eingabedaten** | Buchungs-ID, Teilnehmer-E-Mail, Workshop-ID, Admin-E-Mail-Liste |
+| **Ausgabedaten** | E-Mail-Benachrichtigung an Admin |
+| **Aktion** | 1. Buchung wird erfolgreich gespeichert.<br>2. System prüft, ob Admin-Benachrichtigung aktiv ist.<br>3. System sendet E-Mail mit Buchungsdetails an alle Administratoren/Koordinatoren. |
+| **Vorbedingung** | Eine neue, gültige Buchung wurde abgeschlossen. |
+| **Nachbedingung** | Admin-Benachrichtigungs-E-Mail wurde gesendet und der Vorgang protokolliert. |
+| **Seiteneffekte** | Mögliche Aktualisierung des Auslastungs-Counters. |
+
 
 ## 8.2 In-App-Benachrichtigungen
-* Notification-Center
-* Push-Benachrichtigungen (optional)
-* Badge-Counter
-* Read/Unread-Status
+
+#### /F 820/ (&rarr; /LF 8.2.1/)
+| | |
+|------------------------|------------------------|
+| **Funktion** | Anzeigen des Notification-Centers |
+| **Beschreibung** | Das In-App Notification-Center zeigt alle ungelesenen und gelesenen Benachrichtigungen des Nutzers gesammelt an (z.B. neue Mitteilungen, Aktualisierungen, etc.). |
+| **Eingabedaten** | Benutzer-ID, Benachrichtigungsstatus (gelesen/ungelesen), Benachrichtigungsdaten |
+| **Ausgabedaten** | Liste formatierter Benachrichtigungen im Notification-Center-UI |
+| **Aktion** | 1. Nutzer klickt auf das Notification-Center-Icon.<br>2. System lädt Benachrichtigungen des Nutzers.<br>3. Benachrichtigungen werden nach Datum/Priorität im Center angezeigt. |
+| **Vorbedingung** | Nutzer ist in der App/Web-Anwendung angemeldet. |
+| **Nachbedingung** | Das Notification-Center wird dem Nutzer mit den aktuellen Benachrichtigungen dargestellt. |
+| **Seiteneffekte** | Ggf. Aktualisierung des Badge-Counters nach dem Klick (wenn alle als gelesen markiert werden). |
+
+
+
 
 ## 8.3 Benachrichtigungseinstellungen
-* Granulare Kontrolle (welche Benachrichtigungen)
-* Häufigkeit (sofort, täglich, wöchentlich)
-* Kanal (E-Mail, In-App)
+
+#### /F 830/ (&rarr; /LF 8.3.1/)
+| | |
+|------------------------|------------------------|
+| **Funktion** | Speichern der Benachrichtigungseinstellungen |
+| **Beschreibung** | Ermöglicht dem Benutzer, feingranulare Kontrollen (welche Benachrichtigung, welcher Kanal) für das Benachrichtigungssystem zu speichern. |
+| **Eingabedaten** | Benutzer-ID, Liste der Einstellungs-Parameter (z.B. E-Mail an/aus für Buchungsbestätigung, Kanal-Wahl) |
+| **Ausgabedaten** | Gespeicherte Konfigurationsdaten |
+| **Aktion** | 1. Nutzer ändert Einstellungen im UI.<br>2. Nutzer klickt auf "Speichern".<br>3. System validiert und speichert die neuen Einstellungen in der Nutzerdatenbank. |
+| **Vorbedingung** | Nutzer ist angemeldet und die Einstellungs-Seite ist geladen. |
+| **Nachbedingung** | Die neuen Benachrichtigungseinstellungen sind für zukünftige Benachrichtigungsereignisse aktiv. |
+| **Seiteneffekte** | Keine. |
 
 # 9 Datenschutz und Sicherheit
 ## 9.1 DSGVO-Konformität
