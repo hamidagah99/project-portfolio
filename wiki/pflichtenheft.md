@@ -101,105 +101,218 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 
 # 3 Funktionale Anforderungen
 ## 3.1 Workshopplanung und -verwaltung
-### 3.1.1 Workshop anlegen (Administrator)
-**Eingabefelder:**
-* Wochentag und Datum (Pflichtfeld)
-* Uhrzeit (Start- und Endzeit)
-* Format (Dropdown: Präsenz, Online via Zoom, Hybrid)
-* Raum (bei Präsenz/Hybrid mit Verfügbarkeitscheck)
-* Workshoptitel (Pflichtfeld, max. 200 Zeichen)
-* Name der Trainer*innen (Mehrfachauswahl möglich)
-* Anrechenbare Arbeitseinheiten (AE, numerisch, 1 AE = 45 Min.)
-* Ausführliche Workshopbeschreibung (Rich-Text-Editor)
-* Drei zentrale Lernziele (Textfelder)
-* Mindestteilnehmendenzahl (numerisch)
-* Höchstteilnehmendenzahl (numerisch)
-* Eingesetzte Methoden (Mehrfachauswahl/Tags)
-* Strukturierung Lernphasen (synchron/asynchron, Checkboxen)
-* Verantwortlicher Anmeldungslink (falls extern)
-* Verknüpfung mit Microcredentials (Mehrfachauswahl)
-* Verknüpfung mit Zertifikatsprogrammen (Mehrfachauswahl)
 
-**Funktionen:**
-* Speichern als Entwurf
-* Veröffentlichen
-* Kopieren bestehender Workshops
-* Serienworkshops anlegen
-* Vorlagen für wiederkehrende Workshops
+### 3.1.1 Workshop verwalten
 
-**Validierung:**
-* Prüfung auf Raum- und Trainer*innen-Konflikte
-* Warnung bei unrealistischen Teilnehmendenzahlen
-* Vollständigkeitsprüfung vor Veröffentlichung
+#### /F 10/ (&rarr; /LF 3.1.1/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop Daten speichern/bearbeiten |
+| **Beschreibung**       | Speichert/aktualisiert neue oder bestehende Workshop Daten |
+| **Eingabedaten**       | 0. Workshop <br> 1. Wochentag und Datum (Pflichtfeld) <br> 2. Uhrzeit (Start- und Endzeit) <br> 3. Format (Dropdown: Präsenz, Online via Zoom, Hybrid) <br> 4. Raum (bei Präsenz/Hybrid mit Verfügbarkeitscheck) <br> 5. Workshoptitel (Pflichtfeld, max. 200 Zeichen) <br> 6. Name der Trainer*innen (Mehrfachauswahl möglich) <br> 7. Anrechenbare Arbeitseinheiten (AE, numerisch, 1 AE = 45 Min.) <br> 8. Ausführliche Workshopbeschreibung (Rich-Text-Editor) <br> 9. Drei zentrale Lernziele (Textfelder) <br> 10. Mindestteilnehmendenzahl (numerisch) <br> 11. Höchstteilnehmendenzahl (numerisch) <br> 12. Eingesetzte Methoden (Mehrfachauswahl/Tags) <br> 13. Strukturierung Lernphasen (synchron/asynchron, Checkboxen) <br> 14. Verantwortlicher Anmeldungslink (falls extern) <br> 15. Verknüpfung mit Microcredentials (Mehrfachauswahl) <br> 16. Verknüpfung mit Zertifikatsprogrammen (Mehrfachauswahl) |
+| **Ausgabedaten**       | Keine |
+| **Aktion**             | Geänderte Workshopdaten in der Datenbank speichern |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle <br> Keine Raum-, Keine Trainerkonflikte <br> Pflichtfelder ausgefüllt |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
 
-### 3.1.2 Workshopkalender (alle Nutzer)
-**Ansichten:**
-* Monatsansicht
-* Wochenansicht
-* Listenansicht
-*Jahresübersicht
+#### /F 11/ (&rarr; /LF 3.1.1/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop veröffentlichen |
+| **Beschreibung**       | Der Workshop wird den aktuell zugehörigen Daten veröffentlicht |
+| **Eingabedaten**       | Workshop |
+| **Ausgabedaten**       | Keine |
+| **Aktion**             | Speichert neuen Status in der Datenbank |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
 
-**Filteroptionen:**
-* Nach Themenfeld/Kategorie
-* Nach Zielgruppe
-* Nach Format (Präsenz/Online/Hybrid)
-* Nach Trainer*in
-* Nach verfügbaren Plätzen
-* Nach Datum/Zeitraum
-* Nach Zertifikatsprogramm
-* Nach Microcredentials
+#### /F 12/ (&rarr; /LF 3.1.1/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop zurücknehmen |
+| **Beschreibung**       | Der Workshop wird nicht länger für Nutzer angezeigt |
+| **Eingabedaten**       | Workshop |
+| **Ausgabedaten**       | Keine |
+| **Aktion**             | Speichert neuen Status in der Datenbank |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
 
-**Funktionen:**
-* Farbcodierung nach Kategorie/Status
-* Export als iCal
-* Merkzettel-Funktion
-* Teilen-Funktion
+#### /F 13/ (&rarr; /LF 3.1.1/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop duplizieren |
+| **Beschreibung**       | Ein neuer Workshop wird anhand eines bestehenden Workshop erstellt |
+| **Eingabedaten**       | Bestehender Workshop |
+| **Ausgabedaten**       | Neuer Workshop |
+| **Aktion**             | Kopiert neuen Workshop aus alten Workshopdaten und fügt diesen der Datenbank hinzu |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Neuer Workshop ist noch nicht veröffentlicht |
+| **Seiteneffekte**      | Keine |
 
-### 3.1.3 Workshop-Buchung (Teilnehmende)
-**Buchungsprozess:**
-1. Workshop auswählen (Button "Jetzt buchen")
-2. Anmeldemaske mit folgenden Feldern:
-   * Titel (Dropdown: Herr/Frau/Divers)
-   * Name (automatisch aus Shibboleth übernommen, editierbar)
-   * Vorname (automatisch aus Shibboleth übernommen, editierbar)
-   * E-Mail (automatisch aus Shibboleth übernommen)
-   * Einrichtung/Fakultät (automatisch aus Shibboleth übernommen, editierbar)
-   * Angestrebtes Zertifikat (Dropdown mit "Keines" als Option)
-   * Einverständnis Vorgesetzte*r (Checkbox, Pflichtfeld)
-   * Zustimmung Datenschutzerklärung (Checkbox mit Link, Pflichtfeld)
-   * Bemerkungen/besondere Bedürfnisse (optionales Textfeld)
+#### /F 14/ (&rarr; /LF 3.1.1/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop in Serie umwandeln |
+| **Beschreibung**       | Ein Workshop wird in eine Vorlage verwandelt, aus welcher weitere neue Workshop esrstellt werden kann |
+| **Eingabedaten**       | Bestehender Workshop |
+| **Ausgabedaten**       | Neue Workshop Vorlage |
+| **Aktion**             | Setzt bestehenden Workshop als Vorlage |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Workshop Vorlage an sich kann nicht veröffentlicht werden <br> Abgeleitete Workhops müssen zugeordnet sein |
+| **Seiteneffekte**      | Keine |
 
-**Nach Buchung:**
-* Automatische Bestätigungs-E-Mail mit:
-  * Workshop-Details
-  * Zoom-Link (bei Online-Workshops)
-  * Raumangabe (bei Präsenz)
-  * iCal-Anhang
-  * Stornierungslink
-  * Eintrag im persönlichen Portfolio
-  * Warteliste bei ausgebuchten Workshops
+### 3.1.2 Workshopkalender
 
-**Stornierungsfunktion:**
-* Selbstständige Stornierung bis X Tage vor Veranstaltung [Zu definieren]
-* Automatische Nachrückmeldung bei Warteliste
-* E-Mail-Benachrichtigung bei Stornierung
+#### /F 20/ (&rarr; /LF 3.1.2/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshopkalender ansehen |
+| **Beschreibung**       | Zeigt verfügbare Workshops |
+| **Eingabedaten**       | Veröffentlichte Workshops und ihre Zeiträume <br> Ansicht: <br> • Monatsansicht <br> • Wochenansicht <br> • Monatsansicht <br> • Jahresansicht <br> Filter: <br> • Nach Themenfeld/Kategorie <br> • Nach Zielgruppe <br> • Nach Format (Präsenz/Online/Hybrid) <br> • Nach Trainer*in <br> • Nach verfügbaren Plätzen <br> • Nach Datum/Zeitraum <br> • Nach Zertifikatsprogramm <br> • Nach Microcredentials |
+| **Ausgabedaten**       | Workshopkalender Ansicht |
+| **Aktion**             | Nutzer ruft Kalender (auf mit Filteroptionen) <br> Seite gibt Varianten der Darstellung aus |
+| **Vorbedingung**       | Keine |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
 
-### 3.1.4 Teilnehmendenverwaltung (Administrator)
-**Funktionen:**
-* Übersicht aller Anmeldungen pro Workshop
-* Teilnehmendenliste mit Exportfunktion (Excel, PDF)
-* Manuelles Hinzufügen/Entfernen von Teilnehmenden
-* Anwesenheitsliste (Checkbox pro Teilnehmer*in)
-* Wartelisten-Verwaltung
-* Massenmails an Teilnehmende
-* Notizen zu einzelnen Teilnehmenden
+#### /F 21/ (&rarr; /LF 3.1.2/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshopkalender exportieren/teilen |
+| **Beschreibung**       | Exportiert belegte? Workshops als Datei bzw. Link zum teilen |
+| **Eingabedaten**       | Veröffentlichte Workshops und ihre Zeiträume |
+| **Ausgabedaten**       | *.ics Datei <br> Als Link |
+| **Aktion**             | Funktion zum ausführen in der Workshopkalenderansicht |
+| **Vorbedingung**       | Keine |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
 
-**Status-Management:**
-Angemeldet
-Teilgenommen
-Nicht teilgenommen (mit Grund)
-Storniert
-Warteliste
+### 3.1.3 Workshop-Buchung
+
+#### /F 30/ (&rarr; /LF 3.1.3/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop buchen |
+| **Beschreibung**       | Nutzer können ausgewähte Workshops belegen. |
+| **Eingabedaten**       | Workshop <br> Titel (Dropdown: Herr/Frau/Divers) <br> Name (automatisch aus Shibboleth übernommen, editierbar) <br> Vorname (automatisch aus Shibboleth übernommen, editierbar) <br> E-Mail (automatisch aus Shibboleth übernommen) <br> Einrichtung/Fakultät (automatisch aus Shibboleth übernommen, editierbar) <br> Angestrebtes Zertifikat (Dropdown mit "Keines" als Option) <br> Einverständnis Vorgesetzte*r (Checkbox, Pflichtfeld) <br> Zustimmung Datenschutzerklärung (Checkbox mit Link, Pflichtfeld) <br> Bemerkungen/besondere Bedürfnisse (optionales Textfeld) |
+| **Ausgabedaten**       | Bestätigungs-E-Mail mit: <br> Workshop-Details <br> Zoom-Link (bei Online-Workshops) <br> Raumangabe (bei Präsenz) <br> iCal-Anhang <br> Stornierungslink <br> Eintrag im persönlichen Portfolio <br> Warteliste bei ausgebuchten Workshops |
+| **Aktion**             | 1. Workshop auswählen <br> 2. Formular ausfüllen |
+| **Vorbedingung**       | Angemeldet |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Bei Warteliste nachrücken |
+
+#### /F 31/ (&rarr; /LF 3.1.3/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop automatisch stornieren |
+| **Beschreibung**       | Nutzer werden automatisch aus Workshops abgemeldet, wenn diese den Workshop nicht rechtzeitig stornieren |
+| **Eingabedaten**       | Workshop |
+| **Ausgabedaten**       | Keine |
+| **Aktion**             | Zugehörigen Workshop stornieren |
+| **Vorbedingung**       | X Tage vor Veranstaltung Teilnahme nicht bestätigt |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
+
+### 3.1.4 Teilnehmendenverwaltung
+
+#### /F 40/ (&rarr; /LF 3.1.4/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop Teilnehmende anzeigen |
+| **Beschreibung**       | Teilnehmende eines Kurses können angezeigt werden |
+| **Eingabedaten**       | Workshop |
+| **Ausgabedaten**       | Keine |
+| **Aktion**             | 1. Workshop auswählen <br> 2. Teilnehmende ansehen  |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
+
+#### /F 41/ (&rarr; /LF 3.1.4/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop Teilnehmende exportieren |
+| **Beschreibung**       | Teilnehmende eines Kurses können exportiert werden |
+| **Eingabedaten**       | Workshop |
+| **Ausgabedaten**       | Teilnehmendendaten als: <br> • Excel <br> • PDF |
+| **Aktion**             | 1. Workshop auswählen <br> 2. Teilnehmende ansehen  |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
+
+#### /F 42/ (&rarr; /LF 3.1.4/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop Teilnehmende manuell hinzufügen/entfernen |
+| **Beschreibung**       | Workshop Teilnehmende können manuell durch Admnisistratoen hinzugefügt/entfernt werden |
+| **Eingabedaten**       | Workshop, Teilnehmer |
+| **Ausgabedaten**       | Keine |
+| **Aktion**             | 1. Workshop auswählen <br> 2. Teilnehmende ansehen <br> 3. Teilnehmer anzeigen/entfernen |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
+
+#### /F 43/ (&rarr; /LF 3.1.4/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop Teilnehmender Anwesenheit bestätigen |
+| **Beschreibung**       | Workshop Teilnehmende können manuell durch Admnisistratoen für einen Termin die anwesenheit bestätigen |
+| **Eingabedaten**       | Workshop, Termin, Teilnehmer |
+| **Ausgabedaten**       | Keine |
+| **Aktion**             | 1. Workshop auswählen <br> 2. Teilnehmende ansehen <br> 3. Teilnehmer für Termin bestätigen |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
+
+#### /F 44/ (&rarr; /LF 3.1.4/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop Teilnehmende manuell zur Wartelsite hinzufügen/entfernen |
+| **Beschreibung**       | Workshop Teilnehmende können manuell durch Admnisistratoen zur Wartelsite hinzugefügt/entfernt werden |
+| **Eingabedaten**       | Workshop, Teilnehmer |
+| **Ausgabedaten**       | Keine |
+| **Aktion**             | 1. Workshop auswählen <br> 2. Warteliste ansehen <br> 3. Teilnehmer Wartelistenstatus hinzufügen/entfernen |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
+
+#### /F 45/ (&rarr; /LF 3.1.4/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop Teilnehmende Globales Mailing |
+| **Beschreibung**       | Alle Teilnehmende eines Workshops können manuell durch Admnisistratoen durch Emails kontaktiert werden |
+| **Eingabedaten**       | Workshop |
+| **Ausgabedaten**       | Benachrichtigung |
+| **Aktion**             | 1. Workshop auswählen <br> 2. Teilnehmende ansehen <br> 3. Benachrichtigung/Mail versenden |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
+
+#### /F 46/ (&rarr; /LF 3.1.4/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop Teilnehmende Notiz |
+| **Beschreibung**       | Einem Workshop Teilnehmener kann manuell eine Notiz zugeordnet werden |
+| **Eingabedaten**       | Workshop, Teilnehmer, Notiz |
+| **Ausgabedaten**       | Keine |
+| **Aktion**             | 1. Workshop auswählen <br> 2. Teilnehmende ansehen <br> 3. Notiz zum Teilnehmer hinzufügen |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
+
+#### /F 47/ (&rarr; /LF 3.1.4/)
+|                        |                        |
+|------------------------|------------------------|
+| **Funktion**           | Workshop Teilnehmende Status |
+| **Beschreibung**       | Einem Workshop Teilnehmener kann manuell eine Notiz zugeordnet werden |
+| **Eingabedaten**       | Workshop, Teilnehmer, Status: <br> • Angemeldet <br> • Teilgenommen <br> • Nicht teilgenommen (mit Grund) <br> • Storniert <br> • Warteliste |
+| **Ausgabedaten**       | Keine |
+| **Aktion**             | 1. Workshop auswählen <br> 2. Teilnehmende ansehen <br> 3. Status setzen |
+| **Vorbedingung**       | Angemeldet, und nur mit Administrator-Rolle |
+| **Nachbedingung**      | Keine |
+| **Seiteneffekte**      | Keine |
 
 ## 3.2 Teilnehmendenportfolio
 ### 3.2.1 Persönliches Dashboard
