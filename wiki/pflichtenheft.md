@@ -935,7 +935,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 # 7 Mehrsprachigkeit
 ### 7.1 Unterstützte Sprachen
 /F 701/ (→ /LF 7.1.1/)
-| Funktion | Die Anwendung muss mindestens zwei Sprachen unterstützen. |
+| Funktion | Sprachen festlegen |
 | :--- | :--- |
 | **Beschreibung** | Festlegung der Sprachen, die in der Anwendung unterstützt werden. |
 | **Eingabedaten** | Keine |
@@ -947,7 +947,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 
 ### 7.2 Übersetzungsumfang
 /F 702/ (→ /LF 7.2.1/)
-| Funktion | Die Anwendung muss den gesamten Umfang übersetzen. |
+| Funktion | Übersetzungsinhalte |
 | :--- | :--- |
 | **Beschreibung** | Definition, welche Komponenten und Inhalte mehrsprachig verfügbar sein müssen. |
 | **Eingabedaten** | Keine |
@@ -959,7 +959,7 @@ System integriert Funktionen zur Verwaltung von Portfolios und Microcredentials 
 
 ### 7.3 Sprachwahl
 /F 703/ (→ /LF 7.3.1/)
-| Funktion | Die Anwendung muss eine flexible Sprachauswahl ermöglichen. |
+| Funktion | Sprachmechanismus |
 | :--- | :--- |
 | **Beschreibung** | Definition der Mechanismen, über die Nutzer die Sprache der Anwendung festlegen können. |
 | **Eingabedaten** | Browsereinstellungen (optional), manuelle Benutzerauswahl. |
