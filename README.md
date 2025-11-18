@@ -4,6 +4,9 @@
 
 Noch nicht viel das festgehalten werden kann. :)
 
+Eine erste Datenbankübersicht:
+![databaseOverview.png](img/databaseOverview.png)
+
 ## Nutzungsempfehlungen
 
 * Bitte erstellt nur Branches in dem Format `vorname/thema-der-branch`.
