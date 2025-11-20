@@ -1,4 +1,4 @@
-package de.ateam.base.ui;
+package de.ateam.veranstaltungsmanagement.views.base;
 
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.html.Div;
@@ -14,7 +14,6 @@ import com.vaadin.flow.server.menu.MenuEntry;
 
 import static com.vaadin.flow.theme.lumo.LumoUtility.*;
 
-@Layout
 public final class MainLayout extends AppLayout {
 
     MainLayout() {
@@ -27,7 +26,7 @@ public final class MainLayout extends AppLayout {
         var appLogo = VaadinIcon.CUBES.create();
         appLogo.addClassNames(TextColor.PRIMARY, IconSize.LARGE);
 
-        var appName = new Span("Verwaltungsmanagement");
+        var appName = new Span("EventFlow");
         appName.addClassNames(FontWeight.SEMIBOLD, FontSize.LARGE);
 
         var header = new Div(appLogo, appName);
