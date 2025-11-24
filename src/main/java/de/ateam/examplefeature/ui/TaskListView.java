@@ -1,8 +1,5 @@
 package de.ateam.examplefeature.ui;
 
-import de.ateam.base.ui.component.ViewToolbar;
-import de.ateam.examplefeature.Task;
-import de.ateam.examplefeature.TaskService;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.datepicker.DatePicker;
@@ -13,8 +10,10 @@ import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.Route;
 import com.vaadin.flow.theme.lumo.LumoUtility;
+import de.ateam.base.ui.component.ViewToolbar;
+import de.ateam.examplefeature.Task;
+import de.ateam.examplefeature.TaskService;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -23,7 +22,7 @@ import java.util.Optional;
 
 import static com.vaadin.flow.spring.data.VaadinSpringDataHelpers.toSpringPageRequest;
 
-@Route("")
+
 @PageTitle("Task List")
 @Menu(order = 0, icon = "vaadin:clipboard-check", title = "Task List")
 class TaskListView extends Main {
