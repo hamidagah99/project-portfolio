@@ -50,11 +50,6 @@ public class RegisterView extends VerticalLayout {
 
         TextField phone = new TextField("Phone number");
         phone.setAllowedCharPattern("[0-9()+]");
-        phone.setMinLength(5);
-        phone.setMaxLength(18);
-        phone.setI18n(new TextField.TextFieldI18n()
-                .setMinLengthErrorMessage("Minimum length is 5 characters")
-                .setMaxLengthErrorMessage("Maximum length is 18 characters"));
 
         PasswordField password = new PasswordField("Password");
         password.setRequiredIndicatorVisible(true);
@@ -114,7 +109,10 @@ public class RegisterView extends VerticalLayout {
             if (binder.validate().isOk()) {
                 binder.writeBeanIfValid(user);
                 authService.register(user);
-                UI.getCurrent().navigate("home");
+                try {
+                    authService.authenticate(user.getEmail(), password.getValue());
+                } catch (AuthService.AuthException ignored) {}
+                UI.getCurrent().navigate("dashboard");
             }
         });
 

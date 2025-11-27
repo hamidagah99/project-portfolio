@@ -19,7 +19,7 @@ public class LandingView extends VerticalLayout implements BeforeEnterObserver {
     LandingView(AuthService authService) {
         this.authService = authService;
 
-        add(new H1("Landing Page"), new Paragraph("Content to follow."));
+        add(new H1("Landing Page"), new Paragraph("Openly accessible site, without login viewable. Content to follow."));
     }
 
     @Override

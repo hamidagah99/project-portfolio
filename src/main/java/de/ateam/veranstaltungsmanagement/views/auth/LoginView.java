@@ -64,7 +64,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
             if (binder.validate().isOk()) {
                 try {
                     authService.authenticate(email.getValue(), password.getValue());
-                    UI.getCurrent().navigate("home");
+                    UI.getCurrent().navigate("dashboard");
                 } catch (AuthService.AuthException e) {
                     error.setVisible(true);
                 }

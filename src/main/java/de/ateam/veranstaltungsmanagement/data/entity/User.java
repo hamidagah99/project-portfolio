@@ -26,14 +26,6 @@ public class User {
         this.uuid = UuidCreator.getTimeOrderedEpoch();
     }
 
-    public User(String firstName, String lastName, String email, String password, Role role) {
-        this.uuid = UuidCreator.getTimeOrderedEpoch();
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
-        this.role = role;
-    }
-
     public boolean checkPassword(String password) {
         Argon2PasswordEncoder arg2SpringSecurity = new Argon2PasswordEncoder(16, 32, 1, 60000, 10);
         return arg2SpringSecurity.matches(password, this.argon2hash);

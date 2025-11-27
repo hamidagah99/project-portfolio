@@ -5,6 +5,7 @@ import com.vaadin.flow.router.RouteConfiguration;
 import de.ateam.veranstaltungsmanagement.data.entity.Role;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
+import de.ateam.veranstaltungsmanagement.views.landing.DashboardView;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -56,9 +57,9 @@ public class AuthService {
         ArrayList<AuthorizedRoute> routes = new ArrayList<>();
 
         if(role.equals(Role.PARTICIPANT)) {
-            routes.add(new AuthorizedRoute("dashboard", "Dashboard", MainLayout.class));
+            routes.add(new AuthorizedRoute("dashboard", "Dashboard", DashboardView.class));
         } else if (role.equals(Role.ADMIN)) {
-            routes.add(new AuthorizedRoute("dashboard", "Dashboard", MainLayout.class));
+            routes.add(new AuthorizedRoute("dashboard", "Dashboard", DashboardView.class));
         }
 
         return routes;
