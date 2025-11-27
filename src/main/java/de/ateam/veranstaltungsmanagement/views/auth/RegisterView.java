@@ -3,28 +3,26 @@ package de.ateam.veranstaltungsmanagement.views.auth;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.combobox.ComboBox;
-import com.vaadin.flow.component.dependency.CssImport;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H1;
-import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.entity.Affiliation;
-import de.ateam.veranstaltungsmanagement.data.entity.Role;
+import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
-
+import de.ateam.veranstaltungsmanagement.data.service.UserRepository;
 
 
 @Route("auth/register")
 @PageTitle("Register")
 public class RegisterView extends VerticalLayout {
-    public RegisterView(AuthService authService) {
+
+    public RegisterView(AuthService authService, UserRepository userRepository) {
         setId("registerView");
 
         this.setSizeFull();
@@ -47,19 +45,16 @@ public class RegisterView extends VerticalLayout {
         TextField lastName = new TextField("Last name");
         lastName.setRequiredIndicatorVisible(true);
 
-        EmailField email = new EmailField("Email address");
+        TextField email = new TextField("Email address");
         email.setRequiredIndicatorVisible(true);
 
         TextField phone = new TextField("Phone number");
-        phone.setPattern("^[+]?[\\(]?[0-9]{3}[\\)]?[\\-]?[0-9]{3}[\\-]?[0-9]{4,6}$");
-        phone.setAllowedCharPattern("[0-9()+-]");
+        phone.setAllowedCharPattern("[0-9()+]");
         phone.setMinLength(5);
         phone.setMaxLength(18);
         phone.setI18n(new TextField.TextFieldI18n()
-                .setRequiredErrorMessage("Field is required")
                 .setMinLengthErrorMessage("Minimum length is 5 characters")
-                .setMaxLengthErrorMessage("Maximum length is 18 characters")
-                .setPatternErrorMessage("Invalid phone number format"));
+                .setMaxLengthErrorMessage("Maximum length is 18 characters"));
 
         PasswordField password = new PasswordField("Password");
         password.setRequiredIndicatorVisible(true);
@@ -74,28 +69,79 @@ public class RegisterView extends VerticalLayout {
 
         TextField company = new TextField("Company");
 
-        ComboBox<Role> role = new ComboBox<>("Role");
-        role.setRequiredIndicatorVisible(true);
-        role.setItems(Role.values());
-        role.setItemLabelGenerator(Role::getLabel);
+        Binder<User> binder = new Binder<>(User.class);
+        User user = new User();
+
+        binder.forField(title).bind(User::getTitle, User::setTitle);
+
+        binder.forField(firstName)
+                .withValidator(name -> name != null && !name.isEmpty(),
+                        "First name must be at least 1 characters")
+                .bind(User::getFirstName, User::setFirstName);
+
+        binder.forField(lastName)
+                .withValidator(name -> name != null && !name.isEmpty(),
+                        "Last name must be at least 1 characters")
+                .bind(User::getLastName, User::setLastName);
+
+        binder.forField(email)
+                .withValidator(mail -> mail != null && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), "Invalid email address")
+                .withValidator(mail -> userRepository.getUserByEmail(email.getValue()) == null, "User with this email already exists")
+                .bind(User::getEmail, User::setEmail);
+
+        binder.forField(phone)
+                .withValidator(phoneNumber -> phoneNumber == null || phoneNumber.matches("^\\+?[0-9]{7,15}$"), "Invalid phone number format")
+                .bind(User::getPhone, User::setPhone);
+
+        binder.forField(affiliation)
+                .asRequired("Affiliation is required")
+                .bind(User::getAffiliation, User::setAffiliation);
+
+        binder.forField(company).bind(User::getCompany, User::setCompany);
+
+        binder.forField(password)
+                .withValidator(pw -> pw.length() >= 12, "Password must be at least 12 characters")
+                .asRequired("Password is required")
+                .bind(User::getArgon2hash, User::setArgon2hash);
+
+        binder.forField(confirmPassword)
+                .withValidator(confPw -> confPw.length() >= 12, "Password must be at least 12 characters")
+                .withValidator(confPw -> confPw.equals(password.getValue()), "Passwords don't match")
+                .asRequired("Password confirmation is required")
+                .bind(userObj -> "", (userObj, s) -> {});
 
         Button submitButton = new Button("Register", event -> {
-            try {
-                authService.register(email.getValue(), password.getValue());
+            if (binder.validate().isOk()) {
+                binder.writeBeanIfValid(user);
+                authService.register(user);
                 UI.getCurrent().navigate("home");
-            } catch (AuthService.AuthException e) {
-                Notification.show("Wrong credentials.");
             }
         });
 
         FormLayout registerForm = new FormLayout();
+
+        if (authService.getUserRepositoryCount() == 0) {
+            Div important = new Div();
+            important.setText("⚠️ Since this is the first instance start, you need to create the first admin user.");
+            important.getStyle()
+                    .set("padding", "12px")
+                    .set("border-radius", "6px")
+                    .set("background-color", "var(--lumo-error-color-10pct)")
+                    .set("color", "var(--lumo-error-text-color)")
+                    .set("font-weight", "600");
+
+            registerForm.setColspan(important, 2);
+            registerForm.add(important);
+        }
+
         registerForm.addFormRow(title);
         registerForm.addFormRow(firstName, lastName);
         registerForm.addFormRow(email, phone);
         registerForm.addFormRow(affiliation, company);
-        registerForm.addFormRow(role);
         registerForm.addFormRow(password, confirmPassword);
+        registerForm.setColspan(submitButton, 2);
         registerForm.addFormRow(submitButton);
+
         registerForm.setAutoResponsive(true);
 
         box.add(registerForm);

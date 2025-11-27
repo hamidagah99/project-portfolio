@@ -7,22 +7,26 @@ import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.PasswordField;
+import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
-import com.vaadin.flow.data.validator.EmailValidator;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 
 
-
 @Route(value = "auth/login")
 @PageTitle("Login")
-public class LoginView extends VerticalLayout {
+public class LoginView extends VerticalLayout implements BeforeEnterObserver {
+    private final AuthService authService;
+
     public LoginView(AuthService authService) {
         setId("loginView");
+
+        this.authService = authService;
 
         this.setSizeFull();
         this.setJustifyContentMode(JustifyContentMode.CENTER);
@@ -36,7 +40,7 @@ public class LoginView extends VerticalLayout {
 
         this.add(box);
 
-        EmailField email = new EmailField("Email address");
+        TextField email = new TextField("Email address");
         email.setRequired(true);
 
         PasswordField password = new PasswordField("Password");
@@ -49,12 +53,12 @@ public class LoginView extends VerticalLayout {
         Binder<User> binder = new Binder<>(User.class);
 
         binder.forField(email)
-                .asRequired("Email is required")
-                .withValidator(new EmailValidator("Invalid email format"))
+                .withValidator(mail -> mail != null && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), "Invalid email address")
                 .bind(User::getEmail, User::setEmail);
 
         binder.forField(password)
-                .asRequired("Password is required");
+                .asRequired("Password is required")
+                .bind(userObj -> "", (userObj, s) -> {});
 
         Button submitButton = new Button("Login", event -> {
             if (binder.validate().isOk()) {
@@ -67,13 +71,21 @@ public class LoginView extends VerticalLayout {
             }
         });
 
-        FormLayout registerForm = new FormLayout();
-        registerForm.addFormRow(email, password);
-        registerForm.addFormRow(error);
-        registerForm.addFormRow(submitButton);
+        FormLayout loginForm = new FormLayout();
+        loginForm.addFormRow(email, password);
+        loginForm.addFormRow(error);
+        loginForm.setColspan(error, 2);
+        loginForm.addFormRow(submitButton);
 
-        registerForm.setAutoResponsive(true);
+        loginForm.setAutoResponsive(true);
 
-        box.add(registerForm);
+        box.add(loginForm);
+    }
+
+    @Override
+    public void beforeEnter(BeforeEnterEvent beforeEnterEvent) {
+        if (authService.getUserRepositoryCount() == 0) {
+            beforeEnterEvent.forwardTo(RegisterView.class);
+        }
     }
 }

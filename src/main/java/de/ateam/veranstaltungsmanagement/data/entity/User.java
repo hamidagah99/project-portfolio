@@ -19,11 +19,11 @@ public class User {
     private String phone;
     private Affiliation affiliation;
     private String company;
-    private String hash;
+    private String argon2hash;
     private Role role;
 
     public User() {
-
+        this.uuid = UuidCreator.getTimeOrderedEpoch();
     }
 
     public User(String firstName, String lastName, String email, String password, Role role) {
@@ -31,14 +31,12 @@ public class User {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
-        Argon2PasswordEncoder arg2SpringSecurity = new Argon2PasswordEncoder(16, 32, 1, 60000, 10);
-        this.hash = arg2SpringSecurity.encode(password);
         this.role = role;
     }
 
     public boolean checkPassword(String password) {
         Argon2PasswordEncoder arg2SpringSecurity = new Argon2PasswordEncoder(16, 32, 1, 60000, 10);
-        return arg2SpringSecurity.matches(password, this.hash);
+        return arg2SpringSecurity.matches(password, this.argon2hash);
     }
 
     public Role getRole() {
@@ -51,5 +49,73 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public Affiliation getAffiliation() {
+        return affiliation;
+    }
+
+    public void setAffiliation(Affiliation affiliation) {
+        this.affiliation = affiliation;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getCompany() {
+        return company;
+    }
+
+    public void setCompany(String company) {
+        this.company = company;
+    }
+
+    public String getArgon2hash() {
+        return argon2hash;
+    }
+
+    public void setArgon2hash(String argon2hash) {
+        this.argon2hash = argon2hash;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+    public UUID getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(UUID uuid) {
+        this.uuid = uuid;
     }
 }

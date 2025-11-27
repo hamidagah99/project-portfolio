@@ -5,6 +5,7 @@ import com.vaadin.flow.router.RouteConfiguration;
 import de.ateam.veranstaltungsmanagement.data.entity.Role;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
+import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -13,9 +14,7 @@ import java.util.List;
 @Service
 public class AuthService {
 
-    public record AuthorizedRoute(String path, String name, Class<? extends Component> view) {
-
-    };
+    public record AuthorizedRoute(String path, String name, Class<? extends Component> view) {}
 
     public static class AuthException extends Exception {
         public AuthException(String message) {
@@ -27,11 +26,6 @@ public class AuthService {
 
     public AuthService(UserRepository userRepository) {
         this.userRepository = userRepository;
-
-        if (userRepository != null && userRepository.count() == 0) {
-            userRepository.save(new User("", "", "admin@example.com", "password", Role.PARTICIPANT));
-            userRepository.save(new User("", "", "user@example.com", "password", Role.ADMIN));
-        }
     }
 
     public void authenticate(String email, String password) throws AuthException {
@@ -43,7 +37,15 @@ public class AuthService {
         }
     }
 
-    public void register(String email, String password) throws AuthException {
+    public void register(User user) {
+        Argon2PasswordEncoder arg2SpringSecurity = new Argon2PasswordEncoder(16, 32, 1, 60000, 10);
+        user.setArgon2hash(arg2SpringSecurity.encode(user.getArgon2hash()));
+        if (getUserRepositoryCount() == 0) {
+            user.setRole(Role.ADMIN);
+        } else {
+            user.setRole(Role.PARTICIPANT);
+        }
+        userRepository.save(user);
     }
 
     private void createRoutes(Role role) {
@@ -60,5 +62,13 @@ public class AuthService {
         }
 
         return routes;
+    }
+
+    public long getUserRepositoryCount() {
+        if (userRepository != null && userRepository.count() == 0) {
+            return userRepository.count();
+        } else {
+            return -1;
+        }
     }
 }
