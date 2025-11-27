@@ -49,6 +49,12 @@ public class AuthService {
         userRepository.save(user);
     }
 
+    public void updatePassword(User user, String newPassword) {
+        Argon2PasswordEncoder arg2SpringSecurity = new Argon2PasswordEncoder(16, 32, 1, 60000, 10);
+        user.setArgon2hash(arg2SpringSecurity.encode(newPassword));
+        userRepository.save(user);
+    }
+
     private void createRoutes(Role role) {
         getAuthorizedRoutes(role)
                 .forEach(route -> RouteConfiguration.forSessionScope().setRoute(route.path, route.view, MainLayout.class));    }

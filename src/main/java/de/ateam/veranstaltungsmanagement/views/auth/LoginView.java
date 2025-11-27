@@ -5,6 +5,7 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
@@ -16,6 +17,7 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
+import de.ateam.veranstaltungsmanagement.data.service.PasswordResetService;
 
 
 @Route(value = "auth/login")
@@ -23,7 +25,7 @@ import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 public class LoginView extends VerticalLayout implements BeforeEnterObserver {
     private final AuthService authService;
 
-    public LoginView(AuthService authService) {
+    public LoginView(AuthService authService, PasswordResetService resetService) {
         setId("loginView");
 
         this.authService = authService;
@@ -71,11 +73,16 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
             }
         });
 
+        Button forgotPasswordButton = new Button("Forgot password", event -> {
+            resetService.createPasswordResetToken(email.getValue());
+            Notification.show("If your email exists, a reset link has been sent.");
+        });
+
         FormLayout loginForm = new FormLayout();
         loginForm.addFormRow(email, password);
         loginForm.addFormRow(error);
         loginForm.setColspan(error, 2);
-        loginForm.addFormRow(submitButton);
+        loginForm.addFormRow(forgotPasswordButton, submitButton);
 
         loginForm.setAutoResponsive(true);
 
