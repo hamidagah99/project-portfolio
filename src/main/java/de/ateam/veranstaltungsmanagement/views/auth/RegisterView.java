@@ -80,12 +80,12 @@ public class RegisterView extends VerticalLayout {
                 .bind(User::getLastName, User::setLastName);
 
         binder.forField(email)
-                .withValidator(mail -> mail != null && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), "Invalid email address")
+                .withValidator(mail -> mail != null && !mail.isEmpty() && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), "Invalid email address")
                 .withValidator(mail -> userRepository.getUserByEmail(email.getValue()) == null, "User with this email already exists")
                 .bind(User::getEmail, User::setEmail);
 
         binder.forField(phone)
-                .withValidator(phoneNumber -> phoneNumber == null || phoneNumber.matches("^\\+?[0-9]{7,15}$"), "Invalid phone number format")
+                .withValidator(phoneNumber -> phoneNumber.isEmpty() || phoneNumber.matches("^\\+?[0-9]{5,18}$"), "Invalid phone number")
                 .bind(User::getPhone, User::setPhone);
 
         binder.forField(affiliation)
