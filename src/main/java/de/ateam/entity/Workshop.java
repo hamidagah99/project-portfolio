@@ -1,10 +1,11 @@
 package de.ateam.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
+
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 
 @Entity
 public class Workshop {
@@ -17,6 +18,8 @@ public class Workshop {
     private LocalDate date;
     private String category;
     private String format; // Online, Präsenz, etc.
+    @Enumerated(EnumType.STRING)
+    private WorkshopStatus status = WorkshopStatus.DRAFT;
 
     // Empty constructor required by JPA
     public Workshop() {}
@@ -43,4 +46,7 @@ public class Workshop {
 
     public String getFormat() { return format; }
     public void setFormat(String format) { this.format = format; }
+
+    public WorkshopStatus getStatus() { return status; }
+    public void setStatus(WorkshopStatus status) { this.status = status; }
 }

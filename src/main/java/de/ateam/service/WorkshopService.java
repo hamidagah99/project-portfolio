@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+import de.ateam.entity.WorkshopStatus;
+
 @Service
 public class WorkshopService {
 
@@ -29,5 +31,14 @@ public class WorkshopService {
     // 3. Delete a workshop
     public void deleteWorkshop(Workshop workshop) {
         repository.delete(workshop);
+    }
+
+    // 4. Publish a workshop
+    public boolean publishWorkshop(Long id) {
+        return repository.findById(id).map(workshop -> {
+            workshop.setStatus(WorkshopStatus.PUBLISHED);
+            repository.save(workshop);
+            return true;
+        }).orElse(false);
     }
 }
