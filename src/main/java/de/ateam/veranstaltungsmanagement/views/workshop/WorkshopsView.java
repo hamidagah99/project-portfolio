@@ -14,17 +14,20 @@ import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.annotation.SpringComponent;
 import com.vaadin.flow.spring.annotation.UIScope;
 import com.vaadin.flow.component.tabs.TabSheet;
+import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
 
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@Route("meine-workshops")
-@PageTitle("Meine Workshops | BU Wuppertal")
+@Route("workshops")
+@PageTitle("Workshops")
 @SpringComponent
 @UIScope
-public class WorkshopUebersicht extends VerticalLayout {
+public class WorkshopsView extends VerticalLayout {
 
-    public WorkshopUebersicht() {
+    public WorkshopsView(WorkshopRepository workshopRepository) {
         this.setSizeFull();
         this.setPadding(true);
         this.setSpacing(true);
@@ -37,42 +40,40 @@ public class WorkshopUebersicht extends VerticalLayout {
 
         // Dummy DATA
         // 1. Gebucht
-        List<WorkshopItem> futureItems = new ArrayList<>();
-        futureItems.add(new WorkshopItem("Projektmanagement I", "12.12.2025", "Soft Skills", "Online"));
-        futureItems.add(new WorkshopItem("Einführung in Java", "15.01.2026", "IT-Kompetenz", "Präsenz"));
+        List<Workshop> futureItems = new ArrayList<>();
+        futureItems.add(new Workshop("Projektmanagement I", ZonedDateTime.now(), "Soft Skills", "Online"));
+        futureItems.add(new Workshop("Einführung in Java", ZonedDateTime.now(), "IT-Kompetenz", "Präsenz"));
 
         // 2. Absolviert
-        List<WorkshopItem> pastItems = new ArrayList<>();
-        pastItems.add(new WorkshopItem("Rhetorik für Anfänger", "10.10.2024", "Soft Skills", "Präsenz"));
-        pastItems.add(new WorkshopItem("Python Data Science", "05.09.2024", "IT-Kompetenz", "Online"));
+        List<Workshop> pastItems = new ArrayList<>();
+        pastItems.add(new Workshop("Rhetorik für Anfänger", ZonedDateTime.now(), "Soft Skills", "Präsenz"));
+        pastItems.add(new Workshop("Python Data Science", ZonedDateTime.now(), "IT-Kompetenz", "Online"));
 
         // 3. Archiviert
-        List<WorkshopItem> archiveItems = new ArrayList<>();
-        archiveItems.add(new WorkshopItem("Excel 2010 Basics", "14.03.2022", "IT-Kompetenz", "Präsenz"));
-        archiveItems.add(new WorkshopItem("Zeitmanagement 2022", "22.01.2022", "Soft Skills", "Online"));
+        List<Workshop> archiveItems = new ArrayList<>();
+        archiveItems.add(new Workshop("Excel 2010 Basics", ZonedDateTime.now(), "IT-Kompetenz", "Präsenz"));
+        archiveItems.add(new Workshop("Zeitmanagement 2022", ZonedDateTime.now(), "Soft Skills", "Online"));
 
         // TAB 1, GEBUCHT
-        Grid<WorkshopItem> futureGrid = new Grid<>(WorkshopItem.class, false);
-        futureGrid.addColumn(WorkshopItem::getTitle).setHeader("Titel").setAutoWidth(true);
-        futureGrid.addColumn(WorkshopItem::getDate).setHeader("Datum").setAutoWidth(true);
-        futureGrid.addColumn(WorkshopItem::getCategory).setHeader("Kategorie").setAutoWidth(true);
+        Grid<Workshop> futureGrid = new Grid<>(Workshop.class, false);
+        futureGrid.addColumn(Workshop::getTitle).setHeader("Titel").setAutoWidth(true);
+        futureGrid.addColumn(Workshop::getDate).setHeader("Datum").setAutoWidth(true);
+        futureGrid.addColumn(Workshop::getCategory).setHeader("Kategorie").setAutoWidth(true);
 
         futureGrid.addComponentColumn(item -> {
             Button detailsBtn = new Button("Details");
             detailsBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
-            detailsBtn.addClickListener(click -> {
-                click.getSource().getUI().ifPresent(ui ->
-                        ui.navigate(WorkshopDetailView.class, item.getTitle())
-                );
-            });
+            detailsBtn.addClickListener(click -> click.getSource().getUI().ifPresent(ui ->
+                    ui.navigate(WorkshopsDetailView.class, item.getTitle())
+            ));
             return detailsBtn;
         }).setHeader("Aktion");
         futureGrid.setItems(futureItems);
 
         // TAB 2, ABSOLVIERT
-        Grid<WorkshopItem> pastGrid = new Grid<>(WorkshopItem.class, false);
-        pastGrid.addColumn(WorkshopItem::getTitle).setHeader("Titel").setAutoWidth(true);
-        pastGrid.addColumn(WorkshopItem::getDate).setHeader("Datum").setAutoWidth(true);
+        Grid<Workshop> pastGrid = new Grid<>(Workshop.class, false);
+        pastGrid.addColumn(Workshop::getTitle).setHeader("Titel").setAutoWidth(true);
+        pastGrid.addColumn(Workshop::getDate).setHeader("Datum").setAutoWidth(true);
 
         pastGrid.addComponentColumn(item -> {
             HorizontalLayout actions = new HorizontalLayout();
@@ -93,12 +94,11 @@ public class WorkshopUebersicht extends VerticalLayout {
         pastGrid.setItems(pastItems);
 
 
-
         // TAB 3, ARCHIVIERT
-        Grid<WorkshopItem> archiveGrid = new Grid<>(WorkshopItem.class, false);
-        archiveGrid.addColumn(WorkshopItem::getTitle).setHeader("Titel (Archiv)");
-        archiveGrid.addColumn(WorkshopItem::getDate).setHeader("Datum");
-        archiveGrid.addColumn(WorkshopItem::getCategory).setHeader("Kategorie");
+        Grid<Workshop> archiveGrid = new Grid<>(Workshop.class, false);
+        archiveGrid.addColumn(Workshop::getTitle).setHeader("Titel (Archiv)");
+        archiveGrid.addColumn(Workshop::getDate).setHeader("Datum");
+        archiveGrid.addColumn(Workshop::getCategory).setHeader("Kategorie");
 
 
         archiveGrid.setItems(archiveItems);
@@ -119,25 +119,5 @@ public class WorkshopUebersicht extends VerticalLayout {
         workshopTabs.add("Archiviert", archiveContainer);
 
         this.add(workshopTabs);
-    }
-
-    // Helper Class
-    public static class WorkshopItem {
-        private String title;
-        private String date;
-        private String category;
-        private String format;
-
-        public WorkshopItem(String title, String date, String category, String format) {
-            this.title = title;
-            this.date = date;
-            this.category = category;
-            this.format = format;
-        }
-
-        public String getTitle() { return title; }
-        public String getDate() { return date; }
-        public String getCategory() { return category; }
-        public String getFormat() { return format; }
     }
 }

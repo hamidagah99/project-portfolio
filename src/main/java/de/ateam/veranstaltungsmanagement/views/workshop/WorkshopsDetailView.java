@@ -9,18 +9,18 @@ import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouterLink;
 
 
-@Route("workshop-details")
-public class WorkshopDetailView extends VerticalLayout implements HasUrlParameter<String> {
+@Route("workshops")
+public class WorkshopsDetailView extends VerticalLayout implements HasUrlParameter<String> {
 
-    private H1 titleField = new H1();
-    private Paragraph description = new Paragraph();
+    private final H1 titleField = new H1();
+    private final Paragraph description = new Paragraph();
 
-    public WorkshopDetailView() {
+    public WorkshopsDetailView() {
         this.setSizeFull();
         this.setPadding(true);
 
         //  "Back" button
-        RouterLink backLink = new RouterLink("Zurück zur Übersicht", WorkshopUebersicht.class);
+        RouterLink backLink = new RouterLink("Zurück zur Übersicht", WorkshopsView.class);
         this.add(backLink);
 
 
