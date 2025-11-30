@@ -1,4 +1,4 @@
-package de.ateam.meine.workshops;
+package de.ateam.veranstaltungsmanagement.views.workshop;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -14,6 +14,7 @@ import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.annotation.SpringComponent;
 import com.vaadin.flow.spring.annotation.UIScope;
 import com.vaadin.flow.component.tabs.TabSheet;
+
 import java.util.ArrayList;
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package de.ateam.meine.workshops;
+package de.ateam.veranstaltungsmanagement.views.workshop;
 
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;

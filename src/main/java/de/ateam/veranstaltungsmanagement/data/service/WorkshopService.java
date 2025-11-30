@@ -1,7 +1,7 @@
-package de.ateam.service;
+package de.ateam.veranstaltungsmanagement.data.service;
 
-import de.ateam.entity.Workshop;
-import de.ateam.repository.WorkshopRepository;
+import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

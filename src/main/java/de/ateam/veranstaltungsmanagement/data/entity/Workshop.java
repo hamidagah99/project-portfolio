@@ -1,4 +1,4 @@
-package de.ateam.entity;
+package de.ateam.veranstaltungsmanagement.data.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

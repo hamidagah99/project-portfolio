@@ -1,6 +1,6 @@
-package de.ateam.repository;
+package de.ateam.veranstaltungsmanagement.data.repository;
 
-import de.ateam.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
