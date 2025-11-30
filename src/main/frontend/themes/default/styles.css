@@ -1,1 +1,31 @@
-/* Add your styles here */
+
+.unigruen-bg {
+    /* HTML Hex Code for Unigrün: #89ba17 */
+    background-color: #89ba17;
+}
+
+/*color white*/
+.text-white {
+    color: white !important;
+}
+
+/* uni logo */
+/* styles.css */
+.logo-placeholder {
+    /* Set the dimensions to reserve space for the image */
+    width: 200px;
+    height: 200px;
+
+    /* Ensure your path is correct (e.g., images/buw-logo.png) */
+    background-image: url('/images/buw-logo.png');
+
+    /* Control how the image fits inside the box */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.fixed-header-height {
+    /* Choose a height that looks good, e.g., 60px or 70px */
+    height: 80px;
+}
