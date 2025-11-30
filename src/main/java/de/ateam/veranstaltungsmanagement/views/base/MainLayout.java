@@ -1,7 +1,8 @@
-package de.ateam.base.ui;
+package de.ateam.veranstaltungsmanagement.views.base;
 
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.orderedlayout.Scroller;
@@ -12,27 +13,32 @@ import com.vaadin.flow.server.menu.MenuConfiguration;
 import com.vaadin.flow.server.menu.MenuEntry;
 
 import static com.vaadin.flow.theme.lumo.LumoUtility.*;
+
 @Layout
 public final class MainLayout extends AppLayout {
 
     MainLayout() {
         setPrimarySection(Section.DRAWER);
-
-        addToDrawer( new Scroller(createSideNav()));
+        addToDrawer(new Scroller(createSideNav()));
         addToNavbar(true, createHeader(), new Div());
     }
 
     private Div createHeader() {
-        // 1. Application Logo (Icon)
-        var appLogo = new Div();
-        appLogo.addClassNames("logo-placeholder");
+        // Application Logo
+        Image favicon = new Image("favicon.ico", "EventFlow Logo");
+        favicon.setWidth("32px");
+        favicon.setHeight("32px");
+
+        // Uni Logo (Icon)
+        var uniLogo = new Div();
+        uniLogo.addClassNames("logo-placeholder");
 
 
         // 2. Title and Subtitle container
         var titleContainer = new Div();
 
         // Application Name (Title)
-        var appName = new Span("Verwaltungsmanagement");
+        var appName = new Span("EventFlow");
         // Apply bold font weight and large size
         appName.addClassNames(FontWeight.BOLD, FontSize.XLARGE, Display.BLOCK, "text-white");
 
@@ -41,12 +47,12 @@ public final class MainLayout extends AppLayout {
         // Apply smaller, secondary text color
         appSubtitle.addClassNames("text-white", FontSize.SMALL);
 
-        titleContainer.add(appName, appSubtitle);
+        titleContainer.add(favicon, appName, appSubtitle);
 
 
 
         // 3. Final Header Layout
-        var header = new Div(titleContainer, appLogo);
+        var header = new Div(titleContainer, uniLogo);
 
         header.addClassNames(
                 "unigruen-bg",
