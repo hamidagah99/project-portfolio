@@ -2,7 +2,10 @@ package de.ateam.veranstaltungsmanagement.views.base;
 
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Footer;
+import com.vaadin.flow.component.html.Header;
 import com.vaadin.flow.component.html.Image;
+import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.orderedlayout.Scroller;
@@ -18,21 +21,17 @@ import static com.vaadin.flow.theme.lumo.LumoUtility.*;
 public final class MainLayout extends AppLayout {
 
     MainLayout() {
-        setPrimarySection(Section.DRAWER);
         addToDrawer(new Scroller(createSideNav()));
-        addToNavbar(true, createHeader(), new Div());
+        addToNavbar(true, createHeader());
+        addToDrawer(createFooter());
     }
 
-    private Div createHeader() {
+    private Header createHeader() {
         // Application Logo
         Image favicon = new Image("favicon.ico", "EventFlow Logo");
-        favicon.setWidth("32px");
-        favicon.setHeight("32px");
-
-        // Uni Logo (Icon)
-        var uniLogo = new Div();
-        uniLogo.addClassNames("logo-placeholder");
-
+        favicon.setWidth("50px");
+        favicon.setHeight("50px");
+        favicon.addClassNames(Padding.MEDIUM);
 
         // 2. Title and Subtitle container
         var titleContainer = new Div();
@@ -47,12 +46,18 @@ public final class MainLayout extends AppLayout {
         // Apply smaller, secondary text color
         appSubtitle.addClassNames("text-white", FontSize.SMALL);
 
-        titleContainer.add(favicon, appName, appSubtitle);
+        titleContainer.add(favicon, new Div(appName, appSubtitle));
+        titleContainer.addClassNames(
+                Display.FLEX,
+                JustifyContent.BETWEEN,
+                AlignItems.CENTER);
 
-
+        // Uni Logo (Icon)
+        var uniLogo = new Div();
+        uniLogo.addClassNames("logo-placeholder");
 
         // 3. Final Header Layout
-        var header = new Div(titleContainer, uniLogo);
+        var header = new Header(titleContainer, uniLogo);
 
         header.addClassNames(
                 "unigruen-bg",
@@ -60,14 +65,8 @@ public final class MainLayout extends AppLayout {
                 Display.FLEX,
                 Width.FULL,
                 JustifyContent.BETWEEN,
-
-                // ADJUSTMENT: Use specific padding classes for better control:
-                Padding.Start.LARGE,      // Large padding on the LEFT side (start)
-                Padding.End.SMALL,        // Large padding on the RIGHT side (end)
-
                 Gap.MEDIUM,
-                AlignItems.CENTER,
-                BorderRadius.MEDIUM
+                AlignItems.CENTER
         );
         return header;
     }
@@ -87,17 +86,15 @@ public final class MainLayout extends AppLayout {
         }
     }
 
-
-    public  Div createFooter() {
-        var footerText = new Span("© 2025 Verwaltungsmanagement, Bergische Universität Wuppertal");
+    public Footer createFooter() {
+        var footerText = new Paragraph("© 2025 A-Team");
         footerText.addClassNames(FontSize.SMALL, "text-white"); // Use high contrast for text
 
-        var footer = new Div(footerText);
+        var footer = new Footer(footerText);
 
         // Apply Unigrün background and standard padding
         footer.addClassNames(
                 "unigruen-bg",
-                Width.FULL,
                 Display.FLEX,
                 JustifyContent.CENTER,
                 AlignItems.CENTER,

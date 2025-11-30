@@ -9,14 +9,12 @@
     color: white !important;
 }
 
-
 /* uni logo */
 /* styles.css */
-
 .logo-placeholder {
     /* Set the dimensions to reserve space for the image */
-    width: 250px;
-    height: 250px;
+    width: 200px;
+    height: 200px;
 
     /* Ensure your path is correct (e.g., images/buw-logo.png) */
     background-image: url('/images/buw-logo.png');
@@ -26,9 +24,8 @@
     background-repeat: no-repeat;
     background-position: center;
 }
+
 .fixed-header-height {
     /* Choose a height that looks good, e.g., 60px or 70px */
-    height: 150px;
+    height: 80px;
 }
-
-
