@@ -1,17 +1,17 @@
 package de.ateam.veranstaltungsmanagement.data.service;
 
 import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.stereotype.Service;
 
 @Service
 public class EmailService {
 
-    private final JavaMailSender mailSender;
+    private final JavaMailSenderImpl mailSender;
 
     EmailService() {
         mailSender = new JavaMailSenderImpl();
+        mailSender.setPort(1025);
     }
 
     public void sendEmail(String to, String subject, String text) {

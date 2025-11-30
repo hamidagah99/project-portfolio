@@ -111,8 +111,8 @@ public class RegisterView extends VerticalLayout {
                 authService.register(user);
                 try {
                     authService.authenticate(user.getEmail(), password.getValue());
+                    UI.getCurrent().navigate("dashboard");
                 } catch (AuthService.AuthException ignored) {}
-                UI.getCurrent().navigate("dashboard");
             }
         });
 

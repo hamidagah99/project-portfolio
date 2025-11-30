@@ -52,18 +52,18 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         error.getStyle().set("color", "var(--lumo-error-text-color)");
         error.setVisible(false);
 
-        Binder<User> binder = new Binder<>(User.class);
+        Binder<User> binderLogin = new Binder<>(User.class);
 
-        binder.forField(email)
+        binderLogin.forField(email)
                 .withValidator(mail -> mail != null && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), "Invalid email address")
                 .bind(User::getEmail, User::setEmail);
 
-        binder.forField(password)
+        binderLogin.forField(password)
                 .asRequired("Password is required")
                 .bind(userObj -> "", (userObj, s) -> {});
 
         Button submitButton = new Button("Login", event -> {
-            if (binder.validate().isOk()) {
+            if (binderLogin.validate().isOk()) {
                 try {
                     authService.authenticate(email.getValue(), password.getValue());
                     UI.getCurrent().navigate("dashboard");
@@ -73,9 +73,17 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
             }
         });
 
+        Binder<User> binderReset = new Binder<>(User.class);
+
+        binderReset.forField(email)
+                .withValidator(mail -> mail != null && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), "Invalid email address")
+                .bind(User::getEmail, User::setEmail);
+
         Button forgotPasswordButton = new Button("Forgot password", event -> {
-            resetService.createPasswordResetToken(email.getValue());
-            Notification.show("If your email exists, a reset link has been sent.");
+            if (binderReset.validate().isOk()) {
+                resetService.createPasswordResetToken(email.getValue());
+                Notification.show("If your email exists, a reset link has been sent.");
+            }
         });
 
         FormLayout loginForm = new FormLayout();

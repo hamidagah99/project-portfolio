@@ -11,7 +11,7 @@ import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 import de.ateam.veranstaltungsmanagement.views.auth.RegisterView;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 
-@Route(value = "home", layout = MainLayout.class)
+@Route(value = "", layout = MainLayout.class)
 @PageTitle("Landing")
 public class LandingView extends VerticalLayout implements BeforeEnterObserver {
     private final AuthService authService;

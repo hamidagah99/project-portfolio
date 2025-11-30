@@ -9,7 +9,5 @@ import java.util.UUID;
 public interface PasswordResetTokenRepository extends JpaRepository<PasswordResetToken, UUID> {
     PasswordResetToken getPasswordResetTokenByUuid(UUID uuid);
 
-    User getUserByUuid(UUID uuid);
-
     PasswordResetToken getPasswordResetTokenByUser(User user);
 }

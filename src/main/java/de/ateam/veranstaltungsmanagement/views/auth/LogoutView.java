@@ -11,8 +11,8 @@ import com.vaadin.flow.server.VaadinSession;
 @PageTitle("Logout")
 public class LogoutView extends Composite<VerticalLayout> {
     LogoutView() {
-        UI.getCurrent().getPage().setLocation("home");
         VaadinSession.getCurrent().getSession().invalidate();
         VaadinSession.getCurrent().close();
+        UI.getCurrent().navigate("");
     }
 }

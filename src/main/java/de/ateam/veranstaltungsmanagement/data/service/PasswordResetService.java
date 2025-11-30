@@ -9,9 +9,6 @@ import java.util.UUID;
 
 @Service
 public class PasswordResetService {
-
-    private final AuthService authService;
-
     private final UserRepository userRepository;
 
     private final PasswordResetTokenRepository tokenRepository;
@@ -20,8 +17,7 @@ public class PasswordResetService {
 
     private static final long EXPIRATION_HOURS = 1; // token valid for 1 hour
 
-    public PasswordResetService(AuthService authService, UserRepository userRepository,  PasswordResetTokenRepository tokenRepository, EmailService emailService) {
-        this.authService = authService;
+    public PasswordResetService(UserRepository userRepository,  PasswordResetTokenRepository tokenRepository, EmailService emailService) {
         this.userRepository = userRepository;
         this.tokenRepository = tokenRepository;
         this.emailService = emailService;
@@ -44,7 +40,7 @@ public class PasswordResetService {
 
         tokenRepository.save(resetToken);
 
-        String resetLink = "http://localhost:8080/reset-password?token=" + resetToken.getUuid();
+        String resetLink = "http://localhost:8080/auth/resetPassword?token=" + resetToken.getUuid();
         emailService.sendEmail(email, "Password Reset", "Click to reset: " + resetLink);
     }
 
@@ -52,12 +48,5 @@ public class PasswordResetService {
         PasswordResetToken resetToken = tokenRepository.getPasswordResetTokenByUuid(UUID.fromString(token));
         if (resetToken == null) return false;
         return resetToken.getExpiryDate().isAfter(ZonedDateTime.now());
-    }
-
-    public void updatePassword(String token, String newPassword) {
-        PasswordResetToken resetToken = tokenRepository.getPasswordResetTokenByUuid(UUID.fromString(token));
-        User user = tokenRepository.getUserByUuid(UUID.fromString(token));
-        authService.updatePassword(user, newPassword);
-        tokenRepository.delete(resetToken);
     }
 }
