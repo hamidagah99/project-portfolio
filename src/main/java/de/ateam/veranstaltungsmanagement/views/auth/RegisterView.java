@@ -15,7 +15,7 @@ import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.entity.Affiliation;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
-import de.ateam.veranstaltungsmanagement.data.service.UserRepository;
+import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 
 
 @Route("auth/register")

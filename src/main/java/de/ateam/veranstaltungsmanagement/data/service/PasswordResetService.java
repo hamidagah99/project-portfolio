@@ -2,6 +2,8 @@ package de.ateam.veranstaltungsmanagement.data.service;
 
 import de.ateam.veranstaltungsmanagement.data.entity.PasswordResetToken;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
+import de.ateam.veranstaltungsmanagement.data.repository.PasswordResetTokenRepository;
+import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.ZonedDateTime;

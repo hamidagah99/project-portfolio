@@ -4,6 +4,7 @@ import com.vaadin.flow.component.Component;
 import com.vaadin.flow.router.RouteConfiguration;
 import de.ateam.veranstaltungsmanagement.data.entity.Role;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
+import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 import de.ateam.veranstaltungsmanagement.views.landing.DashboardView;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;

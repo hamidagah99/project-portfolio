@@ -1,4 +1,4 @@
-package de.ateam.veranstaltungsmanagement.data.service;
+package de.ateam.veranstaltungsmanagement.data.repository;
 
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
