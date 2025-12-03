@@ -41,4 +41,14 @@ public class WorkshopService {
             return true;
         }).orElse(false);
     }
+
+    // 5. Withdraw/Cancel a workshop
+    public boolean cancelWorkshop(Long id) {
+        return repository.findById(id).map(workshop -> {
+            workshop.setStatus(WorkshopStatus.CANCELLED);
+            repository.save(workshop);
+            return true;
+        }).orElse(false);
+    }
+
 }
