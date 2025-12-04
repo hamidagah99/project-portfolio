@@ -3,11 +3,13 @@ package de.ateam.veranstaltungsmanagement.data.entity;
 import com.github.f4b6a3.uuid.UuidCreator;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 
 import java.util.UUID;
 
 @Entity
+@Table(name = "app_user")
 public class User {
 
     @Id
