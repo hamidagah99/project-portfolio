@@ -104,18 +104,31 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
 
     @Override
     public void setParameter(BeforeEvent event, String parameter) {
+        // Reset UI first
+        participantsGrid.setItems();
+        userSelect.setItems();
+        titleField.setText("");
+        description.setText("");
+        currentWorkshopUuid = null;
+
         try {
             currentWorkshopUuid = UUID.fromString(parameter);
+        } catch (IllegalArgumentException ex) {
+            titleField.setText("Workshop nicht gefunden");
+            description.setText("Ungültige Workshop-ID: " + parameter);
+            return;
+        }
+
+        try {
             Workshop ws = workshopService.getById(currentWorkshopUuid);
             titleField.setText("Details für: " + ws.getTitle());
             description.setText("Workshop-ID: " + currentWorkshopUuid);
             refreshParticipants();
-        } catch (IllegalArgumentException ex) {
+        } catch (RuntimeException ex) {
+            // Handle cases where the workshop is not present in DB (e.g., NoSuchElementException)
             currentWorkshopUuid = null;
             titleField.setText("Workshop nicht gefunden");
-            description.setText("Ungültige Workshop-ID: " + parameter);
-            participantsGrid.setItems();
-            userSelect.setItems();
+            description.setText("Kein Workshop mit ID: " + parameter);
         }
     }
 }
