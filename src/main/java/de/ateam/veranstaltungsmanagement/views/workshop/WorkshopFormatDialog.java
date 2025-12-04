@@ -1,8 +1,8 @@
-package de.ateam.view;
+package de.ateam.veranstaltungsmanagement.views.workshop;
 
-import de.ateam.entity.Workshop;
-import de.ateam.entity.Workshop.WorkshopFormat;
-import de.ateam.service.WorkshopService;
+import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.entity.WorkshopFormat;
+import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import com.vaadin.flow.component.ComponentEvent;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.button.Button;
@@ -28,7 +28,10 @@ import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.data.binder.ValidationException;
 import com.vaadin.flow.shared.Registration;
 
-import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+
+import static java.time.ZonedDateTime.*;
 
 public class WorkshopFormatDialog extends Dialog {
 
@@ -265,12 +268,36 @@ public class WorkshopFormatDialog extends Dialog {
     private void configureBinder() {
         binder.forField(titleField).asRequired("Titel ist erforderlich").bind(Workshop::getTitle, Workshop::setTitle);
         binder.forField(descriptionField).bind(Workshop::getDescription, Workshop::setDescription);
-        binder.forField(datePickerSimple).bind(Workshop::getDate, Workshop::setDate);
-        binder.forField(startDateTimePicker).withValidator(start -> start == null || start.isAfter(LocalDateTime.now().minusDays(1)), "Startdatum darf nicht in der Vergangenheit liegen").bind(Workshop::getStartDateTime, Workshop::setStartDateTime);
-        binder.forField(endDateTimePicker).withValidator(end -> {
-            LocalDateTime start = startDateTimePicker.getValue();
-            return end == null || start == null || end.isAfter(start);
-        }, "Enddatum muss nach dem Startdatum liegen").bind(Workshop::getEndDateTime, Workshop::setEndDateTime);
+// Für DatePicker (LocalDate ↔ ZonedDateTime)
+        binder.forField(datePickerSimple)
+                .withConverter(
+                        localDate -> localDate != null ? localDate.atStartOfDay(ZoneId.systemDefault()) : null, // LocalDate -> ZonedDateTime
+                        zonedDateTime -> zonedDateTime != null ? zonedDateTime.toLocalDate() : null            // ZonedDateTime -> LocalDate
+                )
+                .bind(Workshop::getDate, Workshop::setDate);
+
+// Für DateTimePicker (LocalDateTime ↔ ZonedDateTime)
+        binder.forField(startDateTimePicker)
+                .withValidator(start -> start == null || start.atZone(ZoneId.systemDefault()).isAfter(ZonedDateTime.now().minusDays(1)),
+                        "Startdatum darf nicht in der Vergangenheit liegen")
+                .withConverter(
+                        localDateTime -> localDateTime != null ? localDateTime.atZone(ZoneId.systemDefault()) : null,
+                        zonedDateTime -> zonedDateTime != null ? zonedDateTime.toLocalDateTime() : null
+                )
+                .bind(Workshop::getStartDateTime, Workshop::setStartDateTime);
+
+        binder.forField(endDateTimePicker)
+                .withValidator(end -> {
+                    ZonedDateTime start = startDateTimePicker.getValue() != null ? startDateTimePicker.getValue().atZone(ZoneId.systemDefault()) : null;
+                    ZonedDateTime endZoned = end != null ? end.atZone(ZoneId.systemDefault()) : null;
+                    return endZoned == null || start == null || endZoned.isAfter(start);
+                }, "Enddatum muss nach dem Startdatum liegen")
+                .withConverter(
+                        localDateTime -> localDateTime != null ? localDateTime.atZone(ZoneId.systemDefault()) : null,
+                        zonedDateTime -> zonedDateTime != null ? zonedDateTime.toLocalDateTime() : null
+                )
+                .bind(Workshop::getEndDateTime, Workshop::setEndDateTime);
+
         binder.forField(formatField).bind(Workshop::getFormatEnum, Workshop::setFormatEnum);
         binder.forField(locationField).bind(Workshop::getLocation, Workshop::setLocation);
         binder.forField(categoryField).bind(Workshop::getCategory, Workshop::setCategory);

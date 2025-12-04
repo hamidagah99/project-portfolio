@@ -1,8 +1,13 @@
 package de.ateam.veranstaltungsmanagement.data.entity;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -13,11 +18,9 @@ public class Workshop {
     private String title;
     private ZonedDateTime date;
     private String description;
-    private LocalDate date;
-    private LocalDateTime startDateTime;
-    private LocalDateTime endDateTime;
+    private ZonedDateTime startDateTime;
+    private ZonedDateTime endDateTime;
 
-    @Enumerated(EnumType.STRING)
     private WorkshopFormat formatEnum;
 
     private String location;
@@ -32,7 +35,6 @@ public class Workshop {
     private String learningGoal2;
     private String learningGoal3;
 
-    @Enumerated(EnumType.STRING)
     private WorkshopStatus status;
 
     @OneToMany(mappedBy = "workshop", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -46,7 +48,6 @@ public class Workshop {
         this.title = title;
         this.date = date;
         this.category = category;
-        this.format = format;
     }
 
     // Getters and Setters
@@ -62,14 +63,11 @@ public class Workshop {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
-    public LocalDate getDate() { return date; }
-    public void setDate(LocalDate date) { this.date = date; }
+    public ZonedDateTime getStartDateTime() { return startDateTime; }
+    public void setStartDateTime(ZonedDateTime startDateTime) { this.startDateTime = startDateTime; }
 
-    public LocalDateTime getStartDateTime() { return startDateTime; }
-    public void setStartDateTime(LocalDateTime startDateTime) { this.startDateTime = startDateTime; }
-
-    public LocalDateTime getEndDateTime() { return endDateTime; }
-    public void setEndDateTime(LocalDateTime endDateTime) { this.endDateTime = endDateTime; }
+    public ZonedDateTime getEndDateTime() { return endDateTime; }
+    public void setEndDateTime(ZonedDateTime endDateTime) { this.endDateTime = endDateTime; }
 
     public WorkshopFormat getFormatEnum() { return formatEnum; }
     public void setFormatEnum(WorkshopFormat formatEnum) { this.formatEnum = formatEnum; }

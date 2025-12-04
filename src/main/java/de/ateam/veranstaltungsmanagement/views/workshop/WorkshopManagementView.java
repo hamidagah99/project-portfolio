@@ -1,22 +1,18 @@
-package de.ateam.view;
+package de.ateam.veranstaltungsmanagement.views.workshop;
 
-import de.ateam.entity.Workshop;
-import de.ateam.entity.WorkshopStatus;
-import de.ateam.service.WorkshopService;
+import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.entity.WorkshopStatus;
+import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.ComboBox;
-import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
-import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
-import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
@@ -28,7 +24,7 @@ import com.vaadin.flow.router.Route;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-@Route("workshops")
+@Route("workshops-management")
 @PageTitle("Workshop-Verwaltung | Akademische Personalentwicklung")
 public class WorkshopManagementView extends VerticalLayout {
 
