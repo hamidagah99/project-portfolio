@@ -11,9 +11,10 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Repository
-public interface WorkshopRepository extends JpaRepository<Workshop, Long> {
+public interface WorkshopRepository extends JpaRepository<Workshop, UUID> {
 
     List<Workshop> findByCategory(String category);
 

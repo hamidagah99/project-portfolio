@@ -1,5 +1,6 @@
 package de.ateam.veranstaltungsmanagement.data.entity;
 
+import com.github.f4b6a3.uuid.UuidCreator;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -42,7 +43,9 @@ public class Workshop {
 
 
     // Empty constructor required by JPA
-    public Workshop() {}
+    public Workshop() {
+        this.uuid = UuidCreator.getTimeOrderedEpoch();
+    }
 
     public Workshop(String title, ZonedDateTime date, String category, String format) {
         this.title = title;

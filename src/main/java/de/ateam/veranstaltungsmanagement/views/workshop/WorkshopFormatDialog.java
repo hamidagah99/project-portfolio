@@ -31,8 +31,6 @@ import com.vaadin.flow.shared.Registration;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 
-import static java.time.ZonedDateTime.*;
-
 public class WorkshopFormatDialog extends Dialog {
 
     private final WorkshopService workshopService;
@@ -324,7 +322,7 @@ public class WorkshopFormatDialog extends Dialog {
                 showNotification("Warnung: Möglicher Raumkonflikt erkannt", NotificationVariant.LUMO_WARNING);
             }
 
-            workshopService.save(workshop);
+            workshopService.saveWorkshop(workshop);
             fireEvent(new SaveEvent(this, workshop));
             close();
 

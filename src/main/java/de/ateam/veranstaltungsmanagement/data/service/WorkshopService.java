@@ -66,12 +66,7 @@ public class WorkshopService {
         return false;
     }
 
-
     public boolean hasConflictingWorkshop(Workshop workshop) {
         return false; // Dummy-Implementierung
-    }
-
-    public void save(Workshop workshop) {
-        // Dummy-Implementierung
     }
 }
