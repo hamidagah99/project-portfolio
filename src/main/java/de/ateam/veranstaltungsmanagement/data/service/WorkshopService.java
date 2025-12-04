@@ -2,6 +2,7 @@ package de.ateam.veranstaltungsmanagement.data.service;
 
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.entity.WorkshopStatus;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
 import org.springframework.stereotype.Service;
