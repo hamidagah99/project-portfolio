@@ -57,14 +57,16 @@ public class WorkshopService {
 
 
     public List<Workshop> findAll() {
-        return List.of();
+        return repository.findAll();
     }
 
     public long countByStatus(WorkshopStatus status) {
         return 0;
     }
 
-    public void delete(Workshop workshop) { /* leer */ }
+    public void delete(Workshop workshop) {
+        repository.delete(workshop);
+    }
 
     public boolean existsByLocationAndDate(String location, java.time.LocalDate date) {
         return false;
@@ -76,6 +78,6 @@ public class WorkshopService {
     }
 
     public void save(Workshop workshop) {
-        // Dummy-Implementierung
+        repository.save(workshop);
     }
 }

@@ -35,7 +35,7 @@ public class Workshop {
     private String learningGoal3;
 
     @Enumerated(EnumType.STRING)
-    private WorkshopStatus status;
+    private WorkshopStatus status = WorkshopStatus.DRAFT;
 
     @OneToMany(mappedBy = "workshop", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<WorkshopParticipant> participants = new ArrayList<>();
