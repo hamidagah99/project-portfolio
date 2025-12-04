@@ -64,7 +64,7 @@ public class WorkshopsView extends VerticalLayout {
             Button detailsBtn = new Button("Details");
             detailsBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
             detailsBtn.addClickListener(click -> click.getSource().getUI().ifPresent(ui ->
-                    ui.navigate(WorkshopsDetailView.class, item.getTitle())
+                    ui.navigate(WorkshopsDetailView.class, item.getUuid().toString())
             ));
             return detailsBtn;
         }).setHeader("Aktion");

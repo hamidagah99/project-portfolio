@@ -4,11 +4,15 @@ import com.github.f4b6a3.uuid.UuidCreator;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
 
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -38,9 +42,15 @@ public class Workshop {
 
     private WorkshopStatus status;
 
-    @OneToMany(mappedBy = "workshop", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<WorkshopParticipant> participants = new ArrayList<>();
 
+
+    @ManyToMany
+    @JoinTable(
+            name = "workshop_participants",
+            joinColumns = @JoinColumn(name = "workshop_uuid"),
+            inverseJoinColumns = @JoinColumn(name = "user_uuid")
+    )
+    private Set<User> participants = new HashSet<>();
 
     // Empty constructor required by JPA
     public Workshop() {
@@ -48,9 +58,26 @@ public class Workshop {
     }
 
     public Workshop(String title, ZonedDateTime date, String category, String format) {
+        this.uuid = UuidCreator.getTimeOrderedEpoch();
         this.title = title;
         this.date = date;
         this.category = category;
+    }
+
+    public boolean addParticipant(User user) {
+        return this.participants.add(user);
+    }
+
+    public boolean removeParticipant(User user) {
+        return this.participants.remove(user);
+    }
+
+    public Set<User> getParticipants() {
+        return participants;
+    }
+
+    public void setParticipants(Set<User> participants) {
+        this.participants = participants;
     }
 
     // Getters and Setters
@@ -107,8 +134,6 @@ public class Workshop {
 
     public WorkshopStatus getStatus() { return status; }
     public void setStatus(WorkshopStatus status) { this.status = status; }
-
-    public List<WorkshopParticipant> getParticipants() { return participants; }
 
     public boolean canBePublished() { return status == WorkshopStatus.DRAFT; }
 
