@@ -1,5 +1,8 @@
 package de.ateam.veranstaltungsmanagement.views.workshop;
 
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.entity.WorkshopStatus;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
@@ -144,8 +147,8 @@ public class WorkshopManagementView extends VerticalLayout {
             publishBtn.addThemeVariants(ButtonVariant.LUMO_SUCCESS, ButtonVariant.LUMO_SMALL);
             publishBtn.setTooltipText("Veröffentlichen");
             WorkshopStatus status = workshop.getStatus();
-            if (status == null) status = WorkshopStatus.DRAFT;
-            publishBtn.setEnabled(workshop.getStatus() == WorkshopStatus.DRAFT);
+            if (status == null) workshop.setStatus(WorkshopStatus.DRAFT);
+            publishBtn.setEnabled(workshop.getStatus() == WorkshopStatus.DRAFT || workshop.getStatus() == WorkshopStatus.ARCHIVED || workshop.getStatus() == WorkshopStatus.CANCELLED);
             publishBtn.addClickListener(e -> publishWorkshop(workshop));
 
             // Button fürs Zurücknehmen /F12/
@@ -220,7 +223,7 @@ public class WorkshopManagementView extends VerticalLayout {
         dialog.setCancelText("Abbrechen");
         dialog.setConfirmText("Veröffentlichen");
         dialog.addConfirmListener(e -> {
-            boolean success = workshopService.publishWorkshop(workshop.getId());
+            boolean success = workshopService.publishWorkshop(workshop.getUuid());
             if (success) {
                 Notification.show("Workshop wurde veröffentlicht!", 3000, Notification.Position.MIDDLE)
                         .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
@@ -242,7 +245,7 @@ public class WorkshopManagementView extends VerticalLayout {
         dialog.setCancelText("Abbrechen");
         dialog.setConfirmText("Zurücknehmen");
         dialog.addConfirmListener(e -> {
-            boolean success = workshopService.cancelWorkshop(workshop.getId());
+            boolean success = workshopService.cancelWorkshop(workshop.getUuid());
             if (success) {
                 Notification.show("Workshop wurde zurückgenommen!", 3000, Notification.Position.MIDDLE)
                         .addThemeVariants(NotificationVariant.LUMO_SUCCESS);

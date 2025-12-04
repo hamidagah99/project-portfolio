@@ -72,15 +72,37 @@ public class WorkshopService {
         return List.of();
     }
 
+
+    // 4. Publish a workshop
+    public boolean publishWorkshop(UUID uuid) {
+        return workshopRepository.findById(uuid).map(workshop -> {
+            workshop.setStatus(WorkshopStatus.PUBLISHED);
+            workshopRepository.save(workshop);
+            return true;
+        }).orElse(false);
+    }
+
+    // 5. Withdraw/Cancel a workshop
+    public boolean cancelWorkshop(UUID uuid) {
+        return workshopRepository.findById(uuid).map(workshop -> {
+            workshop.setStatus(WorkshopStatus.CANCELLED);
+            workshopRepository.save(workshop);
+            return true;
+        }).orElse(false);
+    }
+
+
     public List<Workshop> findAll() {
-        return List.of();
+        return workshopRepository.findAll();
     }
 
     public long countByStatus(WorkshopStatus status) {
         return 0;
     }
 
-    public void delete(Workshop workshop) { /* leer */ }
+    public void delete(Workshop workshop) {
+        workshopRepository.delete(workshop);
+    }
 
     public boolean existsByLocationAndDate(String location, java.time.LocalDate date) {
         return false;
