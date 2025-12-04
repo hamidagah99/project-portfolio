@@ -1,5 +1,8 @@
 package de.ateam.veranstaltungsmanagement.views.workshop;
 
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.entity.WorkshopStatus;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
@@ -134,6 +137,32 @@ public class WorkshopManagementView extends VerticalLayout {
                 .setAutoWidth(true)
                 .setSortable(true);
 
+        // Implementierung für /F11/ und /F12/
+        grid.addComponentColumn(workshop -> {
+            HorizontalLayout actions = new HorizontalLayout();
+            actions.setSpacing(true);
+
+            // Button fürs Veröffentlichen /F11/
+            Button publishBtn = new Button(new Icon(VaadinIcon.CHECK));
+            publishBtn.addThemeVariants(ButtonVariant.LUMO_SUCCESS, ButtonVariant.LUMO_SMALL);
+            publishBtn.setTooltipText("Veröffentlichen");
+            WorkshopStatus status = workshop.getStatus();
+            if (status == null) workshop.setStatus(WorkshopStatus.DRAFT);
+            publishBtn.setEnabled(workshop.getStatus() == WorkshopStatus.DRAFT || workshop.getStatus() == WorkshopStatus.ARCHIVED || workshop.getStatus() == WorkshopStatus.CANCELLED);
+            publishBtn.addClickListener(e -> publishWorkshop(workshop));
+
+            // Button fürs Zurücknehmen /F12/
+            Button cancelBtn = new Button(new Icon(VaadinIcon.CLOSE));
+            cancelBtn.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_SMALL);
+            cancelBtn.setTooltipText("Zurücknehmen");
+            cancelBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PUBLISHED);
+            cancelBtn.addClickListener(e -> cancelWorkshop(workshop));
+
+            actions.add(publishBtn, cancelBtn);
+            return actions;
+
+        }).setHeader("Aktionen").setAutoWidth(true);
+
         grid.setSizeFull();
         return grid;
     }
@@ -178,8 +207,54 @@ public class WorkshopManagementView extends VerticalLayout {
     private void openFormDialog(Workshop workshop) {
         if (formDialog == null) {
             formDialog = new WorkshopFormatDialog(workshopService);
+            //Liste wird hinzugefügt nach speichern
+            formDialog.addSaveListener(e -> updateGrid());
         }
         formDialog.setWorkshop(workshop);
         formDialog.open();
+    }
+
+    // /F11/ Workshop veröffentlichen
+    private void publishWorkshop(Workshop workshop) {
+        ConfirmDialog dialog = new ConfirmDialog();
+        dialog.setHeader("Workshop veröffentlichen");
+        dialog.setText("Möchten Sie den Workshop \"" + workshop.getTitle() + "\" wirklich veröffentlichen?");
+        dialog.setCancelable(true);
+        dialog.setCancelText("Abbrechen");
+        dialog.setConfirmText("Veröffentlichen");
+        dialog.addConfirmListener(e -> {
+            boolean success = workshopService.publishWorkshop(workshop.getUuid());
+            if (success) {
+                Notification.show("Workshop wurde veröffentlicht!", 3000, Notification.Position.MIDDLE)
+                        .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+                updateGrid();
+            } else {
+                Notification.show("Fehler beim Veröffentlichen!", 3000, Notification.Position.MIDDLE)
+                        .addThemeVariants(NotificationVariant.LUMO_ERROR);
+            }
+        });
+        dialog.open();
+    }
+
+    // /F12/ Workshop zurücknehmen
+    private void cancelWorkshop(Workshop workshop) {
+        ConfirmDialog dialog = new ConfirmDialog();
+        dialog.setHeader("Workshop zurücknehmen");
+        dialog.setText("Möchten Sie den Workshop \"" + workshop.getTitle() + "\" wirklich zurücknehmen?");
+        dialog.setCancelable(true);
+        dialog.setCancelText("Abbrechen");
+        dialog.setConfirmText("Zurücknehmen");
+        dialog.addConfirmListener(e -> {
+            boolean success = workshopService.cancelWorkshop(workshop.getUuid());
+            if (success) {
+                Notification.show("Workshop wurde zurückgenommen!", 3000, Notification.Position.MIDDLE)
+                        .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+                updateGrid();
+            } else {
+                Notification.show("Fehler beim Zurücknehmen!", 3000, Notification.Position.MIDDLE)
+                        .addThemeVariants(NotificationVariant.LUMO_ERROR);
+            }
+        });
+        dialog.open();
     }
 }
