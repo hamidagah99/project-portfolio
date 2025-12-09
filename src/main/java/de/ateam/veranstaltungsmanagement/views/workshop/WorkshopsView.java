@@ -9,55 +9,66 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.annotation.SpringComponent;
 import com.vaadin.flow.spring.annotation.UIScope;
-import com.vaadin.flow.component.tabs.TabSheet;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
 
 import java.time.ZonedDateTime;
-import java.util.ArrayList;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Route("workshops")
 @PageTitle("Workshops")
 @SpringComponent
 @UIScope
 public class WorkshopsView extends VerticalLayout {
-
+    private final WorkshopRepository workshopRepository;
     public WorkshopsView(WorkshopRepository workshopRepository) {
+        this.workshopRepository = workshopRepository;
         this.setSizeFull();
         this.setPadding(true);
         this.setSpacing(true);
-
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
         this.add(new H2("Workshop-Übersicht"));
 
         // Tabs
         TabSheet workshopTabs = new TabSheet();
         workshopTabs.setWidth("100%");
 
-        // Dummy DATA
-        // 1. Gebucht
-        List<Workshop> futureItems = new ArrayList<>();
-        futureItems.add(new Workshop("Projektmanagement I", ZonedDateTime.now(), "Soft Skills", "Online"));
-        futureItems.add(new Workshop("Einführung in Java", ZonedDateTime.now(), "IT-Kompetenz", "Präsenz"));
 
-        // 2. Absolviert
-        List<Workshop> pastItems = new ArrayList<>();
-        pastItems.add(new Workshop("Rhetorik für Anfänger", ZonedDateTime.now(), "Soft Skills", "Präsenz"));
-        pastItems.add(new Workshop("Python Data Science", ZonedDateTime.now(), "IT-Kompetenz", "Online"));
+        ZonedDateTime now = ZonedDateTime.now();
 
-        // 3. Archiviert
-        List<Workshop> archiveItems = new ArrayList<>();
-        archiveItems.add(new Workshop("Excel 2010 Basics", ZonedDateTime.now(), "IT-Kompetenz", "Präsenz"));
-        archiveItems.add(new Workshop("Zeitmanagement 2022", ZonedDateTime.now(), "Soft Skills", "Online"));
+        // 1. Fetch ALL data from the database
+        List<Workshop> allWorkshops = workshopRepository.findAll();
+
+        // 2. Filter data for the three tabs based on date
+
+        // TAB 1, GEBUCHT: Workshops that start in the future
+        List<Workshop> futureItems = allWorkshops.stream()
+                .filter(w -> w.getStartDateTime() != null && w.getStartDateTime().isAfter(now))
+                .collect(Collectors.toList());
+
+        // TAB 2, ABSOLVIERT: Workshops that have ended in the past
+        // (but not more than one year ago)
+        List<Workshop> pastItems = allWorkshops.stream()
+                .filter(w -> w.getEndDateTime() != null && w.getEndDateTime().isBefore(now) && w.getEndDateTime().isAfter(now.minusYears(1)))
+                .collect(Collectors.toList());
+
+        // TAB 3, ARCHIVIERT: Very old workshops (ended more than one year ago)
+        List<Workshop> archiveItems = allWorkshops.stream()
+                .filter(w -> w.getEndDateTime() != null && w.getEndDateTime().isBefore(now.minusYears(1)))
+                .collect(Collectors.toList());
+
 
         // TAB 1, GEBUCHT
         Grid<Workshop> futureGrid = new Grid<>(Workshop.class, false);
         futureGrid.addColumn(Workshop::getTitle).setHeader("Titel").setAutoWidth(true);
-        futureGrid.addColumn(Workshop::getDate).setHeader("Datum").setAutoWidth(true);
+        futureGrid.addColumn(workshop -> workshop.getDate().format(formatter)).setHeader("Datum").setAutoWidth(true);
         futureGrid.addColumn(Workshop::getCategory).setHeader("Kategorie").setAutoWidth(true);
 
         futureGrid.addComponentColumn(item -> {
@@ -73,7 +84,7 @@ public class WorkshopsView extends VerticalLayout {
         // TAB 2, ABSOLVIERT
         Grid<Workshop> pastGrid = new Grid<>(Workshop.class, false);
         pastGrid.addColumn(Workshop::getTitle).setHeader("Titel").setAutoWidth(true);
-        pastGrid.addColumn(Workshop::getDate).setHeader("Datum").setAutoWidth(true);
+        pastGrid.addColumn(workshop -> workshop.getDate().format(formatter)).setHeader("Datum").setAutoWidth(true);
 
         pastGrid.addComponentColumn(item -> {
             HorizontalLayout actions = new HorizontalLayout();
@@ -96,8 +107,8 @@ public class WorkshopsView extends VerticalLayout {
 
         // TAB 3, ARCHIVIERT
         Grid<Workshop> archiveGrid = new Grid<>(Workshop.class, false);
-        archiveGrid.addColumn(Workshop::getTitle).setHeader("Titel (Archiv)");
-        archiveGrid.addColumn(Workshop::getDate).setHeader("Datum");
+        archiveGrid.addColumn(Workshop::getTitle).setHeader("Titel");
+        archiveGrid.addColumn(workshop -> workshop.getDate().format(formatter)).setHeader("Datum");
         archiveGrid.addColumn(Workshop::getCategory).setHeader("Kategorie");
 
 
