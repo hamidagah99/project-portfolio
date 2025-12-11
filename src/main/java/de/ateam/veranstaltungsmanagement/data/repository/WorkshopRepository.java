@@ -1,8 +1,8 @@
 package de.ateam.veranstaltungsmanagement.data.repository;
 
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
-import de.ateam.veranstaltungsmanagement.data.entity.WorkshopFormat;
-import de.ateam.veranstaltungsmanagement.data.entity.WorkshopStatus;
+import de.ateam.veranstaltungsmanagement.data.enums.WorkshopFormat;
+import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

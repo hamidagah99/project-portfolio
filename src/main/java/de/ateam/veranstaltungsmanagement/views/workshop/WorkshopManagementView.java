@@ -4,7 +4,7 @@ import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
-import de.ateam.veranstaltungsmanagement.data.entity.WorkshopStatus;
+import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
@@ -83,7 +83,7 @@ public class WorkshopManagementView extends VerticalLayout {
         // Status-Filter
         statusFilter = new ComboBox<>();
         statusFilter.setItems(WorkshopStatus.values());
-        statusFilter.setItemLabelGenerator(WorkshopStatus::getDisplayName);
+        statusFilter.setItemLabelGenerator(WorkshopStatus::getLabel);
         statusFilter.setPlaceholder("Alle Status");
         statusFilter.setClearButtonVisible(true);
         statusFilter.addValueChangeListener(e -> updateGrid());
@@ -171,7 +171,7 @@ public class WorkshopManagementView extends VerticalLayout {
         WorkshopStatus status = workshop.getStatus();
         if (status == null) status = WorkshopStatus.DRAFT;
 
-        Span badge = new Span(status.getDisplayName());
+        Span badge = new Span(status.getLabel());
         badge.getElement().getThemeList().add("badge");
 
         String color = switch (status) {

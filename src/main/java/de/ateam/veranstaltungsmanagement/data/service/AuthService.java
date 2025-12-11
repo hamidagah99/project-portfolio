@@ -2,7 +2,7 @@ package de.ateam.veranstaltungsmanagement.data.service;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.router.RouteConfiguration;
-import de.ateam.veranstaltungsmanagement.data.entity.Role;
+import de.ateam.veranstaltungsmanagement.data.enums.Role;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;

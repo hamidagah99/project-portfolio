@@ -4,8 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 // Import der externen Enums
-import de.ateam.veranstaltungsmanagement.data.entity.ParticipantStatus;
-import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.enums.ParticipantStatus;
 
 @Entity
 @Table(name = "workshop_participants")

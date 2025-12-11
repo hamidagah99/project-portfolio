@@ -1,4 +1,4 @@
-package de.ateam.veranstaltungsmanagement.data.entity;
+package de.ateam.veranstaltungsmanagement.data.enums;
 
 public enum Affiliation {
     EXTERN("Extern"),

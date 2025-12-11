@@ -1,7 +1,7 @@
 package de.ateam.veranstaltungsmanagement.views.workshop;
 
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
-import de.ateam.veranstaltungsmanagement.data.entity.WorkshopFormat;
+import de.ateam.veranstaltungsmanagement.data.enums.WorkshopFormat;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import com.vaadin.flow.component.ComponentEvent;
 import com.vaadin.flow.component.ComponentEventListener;
@@ -162,7 +162,7 @@ public class WorkshopFormatDialog extends Dialog {
 
         formatField = new ComboBox<>("Format");
         formatField.setItems(WorkshopFormat.values());
-        formatField.setItemLabelGenerator(WorkshopFormat::getDisplayName);
+        formatField.setItemLabelGenerator(WorkshopFormat::getLabel);
         formatField.setRequired(true);
         formatField.setWidthFull();
 

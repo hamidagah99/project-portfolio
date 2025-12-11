@@ -1,10 +1,10 @@
-package de.ateam.veranstaltungsmanagement.data.entity;
+package de.ateam.veranstaltungsmanagement.data.enums;
 
 public enum Role {
     ADMIN("Admin"),
-    CERTIFICATE_MANAGER("Certificate Manager"),
+    CERTIFICATE_MANAGER("Zertifikatsmanager"),
     TRAINER("Trainer"),
-    PARTICIPANT("Participant");
+    PARTICIPANT("Teilnehmer");
 
     private final String label;
 

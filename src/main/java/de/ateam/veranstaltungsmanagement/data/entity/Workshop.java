@@ -1,7 +1,8 @@
 package de.ateam.veranstaltungsmanagement.data.entity;
 
 import com.github.f4b6a3.uuid.UuidCreator;
-import jakarta.persistence.CascadeType;
+import de.ateam.veranstaltungsmanagement.data.enums.WorkshopFormat;
+import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinTable;
@@ -9,8 +10,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
 
 import java.time.ZonedDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
