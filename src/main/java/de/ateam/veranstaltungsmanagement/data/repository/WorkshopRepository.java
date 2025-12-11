@@ -65,4 +65,7 @@ public interface WorkshopRepository extends JpaRepository<Workshop, UUID> {
     @Query("SELECT w FROM Workshop w WHERE w.maxParticipants IS NOT NULL " +
             "AND SIZE(w.participants) >= w.maxParticipants")
     List<Workshop> findFullWorkshops();
+
+    @Query("SELECT w FROM Workshop w LEFT JOIN FETCH w.participants WHERE w.uuid = :uuid")
+    Workshop getByUuidWithParticipants(@Param("uuid") UUID uuid);
 }

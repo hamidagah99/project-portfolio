@@ -38,27 +38,29 @@ public class WorkshopService {
         workshopRepository.delete(workshop);
     }
 
-    public Workshop getById(UUID uuid) {
+    public Workshop getByUuid(UUID uuid) {
         return workshopRepository.findById(uuid).orElseThrow();
     }
 
     @Transactional
     public void addParticipant(UUID workshopUuid, User user) {
-        Workshop ws = getById(workshopUuid);
-        Participant participant = participantRepository.findByUuid(user.getParticipant().getUuid());
-        if (participant == null) {
+        Workshop ws = getByUuid(workshopUuid);
+        Participant participant;
+        if (user.getParticipant() == null) {
             participant = new Participant();
             participant.setUser(user);
             participant = participantRepository.save(participant);
+        } else {
+            participant = participantRepository.findByUuid(user.getParticipant().getUuid());
         }
         ws.addParticipant(participant);
         workshopRepository.save(ws);
     }
 
     @Transactional
-    public void removeParticipant(UUID workshopUuid, UUID userUuid) {
-        Workshop ws = getById(workshopUuid);
-        User user = userRepository.findById(userUuid).orElseThrow();
+    public void removeParticipant(UUID workshopUuid, Participant participant) {
+        Workshop ws = getByUuid(workshopUuid);
+        User user = userRepository.findById(participant.getUser().getUuid()).orElseThrow();
         ws.removeParticipant(user.getParticipant());
         workshopRepository.save(ws);
     }
@@ -119,5 +121,9 @@ public class WorkshopService {
 
     public boolean hasConflictingWorkshop(Workshop workshop) {
         return false; // Dummy-Implementierung
+    }
+
+    public Workshop WorkshopWithParticipants(UUID workshopUuid) {
+        return workshopRepository.getByUuidWithParticipants(workshopUuid);
     }
 }

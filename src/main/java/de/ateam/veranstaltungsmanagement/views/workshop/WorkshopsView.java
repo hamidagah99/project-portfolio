@@ -24,12 +24,9 @@ import java.util.stream.Collectors;
 
 @Route("workshops")
 @PageTitle("Workshops")
-@SpringComponent
-@UIScope
 public class WorkshopsView extends VerticalLayout {
-    private final WorkshopRepository workshopRepository;
+
     public WorkshopsView(WorkshopRepository workshopRepository) {
-        this.workshopRepository = workshopRepository;
         this.setSizeFull();
         this.setPadding(true);
         this.setSpacing(true);
@@ -63,6 +60,9 @@ public class WorkshopsView extends VerticalLayout {
         List<Workshop> archiveItems = allWorkshops.stream()
                 .filter(w -> w.getEndDateTime() != null && w.getEndDateTime().isBefore(now.minusYears(1)))
                 .collect(Collectors.toList());
+
+        // TAB 4, VERFÜGBAR:
+        List<Workshop> availableItems = allWorkshops.stream().toList();
 
 
         // TAB 1, GEBUCHT
@@ -111,8 +111,24 @@ public class WorkshopsView extends VerticalLayout {
         archiveGrid.addColumn(workshop -> workshop.getDate().format(formatter)).setHeader("Datum");
         archiveGrid.addColumn(Workshop::getCategory).setHeader("Kategorie");
 
-
         archiveGrid.setItems(archiveItems);
+
+
+        // TAB 4, VERFÜGBAR
+        Grid<Workshop> availableGrid = new Grid<>(Workshop.class, false);
+        availableGrid.addColumn(Workshop::getTitle).setHeader("Titel");
+        availableGrid.addColumn(Workshop::getCategory).setHeader("Kategorie");
+
+        availableGrid.addComponentColumn(item -> {
+            Button detailsBtn = new Button("Details");
+            detailsBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
+            detailsBtn.addClickListener(click -> click.getSource().getUI().ifPresent(ui ->
+                    ui.navigate(WorkshopsDetailView.class, item.getUuid().toString())
+            ));
+            return detailsBtn;
+        }).setHeader("Aktion");
+
+        availableGrid.setItems(availableItems);
 
 
         // BUILD LAYOUT
@@ -125,9 +141,13 @@ public class WorkshopsView extends VerticalLayout {
         Div archiveContainer = new Div(archiveGrid);
         archiveContainer.setSizeFull();
 
+        Div availableContainer = new Div(availableGrid);
+        availableContainer.setSizeFull();
+
         workshopTabs.add("Gebucht", futureContainer);
         workshopTabs.add("Absolviert", pastContainer);
         workshopTabs.add("Archiviert", archiveContainer);
+        workshopTabs.add("Alle", availableContainer);
 
         this.add(workshopTabs);
     }
