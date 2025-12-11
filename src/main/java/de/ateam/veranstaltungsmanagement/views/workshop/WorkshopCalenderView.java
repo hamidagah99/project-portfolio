@@ -14,8 +14,8 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.annotation.SpringComponent;
 import com.vaadin.flow.spring.annotation.UIScope;
+import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
-import de.ateam.veranstaltungsmanagement.data.enums.WorkshopFormat;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 import jakarta.annotation.security.PermitAll;
@@ -24,17 +24,16 @@ import java.time.Month;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
-@Route(value = "kalender", layout = MainLayout.class)
+@Route(value = "calendar", layout = MainLayout.class)
 @PageTitle("Workshop Kalender")
 @SpringComponent
 @UIScope
 @PermitAll
-public class WorkshopKalenderView extends VerticalLayout {
+public class WorkshopCalenderView extends VerticalLayout {
 
     private final WorkshopRepository workshopRepository;
 
@@ -49,7 +48,7 @@ public class WorkshopKalenderView extends VerticalLayout {
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
 
-    public WorkshopKalenderView(WorkshopRepository workshopRepository) {
+    public WorkshopCalenderView(WorkshopRepository workshopRepository) {
         this.workshopRepository = workshopRepository;
 
         this.setSizeFull();
@@ -108,19 +107,19 @@ public class WorkshopKalenderView extends VerticalLayout {
 
         grid = new Grid<>(Workshop.class, false);
 
-        grid.addColumn(w -> w.getDate() != null ? w.getDate().format(DATE_FORMATTER) : "")
+        grid.addColumn(w -> ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd() != null ? ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd().format(DATE_FORMATTER) : "")
                 .setHeader("Datum")
                 .setAutoWidth(true);
 
         grid.addColumn(w -> {
-            if (w.getStartDateTime() == null || w.getEndDateTime() == null) return "";
-            return w.getStartDateTime().format(TIME_FORMATTER) + " - " + w.getEndDateTime().format(TIME_FORMATTER);
+            if (((TimeSlot) w.getTimeSlots().toArray()[0]).getStart() == null || ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd() == null) return "";
+            return ((TimeSlot) w.getTimeSlots().toArray()[0]).getStart().format(TIME_FORMATTER) + " - " + ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd().format(TIME_FORMATTER);
         }).setHeader("Uhrzeit").setAutoWidth(true);
 
         grid.addColumn(Workshop::getTitle).setHeader("Titel").setAutoWidth(true);
         grid.addColumn(Workshop::getCategory).setHeader("Kategorie").setAutoWidth(true);
 
-        grid.addColumn(w -> w.getFormatEnum() != null ? w.getFormatEnum().toString() : "")
+        grid.addColumn(w -> w.getFormat() != null ? w.getFormat().toString() : "")
                 .setHeader("Format")
                 .setAutoWidth(true);
 
@@ -131,37 +130,10 @@ public class WorkshopKalenderView extends VerticalLayout {
 
     private void updateList() {
         // dummy data
-        List<Workshop> dummyData = new ArrayList<>();
-
-        Workshop w1 = new Workshop();
-        w1.setTitle("Projektmanagement ");
-        w1.setCategory("Soft Skills");
-        w1.setDate(ZonedDateTime.now().plusDays(5));
-        w1.setStartDateTime(ZonedDateTime.now().plusDays(5).withHour(10).withMinute(0));
-        w1.setEndDateTime(ZonedDateTime.now().plusDays(5).withHour(16).withMinute(0));
-        w1.setFormatEnum(WorkshopFormat.ONLINE);
-        dummyData.add(w1);
-
-        Workshop w2 = new Workshop();
-        w2.setTitle(" Java ");
-        w2.setCategory("IT-Kompetenz");
-        w2.setDate(ZonedDateTime.now().plusMonths(1));
-        w2.setStartDateTime(ZonedDateTime.now().plusMonths(1).withHour(9).withMinute(0));
-        w2.setEndDateTime(ZonedDateTime.now().plusMonths(1).withHour(17).withMinute(0));
-        w2.setFormatEnum(WorkshopFormat.PRESENCE);
-        dummyData.add(w2);
-
-        Workshop w3 = new Workshop();
-        w3.setTitle("Teamführung 101");
-        w3.setCategory("Führung");
-        w3.setDate(ZonedDateTime.now().plusYears(1));
-        w3.setStartDateTime(ZonedDateTime.now().plusYears(1).withHour(13).withMinute(0));
-        w3.setEndDateTime(ZonedDateTime.now().plusYears(1).withHour(15).withMinute(0));
-        w3.setFormatEnum(WorkshopFormat.HYBRID);
-        dummyData.add(w3);
+        List<Workshop> data = workshopRepository.findAll();
 
         // filter
-        List<Workshop> filteredList = dummyData.stream()
+        List<Workshop> filteredList = data.stream()
                 .filter(item -> {
                     // Search
                     String searchTerm = searchField.getValue().toLowerCase();
@@ -172,18 +144,18 @@ public class WorkshopKalenderView extends VerticalLayout {
                     //  Format
                     String selectedFormat = formatFilter.getValue();
                     boolean matchesFormat = selectedFormat == null ||
-                            (item.getFormatEnum() != null &&
-                                    item.getFormatEnum().toString().equalsIgnoreCase(selectedFormat));
+                            (item.getFormat() != null &&
+                                    item.getFormat().toString().equalsIgnoreCase(selectedFormat));
 
                     //  Month
                     Month selectedMonth = monthFilter.getValue();
                     boolean matchesMonth = selectedMonth == null ||
-                            (item.getDate() != null && item.getDate().getMonth() == selectedMonth);
+                            (((TimeSlot) item.getTimeSlots().toArray()[0]).getEnd() != null && ((TimeSlot) item.getTimeSlots().toArray()[0]).getEnd().getMonth() == selectedMonth);
 
                     //  Year
                     Integer selectedYear = yearFilter.getValue();
                     boolean matchesYear = selectedYear == null ||
-                            (item.getDate() != null && item.getDate().getYear() == selectedYear);
+                            (((TimeSlot) item.getTimeSlots().toArray()[0]).getEnd() != null && ((TimeSlot) item.getTimeSlots().toArray()[0]).getEnd().getYear() == selectedYear);
 
                     return matchesSearch && matchesFormat && matchesMonth && matchesYear;
                 })

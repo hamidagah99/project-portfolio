@@ -6,8 +6,9 @@ import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 
-import java.time.ZonedDateTime;
 import java.util.Set;
 import java.util.UUID;
 
@@ -17,39 +18,43 @@ public class Workshop {
     @Id
     private UUID uuid;
     private String title;
-    private ZonedDateTime date;
     private String description;
-    private ZonedDateTime startDateTime;
-    private ZonedDateTime endDateTime;
+    private WorkshopFormat format;
 
-    private WorkshopFormat formatEnum;
-
-    private String location;
     private String category;
-    private int maxParticipants;
-    private int minParticipants;
     private int workUnits;
 
-    private String trainerNames;
-    private String registrationLink;
-    private String learningGoal1;
-    private String learningGoal2;
-    private String learningGoal3;
+    @ManyToMany
+    private Set<Trainer> trainers;
 
-    private WorkshopStatus status;
+    private String registrationLink;
+    private String zoomLink;
 
     @ManyToMany
     private Set<Participant> participants;
 
+    private int maxParticipants;
+    private int minParticipants;
+
+    @OneToMany(mappedBy = "workshop")
+    private Set<TimeSlot> timeSlots;
+
+    @ManyToMany
+    private Set<Certificate> certificates;
+
+    @ManyToMany
+    private Set<LearningGoal> learningGoals;
+
+    @ManyToOne
+    private WorkshopType workshopType;
+
+    @ManyToOne
+    private User federfuehrung;
+
+    private WorkshopStatus status;
+
     public Workshop() {
         this.uuid = UuidCreator.getTimeOrderedEpoch();
-    }
-
-    public Workshop(String title, ZonedDateTime date, String category, String format) {
-        this.uuid = UuidCreator.getTimeOrderedEpoch();
-        this.title = title;
-        this.date = date;
-        this.category = category;
     }
 
     public UUID getUuid() {
@@ -68,14 +73,6 @@ public class Workshop {
         this.title = title;
     }
 
-    public ZonedDateTime getDate() {
-        return date;
-    }
-
-    public void setDate(ZonedDateTime date) {
-        this.date = date;
-    }
-
     public String getDescription() {
         return description;
     }
@@ -84,36 +81,12 @@ public class Workshop {
         this.description = description;
     }
 
-    public ZonedDateTime getStartDateTime() {
-        return startDateTime;
+    public WorkshopFormat getFormat() {
+        return format;
     }
 
-    public void setStartDateTime(ZonedDateTime startDateTime) {
-        this.startDateTime = startDateTime;
-    }
-
-    public ZonedDateTime getEndDateTime() {
-        return endDateTime;
-    }
-
-    public void setEndDateTime(ZonedDateTime endDateTime) {
-        this.endDateTime = endDateTime;
-    }
-
-    public WorkshopFormat getFormatEnum() {
-        return formatEnum;
-    }
-
-    public void setFormatEnum(WorkshopFormat formatEnum) {
-        this.formatEnum = formatEnum;
-    }
-
-    public String getLocation() {
-        return location;
-    }
-
-    public void setLocation(String location) {
-        this.location = location;
+    public void setFormat(WorkshopFormat formatEnum) {
+        this.format = formatEnum;
     }
 
     public String getCategory() {
@@ -148,12 +121,12 @@ public class Workshop {
         this.workUnits = workUnits;
     }
 
-    public String getTrainerNames() {
-        return trainerNames;
+    public Set<Trainer> getTrainers() {
+        return trainers;
     }
 
-    public void setTrainerNames(String trainerNames) {
-        this.trainerNames = trainerNames;
+    public void setTrainers(Set<Trainer> trainers) {
+        this.trainers = trainers;
     }
 
     public String getRegistrationLink() {
@@ -164,28 +137,12 @@ public class Workshop {
         this.registrationLink = registrationLink;
     }
 
-    public String getLearningGoal1() {
-        return learningGoal1;
+    public Set<LearningGoal> getLearningGoals() {
+        return learningGoals;
     }
 
-    public void setLearningGoal1(String learningGoal1) {
-        this.learningGoal1 = learningGoal1;
-    }
-
-    public String getLearningGoal2() {
-        return learningGoal2;
-    }
-
-    public void setLearningGoal2(String learningGoal2) {
-        this.learningGoal2 = learningGoal2;
-    }
-
-    public String getLearningGoal3() {
-        return learningGoal3;
-    }
-
-    public void setLearningGoal3(String learningGoal3) {
-        this.learningGoal3 = learningGoal3;
+    public void setLearningGoals(Set<LearningGoal> learningGoals) {
+        this.learningGoals = learningGoals;
     }
 
     public WorkshopStatus getStatus() {
@@ -222,5 +179,53 @@ public class Workshop {
 
     public boolean isFull() {
         return getCurrentParticipantCount() >= maxParticipants;
+    }
+
+    public Set<TimeSlot> getTimeSlots() {
+        return timeSlots;
+    }
+
+    public void setTimeSlots(Set<TimeSlot> timeSlots) {
+        this.timeSlots = timeSlots;
+    }
+
+    public Set<Certificate> getCertificates() {
+        return certificates;
+    }
+
+    public void setCertificates(Set<Certificate> certificates) {
+        this.certificates = certificates;
+    }
+
+    public void addTimeSlot(TimeSlot timeSlot) {
+        this.timeSlots.add(timeSlot);
+    }
+
+    public void removeTimeSlot(TimeSlot timeSlot) {
+        this.timeSlots.remove(timeSlot);
+    }
+
+    public User getFederfuehrung() {
+        return federfuehrung;
+    }
+
+    public void setFederfuehrung(User federfuehrung) {
+        this.federfuehrung = federfuehrung;
+    }
+
+    public WorkshopType getWorkshopType() {
+        return workshopType;
+    }
+
+    public void setWorkshopType(WorkshopType workshopType) {
+        this.workshopType = workshopType;
+    }
+
+    public String getZoomLink() {
+        return zoomLink;
+    }
+
+    public void setZoomLink(String zoomLink) {
+        this.zoomLink = zoomLink;
     }
 }

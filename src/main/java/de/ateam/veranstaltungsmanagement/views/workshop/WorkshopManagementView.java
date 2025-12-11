@@ -5,6 +5,7 @@ import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
+import de.ateam.veranstaltungsmanagement.data.repository.WorkshopTypeRepository;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
@@ -24,25 +25,23 @@ import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Route("workshops-management")
-@PageTitle("Workshop-Verwaltung | Akademische Personalentwicklung")
+@PageTitle("Workshop Verwaltung | Akademische Personalentwicklung")
 public class WorkshopManagementView extends VerticalLayout {
 
     private final WorkshopService workshopService;
+    private final WorkshopTypeRepository workshopTypeRepository;
 
     private Grid<Workshop> grid;
     private TextField searchField;
     private ComboBox<WorkshopStatus> statusFilter;
     private WorkshopFormatDialog formDialog;
 
-    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
-    private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
-
-    public WorkshopManagementView(WorkshopService workshopService) {
+    public WorkshopManagementView(WorkshopService workshopService, WorkshopTypeRepository workshopTypeRepository) {
         this.workshopService = workshopService;
+        this.workshopTypeRepository = workshopTypeRepository;
 
         setSizeFull();
         setPadding(true);
@@ -57,7 +56,7 @@ public class WorkshopManagementView extends VerticalLayout {
     }
 
     private Component createHeader() {
-        H2 title = new H2("Workshop-Verwaltung");
+        H2 title = new H2("Workshop Verwaltung");
         title.getStyle().set("margin", "0").set("color", "var(--lumo-primary-text-color)");
 
         HorizontalLayout header = new HorizontalLayout(title);
@@ -108,8 +107,6 @@ public class WorkshopManagementView extends VerticalLayout {
         return toolbar;
     }
 
-
-
     private Component createGrid() {
         grid = new Grid<>(Workshop.class, false);
         grid.addThemeVariants(GridVariant.LUMO_ROW_STRIPES, GridVariant.LUMO_WRAP_CELL_CONTENT);
@@ -123,18 +120,6 @@ public class WorkshopManagementView extends VerticalLayout {
         grid.addColumn(Workshop::getTitle)
                 .setHeader("Titel")
                 .setFlexGrow(2)
-                .setSortable(true);
-
-        grid.addColumn(workshop -> {
-                    if (workshop.getStartDateTime() != null) {
-                        return workshop.getStartDateTime().format(DATE_TIME_FORMATTER);
-                    } else if (workshop.getDate() != null) {
-                        return workshop.getDate().format(DATE_FORMATTER);
-                    }
-                    return "-";
-                })
-                .setHeader("Datum & Uhrzeit")
-                .setAutoWidth(true)
                 .setSortable(true);
 
         // Implementierung für /F11/ und /F12/
@@ -173,15 +158,7 @@ public class WorkshopManagementView extends VerticalLayout {
 
         Span badge = new Span(status.getLabel());
         badge.getElement().getThemeList().add("badge");
-
-        String color = switch (status) {
-            case DRAFT -> "contrast";
-            case PUBLISHED -> "success";
-            case ARCHIVED -> "error";
-            case CANCELLED -> "contrast";
-        };
-
-        badge.getElement().getThemeList().add(color);
+        badge.getElement().getThemeList().add(status.getColor());
         return badge;
     }
 
@@ -206,8 +183,9 @@ public class WorkshopManagementView extends VerticalLayout {
 
     private void openFormDialog(Workshop workshop) {
         if (formDialog == null) {
-            formDialog = new WorkshopFormatDialog(workshopService);
-            //Liste wird hinzugefügt nach speichern
+            formDialog = new WorkshopFormatDialog(workshopService, workshopTypeRepository);
+
+            // Liste wird hinzugefügt nach speichern
             formDialog.addSaveListener(e -> updateGrid());
         }
         formDialog.setWorkshop(workshop);

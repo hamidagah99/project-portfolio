@@ -12,13 +12,13 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import com.vaadin.flow.spring.annotation.SpringComponent;
-import com.vaadin.flow.spring.annotation.UIScope;
+import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
 
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -41,24 +41,24 @@ public class WorkshopsView extends VerticalLayout {
         ZonedDateTime now = ZonedDateTime.now();
 
         // 1. Fetch ALL data from the database
-        List<Workshop> allWorkshops = workshopRepository.findAll();
+        List<Workshop> allWorkshops = workshopRepository.findAllWithTimeSlots();
 
         // 2. Filter data for the three tabs based on date
 
         // TAB 1, GEBUCHT: Workshops that start in the future
         List<Workshop> futureItems = allWorkshops.stream()
-                .filter(w -> w.getStartDateTime() != null && w.getStartDateTime().isAfter(now))
+                .filter(w -> Arrays.stream(w.getTimeSlots().toArray()).findAny().isPresent() && ((TimeSlot) w.getTimeSlots().toArray()[0]).getStart() != null && ((TimeSlot) w.getTimeSlots().toArray()[0]).getStart().isAfter(now))
                 .collect(Collectors.toList());
 
         // TAB 2, ABSOLVIERT: Workshops that have ended in the past
         // (but not more than one year ago)
         List<Workshop> pastItems = allWorkshops.stream()
-                .filter(w -> w.getEndDateTime() != null && w.getEndDateTime().isBefore(now) && w.getEndDateTime().isAfter(now.minusYears(1)))
+                .filter(w -> Arrays.stream(w.getTimeSlots().toArray()).findAny().isPresent() && ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd() != null && ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd().isBefore(now) && ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd().isAfter(now.minusYears(1)))
                 .collect(Collectors.toList());
 
         // TAB 3, ARCHIVIERT: Very old workshops (ended more than one year ago)
         List<Workshop> archiveItems = allWorkshops.stream()
-                .filter(w -> w.getEndDateTime() != null && w.getEndDateTime().isBefore(now.minusYears(1)))
+                .filter(w -> Arrays.stream(w.getTimeSlots().toArray()).findAny().isPresent() && ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd() != null && ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd().isBefore(now.minusYears(1)))
                 .collect(Collectors.toList());
 
         // TAB 4, VERFÜGBAR:
@@ -68,7 +68,7 @@ public class WorkshopsView extends VerticalLayout {
         // TAB 1, GEBUCHT
         Grid<Workshop> futureGrid = new Grid<>(Workshop.class, false);
         futureGrid.addColumn(Workshop::getTitle).setHeader("Titel").setAutoWidth(true);
-        futureGrid.addColumn(workshop -> workshop.getDate().format(formatter)).setHeader("Datum").setAutoWidth(true);
+        futureGrid.addColumn(workshop -> ((TimeSlot) workshop.getTimeSlots().toArray()[0]).getEnd().format(formatter)).setHeader("Datum").setAutoWidth(true);
         futureGrid.addColumn(Workshop::getCategory).setHeader("Kategorie").setAutoWidth(true);
 
         futureGrid.addComponentColumn(item -> {
@@ -84,7 +84,7 @@ public class WorkshopsView extends VerticalLayout {
         // TAB 2, ABSOLVIERT
         Grid<Workshop> pastGrid = new Grid<>(Workshop.class, false);
         pastGrid.addColumn(Workshop::getTitle).setHeader("Titel").setAutoWidth(true);
-        pastGrid.addColumn(workshop -> workshop.getDate().format(formatter)).setHeader("Datum").setAutoWidth(true);
+        pastGrid.addColumn(workshop -> ((TimeSlot) workshop.getTimeSlots().toArray()[0]).getEnd().format(formatter)).setHeader("Datum").setAutoWidth(true);
 
         pastGrid.addComponentColumn(item -> {
             HorizontalLayout actions = new HorizontalLayout();
@@ -108,7 +108,7 @@ public class WorkshopsView extends VerticalLayout {
         // TAB 3, ARCHIVIERT
         Grid<Workshop> archiveGrid = new Grid<>(Workshop.class, false);
         archiveGrid.addColumn(Workshop::getTitle).setHeader("Titel");
-        archiveGrid.addColumn(workshop -> workshop.getDate().format(formatter)).setHeader("Datum");
+        archiveGrid.addColumn(workshop -> ((TimeSlot) workshop.getTimeSlots().toArray()[0]).getEnd().format(formatter)).setHeader("Datum");
         archiveGrid.addColumn(Workshop::getCategory).setHeader("Kategorie");
 
         archiveGrid.setItems(archiveItems);
