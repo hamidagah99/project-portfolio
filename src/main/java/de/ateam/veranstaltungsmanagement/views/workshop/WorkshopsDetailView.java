@@ -9,11 +9,11 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.select.Select;
-import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.BeforeEvent;
 import com.vaadin.flow.router.HasUrlParameter;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouterLink;
+import de.ateam.veranstaltungsmanagement.data.entity.Participant;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
@@ -31,7 +31,7 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
     private final WorkshopService workshopService;
     private final UserRepository userRepository;
 
-    private Grid<User> participantsGrid;
+    private Grid<Participant> participantsGrid;
     private Select<User> userSelect;
     private Button addParticipantBtn;
 
@@ -51,10 +51,10 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
         this.add(description);
 
         // Participants management UI
-        participantsGrid = new Grid<>(User.class, false);
-        participantsGrid.addColumn(User::getFirstName).setHeader("Vorname");
-        participantsGrid.addColumn(User::getLastName).setHeader("Nachname");
-        participantsGrid.addColumn(User::getEmail).setHeader("E-Mail");
+        participantsGrid = new Grid<>(Participant.class, false);
+        participantsGrid.addColumn(participant -> participant.getUser().getFirstName()).setHeader("Vorname");
+        participantsGrid.addColumn(participant -> participant.getUser().getLastName()).setHeader("Nachname");
+        participantsGrid.addColumn(participant -> participant.getUser().getEmail()).setHeader("E-Mail");
         participantsGrid.addComponentColumn(user -> {
             Button remove = new Button(VaadinIcon.TRASH.create());
             remove.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_TERTIARY_INLINE, ButtonVariant.LUMO_SMALL);
@@ -77,7 +77,7 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
         addParticipantBtn.addClickListener(e -> {
             User selected = userSelect.getValue();
             if (selected != null && currentWorkshopUuid != null) {
-                workshopService.addParticipant(currentWorkshopUuid, selected.getUuid());
+                workshopService.addParticipant(currentWorkshopUuid, selected);
                 userSelect.clear();
                 refreshParticipants();
             }
