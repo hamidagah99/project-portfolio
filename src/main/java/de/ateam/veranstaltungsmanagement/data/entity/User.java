@@ -5,26 +5,44 @@ import de.ateam.veranstaltungsmanagement.data.enums.Affiliation;
 import de.ateam.veranstaltungsmanagement.data.enums.Role;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
-@Table(name = "app_user")
 public class User {
 
     @Id
     private UUID uuid;
+
     private String title;
     private String firstName;
     private String lastName;
+
     private String email;
     private String phone;
+
     private Affiliation affiliation;
     private String company;
+
     private String argon2hash;
+
     private Role role;
+
+    @OneToOne(mappedBy = "user")
+    private Participant participant;
+
+    @OneToOne(mappedBy = "user")
+    private Trainer trainer;
+
+    @OneToOne(mappedBy = "user")
+    private CertificateManager certificateManager;
+
+    @OneToMany(mappedBy = "federfuehrung")
+    private Set<Workshop> workshop;
 
     public User() {
         this.uuid = UuidCreator.getTimeOrderedEpoch();
@@ -35,32 +53,40 @@ public class User {
         return arg2SpringSecurity.matches(password, this.argon2hash);
     }
 
-    public Role getRole() {
-        return this.role;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
     public String getFirstName() {
         return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
     }
 
     public String getLastName() {
         return lastName;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public Participant getParticipant() {
+        return participant;
+    }
+
+    public void setParticipant(Participant participant) {
+        this.participant = participant;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public void setLastName(String lastName) {
         this.lastName = lastName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public Role getRole() {
+        return this.role;
     }
 
     public Affiliation getAffiliation() {
@@ -113,5 +139,29 @@ public class User {
 
     public void setUuid(UUID uuid) {
         this.uuid = uuid;
+    }
+
+    public Trainer getTrainer() {
+        return trainer;
+    }
+
+    public void setTrainer(Trainer trainer) {
+        this.trainer = trainer;
+    }
+
+    public CertificateManager getCertificateManager() {
+        return certificateManager;
+    }
+
+    public void setCertificateManager(CertificateManager certificateManager) {
+        this.certificateManager = certificateManager;
+    }
+
+    public Set<Workshop> getWorkshop() {
+        return workshop;
+    }
+
+    public void setWorkshop(Set<Workshop> workshop) {
+        this.workshop = workshop;
     }
 }
