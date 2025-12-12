@@ -15,7 +15,7 @@ import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.annotation.SpringComponent;
 import com.vaadin.flow.spring.annotation.UIScope;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
-import de.ateam.veranstaltungsmanagement.data.entity.WorkshopFormat;
+import de.ateam.veranstaltungsmanagement.data.enums.WorkshopFormat;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 import jakarta.annotation.security.PermitAll;
