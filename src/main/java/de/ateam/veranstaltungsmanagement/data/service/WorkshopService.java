@@ -69,7 +69,44 @@ public class WorkshopService {
 
     public void unpublish(Workshop workshop) { /* leer */ }
 
-    public Workshop duplicate(Workshop workshop) { return workshop; }
+    @Transactional
+    public Workshop duplicateWorkshop(Workshop originalWorkshop) {
+        if (originalWorkshop == null) {
+            return null;
+        }
+
+        // 1. Create a brand new Workshop instance
+        Workshop newWorkshop = new Workshop();
+
+        // 2. Copy all relevant metadata
+        newWorkshop.setTitle("KOPIE - " + originalWorkshop.getTitle());
+        newWorkshop.setDescription(originalWorkshop.getDescription());
+        newWorkshop.setFormat(originalWorkshop.getFormat());
+        newWorkshop.setWorkshopType(originalWorkshop.getWorkshopType());
+        newWorkshop.setCategory(originalWorkshop.getCategory());
+        newWorkshop.setWorkUnits(originalWorkshop.getWorkUnits());
+
+        newWorkshop.setMinParticipants(originalWorkshop.getMinParticipants());
+        newWorkshop.setMaxParticipants(originalWorkshop.getMaxParticipants());
+
+        newWorkshop.setRegistrationLink(originalWorkshop.getRegistrationLink());
+        newWorkshop.setZoomLink(originalWorkshop.getZoomLink());
+
+        // 3. Copy collections (Trainer, Certificate, Goals)
+        newWorkshop.setTrainers(originalWorkshop.getTrainers());
+        newWorkshop.setCertificates(originalWorkshop.getCertificates());
+        newWorkshop.setLearningGoals(originalWorkshop.getLearningGoals());
+
+        // 4. F13 Post-Condition: Set status to DRAFT
+        newWorkshop.setStatus(de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus.DRAFT);
+
+        // 5. Essential: Do NOT copy time slots or participants
+        newWorkshop.setTimeSlots(null);
+        newWorkshop.setParticipants(null);
+
+        // 6. Save the new workshop
+        return workshopRepository.save(newWorkshop);
+    }
 
     public List<Workshop> searchWorkshopsByStatus(String searchTerm, WorkshopStatus status) {
         return List.of();

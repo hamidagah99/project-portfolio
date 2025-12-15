@@ -143,7 +143,14 @@ public class WorkshopManagementView extends VerticalLayout {
             cancelBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PUBLISHED);
             cancelBtn.addClickListener(e -> cancelWorkshop(workshop));
 
-            actions.add(publishBtn, cancelBtn);
+            // Button für Duplizieren /F13/
+            Button duplicateBtn = new Button(new Icon(VaadinIcon.COPY));
+            duplicateBtn.addThemeVariants(ButtonVariant.LUMO_TERTIARY, ButtonVariant.LUMO_SMALL);
+            duplicateBtn.setTooltipText("Workshop duplizieren");
+
+            duplicateBtn.addClickListener(e -> duplicateWorkshop(workshop));
+
+            actions.add(publishBtn, cancelBtn, duplicateBtn);
             return actions;
 
         }).setHeader("Aktionen").setAutoWidth(true);
@@ -233,6 +240,39 @@ public class WorkshopManagementView extends VerticalLayout {
                         .addThemeVariants(NotificationVariant.LUMO_ERROR);
             }
         });
+        dialog.open();
+    }
+    // /F13/ Workshop duplizieren
+    private void duplicateWorkshop(Workshop originalWorkshop) {
+
+        ConfirmDialog dialog = new ConfirmDialog();
+        dialog.setHeader("Workshop duplizieren");
+        dialog.setText("Möchten Sie den Workshop \"" + originalWorkshop.getTitle() + "\" wirklich duplizieren?");
+        dialog.setCancelable(true);
+        dialog.setCancelText("Abbrechen");
+        dialog.setConfirmText("Duplizieren");
+
+        // 2. Confirmation Listener
+        dialog.addConfirmListener(e -> {
+            try {
+                // Aufruf der Backend-Logik
+                Workshop duplicated = workshopService.duplicateWorkshop(originalWorkshop);
+
+                if (duplicated != null) {
+                    Notification.show("Workshop \"" + duplicated.getTitle() + "\" wurde erfolgreich als Entwurf erstellt.",
+                                    5000, Notification.Position.MIDDLE)
+                            .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+                    updateGrid(); // Grid aktualisieren, um den neuen Workshop anzuzeigen
+                } else {
+                    Notification.show("Duplizierung fehlgeschlagen!", 3000, Notification.Position.MIDDLE)
+                            .addThemeVariants(NotificationVariant.LUMO_ERROR);
+                }
+            } catch (Exception ex) {
+                Notification.show("Fehler beim Duplizieren des Workshops! " + ex.getMessage(), 3000, Notification.Position.MIDDLE)
+                        .addThemeVariants(NotificationVariant.LUMO_ERROR);
+            }
+        });
+
         dialog.open();
     }
 }
