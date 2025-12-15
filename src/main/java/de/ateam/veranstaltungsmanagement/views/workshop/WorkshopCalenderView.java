@@ -4,6 +4,7 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -12,6 +13,7 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.server.StreamResource;
 import com.vaadin.flow.spring.annotation.SpringComponent;
 import com.vaadin.flow.spring.annotation.UIScope;
 import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
@@ -20,6 +22,8 @@ import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 import jakarta.annotation.security.PermitAll;
 
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 import java.time.Month;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -47,6 +51,7 @@ public class WorkshopCalenderView extends VerticalLayout {
 
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter ICS_DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss");
 
     public WorkshopCalenderView(WorkshopRepository workshopRepository) {
         this.workshopRepository = workshopRepository;
@@ -62,35 +67,30 @@ public class WorkshopCalenderView extends VerticalLayout {
         filterBar.setWidthFull();
         filterBar.setAlignItems(Alignment.BASELINE);
 
-        //  Search bar
         searchField = new TextField("Suche");
-        searchField.setPlaceholder("  ");
+        searchField.setPlaceholder("...");
         searchField.setPrefixComponent(VaadinIcon.SEARCH.create());
         searchField.setValueChangeMode(ValueChangeMode.LAZY);
         searchField.addValueChangeListener(e -> updateList());
 
-        //  Format Filter
         formatFilter = new ComboBox<>("Format");
         formatFilter.setItems("PRESENCE", "ONLINE", "HYBRID");
-        formatFilter.setClearButtonVisible(true); // <--- THIS ALLOWS YOU TO CLEAR IT
+        formatFilter.setClearButtonVisible(true);
         formatFilter.addValueChangeListener(e -> updateList());
 
-        //  Month Filter
         monthFilter = new ComboBox<>("Monat");
         monthFilter.setItems(Month.values());
         monthFilter.setItemLabelGenerator(m -> m.getDisplayName(TextStyle.FULL, Locale.GERMAN));
         monthFilter.setClearButtonVisible(true);
         monthFilter.addValueChangeListener(e -> updateList());
 
-        // Year Filter
         yearFilter = new ComboBox<>("Jahr");
         int currentYear = ZonedDateTime.now().getYear();
         yearFilter.setItems(currentYear, currentYear + 1, currentYear + 2, currentYear + 3);
-        yearFilter.setValue(currentYear);
+        //yearFilter.setValue(currentYear);
         yearFilter.setClearButtonVisible(true);
         yearFilter.addValueChangeListener(e -> updateList());
 
-        //  Reset Button
         resetButton = new Button("Alle Filter löschen", VaadinIcon.ERASER.create());
         resetButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
         resetButton.addClickListener(e -> {
@@ -100,39 +100,57 @@ public class WorkshopCalenderView extends VerticalLayout {
             yearFilter.clear();
         });
 
-
         filterBar.add(searchField, formatFilter, monthFilter, yearFilter, resetButton);
         this.add(filterBar);
 
 
         grid = new Grid<>(Workshop.class, false);
 
-        grid.addColumn(w -> ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd() != null ? ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd().format(DATE_FORMATTER) : "")
-                .setHeader("Datum")
-                .setAutoWidth(true);
-
+        // Column  Date
         grid.addColumn(w -> {
-            if (((TimeSlot) w.getTimeSlots().toArray()[0]).getStart() == null || ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd() == null) return "";
-            return ((TimeSlot) w.getTimeSlots().toArray()[0]).getStart().format(TIME_FORMATTER) + " - " + ((TimeSlot) w.getTimeSlots().toArray()[0]).getEnd().format(TIME_FORMATTER);
+            TimeSlot slot = getFirstSlot(w);
+            if (slot == null || slot.getEnd() == null) return "-";
+            return slot.getEnd().format(DATE_FORMATTER);
+        }).setHeader("Datum").setAutoWidth(true);
+
+        // Column  Time
+        grid.addColumn(w -> {
+            TimeSlot slot = getFirstSlot(w);
+            if (slot == null || slot.getStart() == null || slot.getEnd() == null) return "-";
+            return slot.getStart().format(TIME_FORMATTER) + " - " + slot.getEnd().format(TIME_FORMATTER);
         }).setHeader("Uhrzeit").setAutoWidth(true);
 
         grid.addColumn(Workshop::getTitle).setHeader("Titel").setAutoWidth(true);
         grid.addColumn(Workshop::getCategory).setHeader("Kategorie").setAutoWidth(true);
-
         grid.addColumn(w -> w.getFormat() != null ? w.getFormat().toString() : "")
-                .setHeader("Format")
-                .setAutoWidth(true);
+                .setHeader("Format").setAutoWidth(true);
+
+        //  Column Export
+        grid.addComponentColumn(workshop -> {
+            Button exportBtn = new Button("Exportieren", VaadinIcon.DOWNLOAD.create());
+            exportBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
+
+
+            StreamResource resource = new StreamResource(
+                    workshop.getTitle().replaceAll("\\s+", "_") + ".ics",
+                    () -> createIcsContent(workshop)
+            );
+
+
+            Anchor anchor = new Anchor(resource, "");
+            anchor.getElement().setAttribute("download", true);
+            anchor.add(exportBtn);
+
+            return anchor;
+        }).setHeader("Aktion").setAutoWidth(true);
 
         this.add(grid);
-
         updateList();
     }
 
     private void updateList() {
-        // dummy data
         List<Workshop> data = workshopRepository.findAll();
 
-        // filter
         List<Workshop> filteredList = data.stream()
                 .filter(item -> {
                     // Search
@@ -141,26 +159,66 @@ public class WorkshopCalenderView extends VerticalLayout {
                             (item.getTitle() != null && item.getTitle().toLowerCase().contains(searchTerm)) ||
                             (item.getCategory() != null && item.getCategory().toLowerCase().contains(searchTerm));
 
-                    //  Format
+                    // Format
                     String selectedFormat = formatFilter.getValue();
                     boolean matchesFormat = selectedFormat == null ||
                             (item.getFormat() != null &&
                                     item.getFormat().toString().equalsIgnoreCase(selectedFormat));
 
-                    //  Month
+
+                    TimeSlot firstSlot = getFirstSlot(item);
+
+                    // Month
                     Month selectedMonth = monthFilter.getValue();
                     boolean matchesMonth = selectedMonth == null ||
-                            (((TimeSlot) item.getTimeSlots().toArray()[0]).getEnd() != null && ((TimeSlot) item.getTimeSlots().toArray()[0]).getEnd().getMonth() == selectedMonth);
+                            (firstSlot != null && firstSlot.getEnd() != null && firstSlot.getEnd().getMonth() == selectedMonth);
 
-                    //  Year
+                    // Year
                     Integer selectedYear = yearFilter.getValue();
                     boolean matchesYear = selectedYear == null ||
-                            (((TimeSlot) item.getTimeSlots().toArray()[0]).getEnd() != null && ((TimeSlot) item.getTimeSlots().toArray()[0]).getEnd().getYear() == selectedYear);
+                            (firstSlot != null && firstSlot.getEnd() != null && firstSlot.getEnd().getYear() == selectedYear);
 
                     return matchesSearch && matchesFormat && matchesMonth && matchesYear;
                 })
                 .collect(Collectors.toList());
 
         grid.setItems(filteredList);
+    }
+
+    // Helper to extract the ICS file content
+    private ByteArrayInputStream createIcsContent(Workshop workshop) {
+        StringBuilder sb = new StringBuilder();
+
+        TimeSlot slot = getFirstSlot(workshop);
+        String start = "";
+        String end = "";
+
+        if (slot != null && slot.getStart() != null && slot.getEnd() != null) {
+            start = slot.getStart().format(ICS_DATE_FORMATTER);
+            end = slot.getEnd().format(ICS_DATE_FORMATTER);
+        }
+
+        sb.append("BEGIN:VCALENDAR\n");
+        sb.append("VERSION:2.0\n");
+        sb.append("PRODID:-//ATEAM//WORKSHOP//DE\n");
+        sb.append("BEGIN:VEVENT\n");
+        sb.append("UID:").append(workshop.getUuid()).append("\n");
+        sb.append("DTSTAMP:").append(start).append("\n"); // Using start as stamp for simplicity
+        sb.append("DTSTART:").append(start).append("\n");
+        sb.append("DTEND:").append(end).append("\n");
+        sb.append("SUMMARY:").append(workshop.getTitle()).append("\n");
+        sb.append("DESCRIPTION:").append(workshop.getDescription() != null ? workshop.getDescription() : "").append("\n");
+        sb.append("END:VEVENT\n");
+        sb.append("END:VCALENDAR\n");
+
+        return new ByteArrayInputStream(sb.toString().getBytes(StandardCharsets.UTF_8));
+    }
+
+
+    private TimeSlot getFirstSlot(Workshop w) {
+        if (w.getTimeSlots() != null && !w.getTimeSlots().isEmpty()) {
+            return (TimeSlot) w.getTimeSlots().toArray()[0];
+        }
+        return null;
     }
 }
