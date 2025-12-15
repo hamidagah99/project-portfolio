@@ -8,18 +8,17 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
 @Repository
 public interface WorkshopRepository extends JpaRepository<Workshop, UUID> {
+    @Override
+    @Query("SELECT DISTINCT w FROM Workshop w LEFT JOIN FETCH w.timeSlots")
+    List<Workshop> findAll();
 
     List<Workshop> findByCategory(String category);
-
     List<Workshop> findByStatus(WorkshopStatus status);
-
 
     @Query("SELECT w FROM Workshop w WHERE " +
             "LOWER(w.title) LIKE LOWER(CONCAT('%', :searchTerm, '%')) OR " +
@@ -31,22 +30,17 @@ public interface WorkshopRepository extends JpaRepository<Workshop, UUID> {
             "(LOWER(w.title) LIKE LOWER(CONCAT('%', :searchTerm, '%')) OR " +
             "LOWER(w.description) LIKE LOWER(CONCAT('%', :searchTerm, '%')) OR " +
             "LOWER(w.category) LIKE LOWER(CONCAT('%', :searchTerm, '%')))")
-    List<Workshop> searchWorkshopsByStatus(
-            @Param("searchTerm") String searchTerm,
-            @Param("status") WorkshopStatus status
-    );
+    List<Workshop> searchWorkshopsByStatus(@Param("searchTerm") String searchTerm, @Param("status") WorkshopStatus status);
 
     @Query("SELECT DISTINCT w.category FROM Workshop w WHERE w.category IS NOT NULL ORDER BY w.category")
     List<String> findAllCategories();
 
     long countByStatus(WorkshopStatus status);
 
-
     @Query("SELECT w FROM Workshop w WHERE w.format = :format")
     List<Workshop> findByFormat(@Param("format") WorkshopFormat format);
 
-    @Query("SELECT w FROM Workshop w WHERE w.maxParticipants IS NOT NULL " +
-            "AND SIZE(w.participants) >= w.maxParticipants")
+    @Query("SELECT w FROM Workshop w WHERE w.maxParticipants IS NOT NULL AND SIZE(w.participants) >= w.maxParticipants")
     List<Workshop> findFullWorkshops();
 
     @Query("SELECT w FROM Workshop w LEFT JOIN FETCH w.participants WHERE w.uuid = :uuid")

@@ -3,11 +3,7 @@ package de.ateam.veranstaltungsmanagement.data.entity;
 import com.github.f4b6a3.uuid.UuidCreator;
 import de.ateam.veranstaltungsmanagement.data.enums.WorkshopFormat;
 import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 
 import java.util.Set;
 import java.util.UUID;
@@ -36,7 +32,7 @@ public class Workshop {
     private int maxParticipants;
     private int minParticipants;
 
-    @OneToMany(mappedBy = "workshop")
+    @OneToMany(mappedBy = "workshop" )
     private Set<TimeSlot> timeSlots;
 
     @ManyToMany
