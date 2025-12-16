@@ -25,4 +25,8 @@ public class WorkshopTypeService {
     public void saveWorkshopType(WorkshopType workshopType) {
         workshopTypeRepository.save(workshopType);
     }
+
+    public void deleteWorkshopType(WorkshopType workshopType) {
+        workshopTypeRepository.delete(workshopType);
+    }
 }

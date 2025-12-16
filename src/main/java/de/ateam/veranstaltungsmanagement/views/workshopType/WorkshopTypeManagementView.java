@@ -1,5 +1,8 @@
 package de.ateam.veranstaltungsmanagement.views.workshopType;
 
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import de.ateam.veranstaltungsmanagement.data.entity.WorkshopType;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 import com.vaadin.flow.component.Component;
@@ -68,7 +71,7 @@ public class WorkshopTypeManagementView extends VerticalLayout {
         searchField.addValueChangeListener(e -> updateGrid());
         searchField.setWidth("350px");
 
-        // Neuer Workshop Button
+        // Neuer Workshop Type Button
         Button newButton = new Button("Neuer Workshop Typ", new Icon(VaadinIcon.PLUS));
         newButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         newButton.addClickListener(e -> openFormDialog(new WorkshopType()));
@@ -97,6 +100,25 @@ public class WorkshopTypeManagementView extends VerticalLayout {
                 .setFlexGrow(2)
                 .setSortable(true);
 
+        grid.addComponentColumn(workshopType -> {
+            HorizontalLayout actions = new HorizontalLayout();
+            actions.setSpacing(true);
+
+            Button editButton = new Button(new Icon(VaadinIcon.EDIT));
+            editButton.addThemeVariants(ButtonVariant.LUMO_WARNING, ButtonVariant.LUMO_SMALL);
+            editButton.setTooltipText("Bearbeiten");
+            editButton.addClickListener(e -> editWorkshopType(workshopType));
+
+            Button deleteButton = new Button(new Icon(VaadinIcon.TRASH));
+            deleteButton.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_SMALL);
+            deleteButton.setTooltipText("Löschen");
+            deleteButton.addClickListener(e -> deleteWorkshopType(workshopType));
+
+            actions.add(editButton, deleteButton);
+            return actions;
+        })
+                .setHeader("Aktionen");
+
         grid.setSizeFull();
         return grid;
     }
@@ -115,13 +137,34 @@ public class WorkshopTypeManagementView extends VerticalLayout {
         grid.setItems(workshopTypes);
     }
 
-    private void openFormDialog(WorkshopType workshop) {
+    private void openFormDialog(WorkshopType workshopType) {
         if (formDialog == null) {
             formDialog = new WorkshopTypeFormatDialog(workshopTypeService);
 
             formDialog.addSaveListener(e -> updateGrid());
         }
-        formDialog.setWorkshopType(workshop);
+        formDialog.setWorkshopType(workshopType);
         formDialog.open();
+    }
+
+    private void editWorkshopType(WorkshopType workshopType) {
+        openFormDialog(workshopType);
+    }
+
+    private void deleteWorkshopType(WorkshopType workshopType) {
+        ConfirmDialog dialog = new ConfirmDialog();
+        dialog.setHeader("Workshop Typ löschen?");
+        dialog.setText("Möchten Sie den Workshop Typ \"" + workshopType.getTitle() + "\" wirklich löschen?");
+        dialog.setCancelable(true);
+        dialog.setCancelText("Abbrechen");
+        dialog.setConfirmText("Löschen");
+        dialog.setConfirmButtonTheme("error primary");
+        dialog.addConfirmListener(e -> {
+            workshopTypeService.deleteWorkshopType(workshopType);
+            Notification.show("Workshop Typ wurde gelöscht!", 3000, Notification.Position.MIDDLE)
+                    .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+            updateGrid();
+        });
+        dialog.open();
     }
 }
