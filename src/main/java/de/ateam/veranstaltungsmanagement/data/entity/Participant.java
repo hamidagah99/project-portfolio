@@ -1,13 +1,15 @@
 package de.ateam.veranstaltungsmanagement.data.entity;
 
 import com.github.f4b6a3.uuid.UuidCreator;
-import jakarta.persistence.*;
+import de.ateam.veranstaltungsmanagement.data.enums.ParticipantStatus;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToOne;
 
 import java.time.ZonedDateTime;
 import java.util.Set;
 import java.util.UUID;
-
-import de.ateam.veranstaltungsmanagement.data.enums.ParticipantStatus;
 
 @Entity
 public class Participant {

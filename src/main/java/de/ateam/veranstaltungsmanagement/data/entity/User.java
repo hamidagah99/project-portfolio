@@ -8,11 +8,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
-
+import jakarta.persistence.*;
 import java.util.Set;
 import java.util.UUID;
 
 @Entity
+@Table(name = "app_user")
 public class User {
 
     @Id

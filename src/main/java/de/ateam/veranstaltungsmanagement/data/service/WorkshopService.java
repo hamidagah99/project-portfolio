@@ -26,10 +26,6 @@ public class WorkshopService {
         this.participantRepository = participantRepository;
     }
 
-    public List<Workshop> findAllWorkshops() {
-        return workshopRepository.findAll();
-    }
-
     public void saveWorkshop(Workshop workshop) {
         workshopRepository.save(workshop);
     }
@@ -65,22 +61,55 @@ public class WorkshopService {
         workshopRepository.save(ws);
     }
 
-    public void publish(Workshop workshop) { /* leer */ }
+    @Transactional
+    public Workshop duplicateWorkshop(Workshop originalWorkshop) {
+        if (originalWorkshop == null) {
+            return null;
+        }
 
-    public void unpublish(Workshop workshop) { /* leer */ }
+        // 1. Create a brand-new Workshop instance
+        Workshop newWorkshop = new Workshop();
 
-    public Workshop duplicate(Workshop workshop) { return workshop; }
+        // 2. Copy all relevant metadata
+        newWorkshop.setTitle("KOPIE - " + originalWorkshop.getTitle());
+        newWorkshop.setDescription(originalWorkshop.getDescription());
+        newWorkshop.setFormat(originalWorkshop.getFormat());
+        newWorkshop.setWorkshopType(originalWorkshop.getWorkshopType());
+        newWorkshop.setCategory(originalWorkshop.getCategory());
+        newWorkshop.setWorkUnits(originalWorkshop.getWorkUnits());
+
+        newWorkshop.setMinParticipants(originalWorkshop.getMinParticipants());
+        newWorkshop.setMaxParticipants(originalWorkshop.getMaxParticipants());
+
+        newWorkshop.setRegistrationLink(originalWorkshop.getRegistrationLink());
+        newWorkshop.setZoomLink(originalWorkshop.getZoomLink());
+
+        // 3. Copy collections (Trainer, Certificate, Goals)
+        newWorkshop.setTrainers(originalWorkshop.getTrainers());
+        newWorkshop.setCertificates(originalWorkshop.getCertificates());
+        newWorkshop.setLearningGoals(originalWorkshop.getLearningGoals());
+
+        // 4. F13 Post-Condition: Set status to DRAFT
+        newWorkshop.setStatus(de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus.DRAFT);
+
+        // 5. Essential: Do NOT copy time slots or participants
+        newWorkshop.setTimeSlots(null);
+        newWorkshop.setParticipants(null);
+
+        // 6. Save the new workshop
+        return workshopRepository.save(newWorkshop);
+    }
 
     public List<Workshop> searchWorkshopsByStatus(String searchTerm, WorkshopStatus status) {
-        return List.of();
+        return workshopRepository.searchWorkshopsByStatus(searchTerm, status);
     }
 
     public List<Workshop> searchWorkshops(String searchTerm) {
-        return List.of();
+        return workshopRepository.searchWorkshops(searchTerm);
     }
 
     public List<Workshop> findByStatus(WorkshopStatus status) {
-        return List.of();
+        return workshopRepository.findByStatus(status);
     }
 
 
@@ -102,28 +131,23 @@ public class WorkshopService {
         }).orElse(false);
     }
 
-
     public List<Workshop> findAll() {
         return workshopRepository.findAll();
     }
 
-    public long countByStatus(WorkshopStatus status) {
-        return 0;
-    }
-
-    public void delete(Workshop workshop) {
-        workshopRepository.delete(workshop);
-    }
-
-    public boolean existsByLocationAndDate(String location, java.time.LocalDate date) {
-        return false;
-    }
-
-    public boolean hasConflictingWorkshop(Workshop workshop) {
-        return false; // Dummy-Implementierung
-    }
-
-    public Workshop WorkshopWithParticipants(UUID workshopUuid) {
+    public Workshop getWorkshopWithParticipants(UUID workshopUuid) {
         return workshopRepository.getByUuidWithParticipants(workshopUuid);
+    }
+
+    public Workshop getWorkshopWithTrainersAndCertificates(UUID workshopUuid) {
+        return workshopRepository.getByUuidWithTrainersAndCertificates(workshopUuid);
+    }
+
+    public Workshop getWorkshopWithTrainers(UUID workshopUuid) {
+        return workshopRepository.getByUuidWithTrainers(workshopUuid);
+    }
+
+    public Workshop getWorkshopWithCertificates(UUID workshopUuid) {
+        return workshopRepository.getByUuidWithCertificates(workshopUuid);
     }
 }

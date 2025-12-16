@@ -7,7 +7,8 @@ import de.ateam.veranstaltungsmanagement.data.entity.Trainer;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.entity.WorkshopType;
 import de.ateam.veranstaltungsmanagement.data.enums.WorkshopFormat;
-import de.ateam.veranstaltungsmanagement.data.repository.WorkshopTypeRepository;
+import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
+import de.ateam.veranstaltungsmanagement.data.service.TrainerService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import com.vaadin.flow.component.ComponentEvent;
 import com.vaadin.flow.component.ComponentEventListener;
@@ -30,11 +31,15 @@ import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.data.binder.ValidationException;
+import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 
 public class WorkshopFormatDialog extends Dialog {
 
     private final WorkshopService workshopService;
-    private final WorkshopTypeRepository workshopTypeRepository;
+    private final WorkshopTypeService workshopTypeService;
+    private final CertificateService certificateService;
+    private final TrainerService trainerService;
+
     private final Binder<Workshop> binder = new Binder<>(Workshop.class);
     private Workshop workshop;
 
@@ -68,10 +73,11 @@ public class WorkshopFormatDialog extends Dialog {
     // Buttons
     private Button saveButton;
     private Button cancelButton;
-
-    public WorkshopFormatDialog(WorkshopService workshopService, WorkshopTypeRepository workshopTypeRepository) {
+    public WorkshopFormatDialog(WorkshopService workshopService, WorkshopTypeService workshopTypeService, CertificateService certificateService, TrainerService trainerService) {
         this.workshopService = workshopService;
-        this.workshopTypeRepository = workshopTypeRepository;
+        this.workshopTypeService = workshopTypeService;
+        this.certificateService = certificateService;
+        this.trainerService = trainerService;
 
         setWidth("800px");
         setCloseOnEsc(true);
@@ -142,7 +148,8 @@ public class WorkshopFormatDialog extends Dialog {
         formatField.setWidthFull();
 
         typeField = new ComboBox<>("Typ");
-        typeField.setItems(workshopTypeRepository.findAll());
+        typeField.setItems(workshopTypeService.findAll());
+        typeField.setItemLabelGenerator(WorkshopType::getTitle);
         typeField.setRequired(true);
         typeField.setWidthFull();
 
@@ -169,7 +176,9 @@ public class WorkshopFormatDialog extends Dialog {
         workUnitsField.setValue(0);
         workUnitsField.setStepButtonsVisible(true);
 
-        trainersField = new MultiSelectComboBox<>("Trainer*innen");
+        trainersField = new MultiSelectComboBox<>("Trainer");
+        trainersField.setItems(trainerService.findAll());
+        trainersField.setItemLabelGenerator(u -> (u.getUser().getFirstName() != null ? u.getUser().getFirstName() : "") + " " + (u.getUser().getLastName() != null ? u.getUser().getLastName() : "") + " (" + u.getUser().getEmail() + ")");
         trainersField.setRequired(true);
         trainersField.setWidthFull();
 
@@ -180,12 +189,14 @@ public class WorkshopFormatDialog extends Dialog {
         zoomLinkField.setWidthFull();
 
         certificatesField = new MultiSelectComboBox<>("Zertifikate");
+        certificatesField.setItems(certificateService.findAll());
+        certificatesField.setItemLabelGenerator(Certificate::getTitle);
         certificatesField.setRequired(true);
         certificatesField.setWidthFull();
         certificatesField.setHeight("100px");
 
         learningGoalsField = new MultiSelectComboBox<>("Lernziele");
-        learningGoalsField.setRequired(true);
+        //learningGoalsField.setRequired(true);
         learningGoalsField.setWidthFull();
         learningGoalsField.setHeight("100px");
     }
@@ -245,7 +256,7 @@ public class WorkshopFormatDialog extends Dialog {
         binder.forField(trainersField).asRequired("Trainer sind erforderlich").bind(Workshop::getTrainers, Workshop::setTrainers);
         binder.forField(registrationLinkField).bind(Workshop::getRegistrationLink, Workshop::setRegistrationLink);
         binder.forField(zoomLinkField).bind(Workshop::getZoomLink, Workshop::setZoomLink);
-        binder.forField(learningGoalsField).asRequired("Lernziele sind erforderlich").bind(Workshop::getLearningGoals, Workshop::setLearningGoals);
+        //binder.forField(learningGoalsField).asRequired("Lernziele sind erforderlich").bind(Workshop::getLearningGoals, Workshop::setLearningGoals);
         binder.forField(certificatesField).asRequired("Zertifikate sind erforderlich").bind(Workshop::getCertificates, Workshop::setCertificates);
     }
 
@@ -261,6 +272,9 @@ public class WorkshopFormatDialog extends Dialog {
             workshopService.saveWorkshop(workshop);
             fireEvent(new SaveEvent(this, workshop));
             close();
+
+            Notification.show("Workshop wurde gespeichert!", 3000, Notification.Position.MIDDLE)
+                    .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
 
         } catch (ValidationException e) {
             Notification notification = new Notification("Bitte überprüfen Sie Ihre Eingaben", 3000);

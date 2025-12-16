@@ -9,7 +9,6 @@ import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.select.Select;
 import com.vaadin.flow.router.BeforeEvent;
 import com.vaadin.flow.router.HasUrlParameter;
 import com.vaadin.flow.router.Route;
@@ -95,7 +94,7 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
 
     private void refreshParticipants() {
         if (currentWorkshopUuid == null) return;
-        Workshop workshop = workshopService.WorkshopWithParticipants(currentWorkshopUuid);
+        Workshop workshop = workshopService.getWorkshopWithParticipants(currentWorkshopUuid);
         participantsGrid.setItems(workshop.getParticipants());
 
         // Only offer users that are not yet participants
