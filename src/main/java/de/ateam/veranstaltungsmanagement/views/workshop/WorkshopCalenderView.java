@@ -127,21 +127,34 @@ public class WorkshopCalenderView extends VerticalLayout {
 
         //  Column Export
         grid.addComponentColumn(workshop -> {
-            Button exportBtn = new Button("Exportieren", VaadinIcon.DOWNLOAD.create());
-            exportBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
+            HorizontalLayout actions = new HorizontalLayout();
 
+            // Button 1 Calendar Export
+            Button exportBtn = new Button(VaadinIcon.CALENDAR.create());
+            exportBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
+            exportBtn.setTooltipText("Termin exportieren (.ics)");
 
             StreamResource resource = new StreamResource(
                     workshop.getTitle().replaceAll("\\s+", "_") + ".ics",
                     () -> createIcsContent(workshop)
             );
-
-
             Anchor anchor = new Anchor(resource, "");
             anchor.getElement().setAttribute("download", true);
             anchor.add(exportBtn);
 
-            return anchor;
+            // Button 2 View Participants
+            Button peopleBtn = new Button(VaadinIcon.GROUP.create());
+            peopleBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
+            peopleBtn.setTooltipText("Teilnehmende anzeigen");
+
+            peopleBtn.addClickListener(e ->
+                    peopleBtn.getUI().ifPresent(ui ->
+                            ui.navigate(WorkshopParticipantsView.class, workshop.getUuid().toString())
+                    )
+            );
+
+            actions.add(anchor, peopleBtn);
+            return actions;
         }).setHeader("Aktion").setAutoWidth(true);
 
         this.add(grid);
