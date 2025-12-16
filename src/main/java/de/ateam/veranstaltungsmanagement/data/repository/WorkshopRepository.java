@@ -12,23 +12,27 @@ import java.util.UUID;
 
 @Repository
 public interface WorkshopRepository extends JpaRepository<Workshop, UUID> {
+    @Override
+    @Query("SELECT DISTINCT w FROM Workshop w LEFT JOIN FETCH w.timeSlots")
+    List<Workshop> findAll();
+
     List<Workshop> findByStatus(WorkshopStatus status);
     @Query(value = "SELECT u.* FROM app_user u " +
             "JOIN workshop_participants wp ON u.uuid = wp.user_uuid " +
             "WHERE wp.workshop_uuid = :workshopId", nativeQuery = true)
     List<User> findUsersByWorkshopId(@Param("workshopId") UUID workshopId);
 
-    @Query("SELECT w FROM Workshop w WHERE " +
+    @Query("SELECT DISTINCT w FROM Workshop w LEFT JOIN FETCH w.timeSlots WHERE " +
             "LOWER(w.title) LIKE LOWER(CONCAT('%', :searchTerm, '%')) OR " +
             "LOWER(w.description) LIKE LOWER(CONCAT('%', :searchTerm, '%')) OR " +
             "LOWER(w.category) LIKE LOWER(CONCAT('%', :searchTerm, '%'))")
-    List<Workshop> searchWorkshops(String searchTerm);
+    List<Workshop> searchWorkshops(@Param("searchTerm") String searchTerm);
 
-    @Query("SELECT w FROM Workshop w WHERE w.status = :status AND " +
+    @Query("SELECT DISTINCT w FROM Workshop w LEFT JOIN FETCH w.timeSlots WHERE w.status = :status AND " +
             "(LOWER(w.title) LIKE LOWER(CONCAT('%', :searchTerm, '%')) OR " +
             "LOWER(w.description) LIKE LOWER(CONCAT('%', :searchTerm, '%')) OR " +
             "LOWER(w.category) LIKE LOWER(CONCAT('%', :searchTerm, '%')))")
-    List<Workshop> searchWorkshopsByStatus(String searchTerm, WorkshopStatus status);
+    List<Workshop> searchWorkshopsByStatus(@Param("searchTerm") String searchTerm, @Param("status") WorkshopStatus status);
 
     @Query("SELECT w FROM Workshop w LEFT JOIN FETCH w.participants WHERE w.uuid = :uuid")
     Workshop getByUuidWithParticipants(@Param("uuid") UUID uuid);
