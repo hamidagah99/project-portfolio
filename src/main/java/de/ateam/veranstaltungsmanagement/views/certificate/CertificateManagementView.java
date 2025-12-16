@@ -101,12 +101,10 @@ public class CertificateManagementView extends VerticalLayout {
 
         grid.addColumn(Certificate::getTitle)
                 .setHeader("Titel")
-                .setFlexGrow(2)
                 .setSortable(true);
 
         grid.addColumn(Certificate::getDescription)
                 .setHeader("Beschreibung")
-                .setFlexGrow(2)
                 .setSortable(true);
 
         grid.addColumn(certificate -> {
@@ -114,7 +112,6 @@ public class CertificateManagementView extends VerticalLayout {
             return (user.getFirstName() != null ? user.getFirstName() : "") + " " +
                     (user.getLastName() != null ? user.getLastName() : "") + " (" + user.getEmail() + ")";})
                 .setHeader("Zertifikats Manager")
-                .setFlexGrow(2)
                 .setSortable(true);
 
         grid.addComponentColumn(certificate -> {
@@ -134,7 +131,9 @@ public class CertificateManagementView extends VerticalLayout {
             actions.add(editButton, deleteButton);
             return actions;
         })
-                .setHeader("Aktionen");
+                .setHeader("Aktionen")
+                .setFlexGrow(0)
+                .setAutoWidth(true);
 
         grid.setSizeFull();
         return grid;
@@ -146,7 +145,7 @@ public class CertificateManagementView extends VerticalLayout {
         List<Certificate> certificates;
 
         if (searchTerm != null && !searchTerm.isEmpty()) {
-            certificates = certificateService.searchWorkshops(searchTerm);
+            certificates = certificateService.searchCertificates(searchTerm);
         } else {
             certificates = certificateService.findAll();
         }

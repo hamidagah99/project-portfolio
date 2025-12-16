@@ -170,6 +170,9 @@ public class CertificateFormatDialog extends Dialog {
             fireEvent(new SaveEvent(this, certificate));
             close();
 
+            Notification.show("Zertifikat wurde gespeichert!", 3000, Notification.Position.MIDDLE)
+                    .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+
         } catch (ValidationException e) {
             Notification notification = new Notification("Bitte überprüfen Sie Ihre Eingaben", 3000);
             notification.addThemeVariants(NotificationVariant.LUMO_ERROR);
