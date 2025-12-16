@@ -117,7 +117,9 @@ public class WorkshopTypeManagementView extends VerticalLayout {
             actions.add(editButton, deleteButton);
             return actions;
         })
-                .setHeader("Aktionen");
+                .setHeader("Aktionen")
+                .setFlexGrow(0)
+                .setAutoWidth(true);
 
         grid.setSizeFull();
         return grid;

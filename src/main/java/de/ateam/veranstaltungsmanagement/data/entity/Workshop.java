@@ -51,6 +51,7 @@ public class Workshop {
 
     public Workshop() {
         this.uuid = UuidCreator.getTimeOrderedEpoch();
+        this.status = WorkshopStatus.PRESET;
     }
 
     public UUID getUuid() {
@@ -163,10 +164,6 @@ public class Workshop {
 
     public void setParticipants(Set<Participant> participants) {
         this.participants = participants;
-    }
-
-    public boolean canBePublished() {
-        return status == WorkshopStatus.DRAFT;
     }
 
     public int getCurrentParticipantCount() {

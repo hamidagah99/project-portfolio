@@ -14,8 +14,8 @@ public class CertificateService {
         this.certificateRepository = certificateRepository;
     }
 
-    public List<Certificate> searchWorkshops(String searchTerm) {
-        return certificateRepository.searchWorkshops(searchTerm);
+    public List<Certificate> searchCertificates(String searchTerm) {
+        return certificateRepository.searchCertificates(searchTerm);
     }
 
     public List<Certificate> findAll() {

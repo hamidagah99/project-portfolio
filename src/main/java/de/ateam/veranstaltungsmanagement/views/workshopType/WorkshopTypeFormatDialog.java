@@ -142,6 +142,9 @@ public class WorkshopTypeFormatDialog extends Dialog {
             fireEvent(new SaveEvent(this, workshopType));
             close();
 
+            Notification.show("Workshop Typ wurde gespeichert!", 3000, Notification.Position.MIDDLE)
+                    .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+
         } catch (ValidationException e) {
             Notification notification = new Notification("Bitte überprüfen Sie Ihre Eingaben", 3000);
             notification.addThemeVariants(NotificationVariant.LUMO_ERROR);

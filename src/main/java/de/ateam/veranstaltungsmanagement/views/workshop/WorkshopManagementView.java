@@ -3,14 +3,15 @@ package de.ateam.veranstaltungsmanagement.views.workshop;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
+import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
-import de.ateam.veranstaltungsmanagement.data.repository.WorkshopTypeRepository;
+import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
+import de.ateam.veranstaltungsmanagement.data.service.TrainerService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.H2;
@@ -24,24 +25,28 @@ import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 
-import java.util.List;
+import java.util.stream.Collectors;
 
-@Route("workshops-management")
-@PageTitle("Workshop Verwaltung | Akademische Personalentwicklung")
+@Route("workshop-management")
+@PageTitle("Workshop Verwaltung")
 public class WorkshopManagementView extends VerticalLayout {
 
     private final WorkshopService workshopService;
-    private final WorkshopTypeRepository workshopTypeRepository;
+    private final WorkshopTypeService workshopTypeService;
+    private final CertificateService certificateService;
+    private final TrainerService trainerService;
 
     private Grid<Workshop> grid;
     private TextField searchField;
-    private ComboBox<WorkshopStatus> statusFilter;
     private WorkshopFormatDialog formDialog;
 
-    public WorkshopManagementView(WorkshopService workshopService, WorkshopTypeRepository workshopTypeRepository) {
+    public WorkshopManagementView(WorkshopService workshopService, WorkshopTypeService workshopTypeService, CertificateService certificateService, TrainerService trainerService) {
         this.workshopService = workshopService;
-        this.workshopTypeRepository = workshopTypeRepository;
+        this.workshopTypeService = workshopTypeService;
+        this.certificateService = certificateService;
+        this.trainerService = trainerService;
 
         setSizeFull();
         setPadding(true);
@@ -79,22 +84,13 @@ public class WorkshopManagementView extends VerticalLayout {
         searchField.addValueChangeListener(e -> updateGrid());
         searchField.setWidth("350px");
 
-        // Status-Filter
-        statusFilter = new ComboBox<>();
-        statusFilter.setItems(WorkshopStatus.values());
-        statusFilter.setItemLabelGenerator(WorkshopStatus::getLabel);
-        statusFilter.setPlaceholder("Alle Status");
-        statusFilter.setClearButtonVisible(true);
-        statusFilter.addValueChangeListener(e -> updateGrid());
-        statusFilter.setWidth("250px");
-
         // Neuer Workshop Button
         Button newButton = new Button("Neuer Workshop", new Icon(VaadinIcon.PLUS));
         newButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         newButton.addClickListener(e -> openFormDialog(new Workshop()));
 
         // Toolbar Layout – Suchfeld + Filter in einem HorizontalLayout nebeneinander
-        HorizontalLayout filtersLayout = new HorizontalLayout(searchField, statusFilter);
+        HorizontalLayout filtersLayout = new HorizontalLayout(searchField);
         filtersLayout.setSpacing(true);
         filtersLayout.setAlignItems(Alignment.CENTER);
 
@@ -119,7 +115,40 @@ public class WorkshopManagementView extends VerticalLayout {
 
         grid.addColumn(Workshop::getTitle)
                 .setHeader("Titel")
-                .setFlexGrow(2)
+                .setSortable(true);
+
+        grid.addColumn(Workshop::getDescription)
+                .setHeader("Beschreibung")
+                .setSortable(true);
+
+        grid.addColumn(workshop -> workshop.getWorkshopType().getTitle())
+                .setHeader("Workshop Typ")
+                .setSortable(true);
+
+        grid.addColumn(Workshop::getMinParticipants)
+                .setHeader("Minimale Teilnehmer")
+                .setSortable(true);
+
+        grid.addColumn(Workshop::getMaxParticipants)
+                .setHeader("Maximale Teilnehmer")
+                .setSortable(true);
+
+        grid.addColumn(Workshop::getWorkUnits)
+                .setHeader("Arbeitseinheiten")
+                .setSortable(true);
+
+        grid.addColumn(workshop -> {
+            Workshop workshopWithTrainers = workshopService.getWorkshopWithTrainers(workshop.getUuid());
+            return workshopWithTrainers.getTrainers().stream().map(u -> (u.getUser().getFirstName() != null ? u.getUser().getFirstName() : "") + " " + (u.getUser().getLastName() != null ? u.getUser().getLastName() : "") + " (" + u.getUser().getEmail() + ")").collect(Collectors.joining(", "));
+                })
+                .setHeader("Trainer")
+                .setSortable(true);
+
+        grid.addColumn(workshop -> {
+            Workshop workshopWithCertificates = workshopService.getWorkshopWithCertificates(workshop.getUuid());
+            return workshopWithCertificates.getCertificates().stream().map(Certificate::getTitle).collect(Collectors.joining(", "));
+        })
+                .setHeader("Zertifikate")
                 .setSortable(true);
 
         // Implementierung für /F11/ und /F12/
@@ -145,15 +174,27 @@ public class WorkshopManagementView extends VerticalLayout {
 
             // Button für Duplizieren /F13/
             Button duplicateBtn = new Button(new Icon(VaadinIcon.COPY));
-            duplicateBtn.addThemeVariants(ButtonVariant.LUMO_TERTIARY, ButtonVariant.LUMO_SMALL);
-            duplicateBtn.setTooltipText("Workshop duplizieren");
-
+            duplicateBtn.addThemeVariants(ButtonVariant.LUMO_SUCCESS, ButtonVariant.LUMO_SMALL);
+            duplicateBtn.setTooltipText("Duplizieren");
             duplicateBtn.addClickListener(e -> duplicateWorkshop(workshop));
 
-            actions.add(publishBtn, cancelBtn, duplicateBtn);
+            Button editButton = new Button(new Icon(VaadinIcon.EDIT));
+            editButton.addThemeVariants(ButtonVariant.LUMO_WARNING, ButtonVariant.LUMO_SMALL);
+            editButton.setTooltipText("Bearbeiten");
+            editButton.addClickListener(e -> editWorkshop(workshop));
+
+            Button deleteButton = new Button(new Icon(VaadinIcon.TRASH));
+            deleteButton.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_SMALL);
+            deleteButton.setTooltipText("Löschen");
+            deleteButton.addClickListener(e -> deleteWorkshop(workshop));
+
+            actions.add(publishBtn, cancelBtn, duplicateBtn, editButton, deleteButton);
             return actions;
 
-        }).setHeader("Aktionen").setAutoWidth(true);
+        })
+                .setHeader("Aktionen")
+                .setFlexGrow(0)
+                .setAutoWidth(true);
 
         grid.setSizeFull();
         return grid;
@@ -161,7 +202,7 @@ public class WorkshopManagementView extends VerticalLayout {
 
     private Component createStatusBadge(Workshop workshop) {
         WorkshopStatus status = workshop.getStatus();
-        if (status == null) status = WorkshopStatus.DRAFT;
+        if (status == null) status = WorkshopStatus.PRESET;
 
         Span badge = new Span(status.getLabel());
         badge.getElement().getThemeList().add("badge");
@@ -171,28 +212,13 @@ public class WorkshopManagementView extends VerticalLayout {
 
     private void updateGrid() {
         String searchTerm = searchField.getValue();
-        WorkshopStatus status = statusFilter.getValue();
 
-        List<Workshop> workshops;
-
-        if (status != null && searchTerm != null && !searchTerm.isEmpty()) {
-            workshops = workshopService.searchWorkshopsByStatus(searchTerm, status);
-        } else if (status != null) {
-            workshops = workshopService.findByStatus(status);
-        } else if (searchTerm != null && !searchTerm.isEmpty()) {
-            workshops = workshopService.searchWorkshops(searchTerm);
-        } else {
-            workshops = workshopService.findAll();
-        }
-
-        grid.setItems(workshops);
+        grid.setItems(workshopService.searchWorkshopsByStatus(searchTerm, WorkshopStatus.PRESET));
     }
 
     private void openFormDialog(Workshop workshop) {
         if (formDialog == null) {
-            formDialog = new WorkshopFormatDialog(workshopService, workshopTypeRepository);
-
-            // Liste wird hinzugefügt nach speichern
+            formDialog = new WorkshopFormatDialog(workshopService, workshopTypeService, certificateService, trainerService);
             formDialog.addSaveListener(e -> updateGrid());
         }
         formDialog.setWorkshop(workshop);
@@ -273,6 +299,27 @@ public class WorkshopManagementView extends VerticalLayout {
             }
         });
 
+        dialog.open();
+    }
+
+    private void editWorkshop(Workshop workshop) {
+        openFormDialog(workshopService.getWorkshopWithTrainersAndCertificates(workshop.getUuid()));
+    }
+
+    private void deleteWorkshop(Workshop workshop) {
+        ConfirmDialog dialog = new ConfirmDialog();
+        dialog.setHeader("Workshop löschen?");
+        dialog.setText("Möchten Sie den Workshop \"" + workshop.getTitle() + "\" wirklich löschen?");
+        dialog.setCancelable(true);
+        dialog.setCancelText("Abbrechen");
+        dialog.setConfirmText("Löschen");
+        dialog.setConfirmButtonTheme("error primary");
+        dialog.addConfirmListener(e -> {
+            workshopService.deleteWorkshop(workshop);
+            Notification.show("Workshop wurde gelöscht!", 3000, Notification.Position.MIDDLE)
+                    .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+            updateGrid();
+        });
         dialog.open();
     }
 }
