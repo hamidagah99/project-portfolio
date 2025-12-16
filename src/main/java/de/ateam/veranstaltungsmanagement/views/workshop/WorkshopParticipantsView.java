@@ -14,12 +14,9 @@ import com.vaadin.flow.router.HasUrlParameter;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.StreamResource;
-import com.vaadin.flow.spring.annotation.SpringComponent;
-import com.vaadin.flow.spring.annotation.UIScope;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
-import jakarta.annotation.security.PermitAll;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
@@ -28,9 +25,6 @@ import java.util.UUID;
 
 @Route(value = "workshop-participants", layout = MainLayout.class)
 @PageTitle("Teilnehmende anzeigen")
-@SpringComponent
-@UIScope
-@PermitAll // change later so that only admin has permit
 public class WorkshopParticipantsView extends VerticalLayout implements HasUrlParameter<String> {
 
     private final WorkshopRepository workshopRepository;

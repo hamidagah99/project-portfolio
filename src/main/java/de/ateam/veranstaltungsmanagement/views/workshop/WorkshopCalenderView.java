@@ -33,12 +33,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
+@PermitAll
+@Menu(order = 2, icon = "vaadin:calendar-o", title = "Kalender")
 @Route(value = "calendar", layout = MainLayout.class)
 @PageTitle("Workshop Kalender")
-@SpringComponent
-@UIScope
-@PermitAll
-@Menu(order = 2, icon = "lumo:calendar", title = "Kalender")
 public class WorkshopCalenderView extends VerticalLayout {
 
     private final WorkshopRepository workshopRepository;

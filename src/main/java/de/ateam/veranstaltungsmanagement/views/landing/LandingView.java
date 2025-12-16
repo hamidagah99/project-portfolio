@@ -8,14 +8,12 @@ import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.flow.theme.lumo.LumoUtility;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 import de.ateam.veranstaltungsmanagement.views.auth.RegisterView;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 
-@AnonymousAllowed
-@Menu(order = 0, icon = "lumo:home", title = "Startseite")
+@Menu(order = 0, icon = "vaadin:home", title = "Startseite")
 @Route(value = "", layout = MainLayout.class)
 @PageTitle("Landing")
 public class LandingView extends VerticalLayout implements BeforeEnterObserver {

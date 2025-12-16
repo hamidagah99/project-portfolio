@@ -10,6 +10,7 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
+import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.enums.Affiliation;
@@ -18,6 +19,7 @@ import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 
 
+@Menu(order = 10, icon = "vaadin:clipboard-user", title = "Register")
 @Route("auth/register")
 @PageTitle("Register")
 public class RegisterView extends VerticalLayout {

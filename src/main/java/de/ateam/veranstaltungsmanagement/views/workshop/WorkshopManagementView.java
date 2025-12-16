@@ -28,12 +28,10 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
-import jakarta.annotation.security.RolesAllowed;
 
 import java.util.stream.Collectors;
 
-@RolesAllowed("ADMIN")
-@Menu(order = 10, icon = "lumo:cog", title = "Workshop-Verwaltung")
+@Menu(order = 5, icon = "vaadin:cog", title = "Workshop Verwaltung")
 @Route(value = "workshop-management", layout = MainLayout.class)
 @PageTitle("Workshop Verwaltung")
 public class WorkshopManagementView extends VerticalLayout {

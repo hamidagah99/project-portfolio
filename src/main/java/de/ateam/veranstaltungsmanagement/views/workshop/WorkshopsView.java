@@ -13,7 +13,6 @@ import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import com.vaadin.flow.server.auth.AnonymousAllowed;
 import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
@@ -25,8 +24,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@AnonymousAllowed
-@Menu(order = 1, icon = "lumo:list", title = "Workshops")
+@Menu(order = 1, icon = "vaadin:workplace", title = "Workshops")
 @Route(value = "workshops", layout = MainLayout.class)
 @PageTitle("Workshops")
 public class WorkshopsView extends VerticalLayout {
