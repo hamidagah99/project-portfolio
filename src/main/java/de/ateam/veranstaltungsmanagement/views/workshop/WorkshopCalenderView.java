@@ -10,6 +10,7 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.annotation.SpringComponent;
@@ -33,6 +34,7 @@ import java.util.stream.Collectors;
 @SpringComponent
 @UIScope
 @PermitAll
+@Menu(order = 2, icon = "lumo:calendar", title = "Kalender")
 public class WorkshopCalenderView extends VerticalLayout {
 
     private final WorkshopRepository workshopRepository;

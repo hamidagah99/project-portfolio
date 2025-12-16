@@ -10,7 +10,7 @@ import java.time.ZonedDateTime;
 import java.util.UUID;
 
 @Service
-public class PasswordResetService {
+public class    PasswordResetService {
     private final UserRepository userRepository;
 
     private final PasswordResetTokenRepository tokenRepository;

@@ -22,12 +22,17 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
+import jakarta.annotation.security.RolesAllowed;
 
 import java.util.List;
 
-@Route("workshops-management")
+@RolesAllowed("ADMIN")
+@Menu(order = 10, icon = "lumo:cog", title = "Workshop-Verwaltung")
+@Route(value = "workshops-management", layout = MainLayout.class)
 @PageTitle("Workshop Verwaltung | Akademische Personalentwicklung")
 public class WorkshopManagementView extends VerticalLayout {
 
