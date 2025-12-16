@@ -3,6 +3,7 @@ package de.ateam.veranstaltungsmanagement.views.workshopType;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
+import com.vaadin.flow.router.Menu;
 import de.ateam.veranstaltungsmanagement.data.entity.WorkshopType;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 import com.vaadin.flow.component.Component;
@@ -22,6 +23,7 @@ import com.vaadin.flow.router.Route;
 
 import java.util.List;
 
+@Menu(order = 6, icon = "vaadin:cogs", title = "Workshop Typ Verwaltung")
 @Route("workshop-type-management")
 @PageTitle("Workshop Typ Verwaltung")
 public class WorkshopTypeManagementView extends VerticalLayout {

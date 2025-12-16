@@ -4,14 +4,14 @@ import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.PageTitle;
-import de.ateam.veranstaltungsmanagement.data.service.AuthService;
+import com.vaadin.flow.router.Route;
+import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 
+@Route(value = "dashboard", layout = MainLayout.class)
 @PageTitle("Dashboard")
 public class DashboardView extends VerticalLayout {
-    private final AuthService authService;
 
-    DashboardView(AuthService authService) {
-        this.authService = authService;
+    DashboardView() {
 
         add(new H1("Dashboard Page"), new Paragraph("Internal, only accessible when logged in. Content to follow."));
     }

@@ -23,13 +23,16 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
+import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 
 import java.util.stream.Collectors;
 
-@Route("workshop-management")
+@Menu(order = 5, icon = "vaadin:cog", title = "Workshop Verwaltung")
+@Route(value = "workshop-management", layout = MainLayout.class)
 @PageTitle("Workshop Verwaltung")
 public class WorkshopManagementView extends VerticalLayout {
 
