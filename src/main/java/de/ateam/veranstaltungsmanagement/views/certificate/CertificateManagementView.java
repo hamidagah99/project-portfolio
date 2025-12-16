@@ -1,5 +1,8 @@
 package de.ateam.veranstaltungsmanagement.views.certificate;
 
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.CertificateManagerService;
@@ -114,6 +117,25 @@ public class CertificateManagementView extends VerticalLayout {
                 .setFlexGrow(2)
                 .setSortable(true);
 
+        grid.addComponentColumn(certificate -> {
+            HorizontalLayout actions = new HorizontalLayout();
+            actions.setSpacing(true);
+
+            Button editButton = new Button(new Icon(VaadinIcon.EDIT));
+            editButton.addThemeVariants(ButtonVariant.LUMO_WARNING, ButtonVariant.LUMO_SMALL);
+            editButton.setTooltipText("Bearbeiten");
+            editButton.addClickListener(e -> editCertificate(certificate));
+
+            Button deleteButton = new Button(new Icon(VaadinIcon.TRASH));
+            deleteButton.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_SMALL);
+            deleteButton.setTooltipText("Löschen");
+            deleteButton.addClickListener(e -> deleteWorkshopType(certificate));
+
+            actions.add(editButton, deleteButton);
+            return actions;
+        })
+                .setHeader("Aktionen");
+
         grid.setSizeFull();
         return grid;
     }
@@ -140,5 +162,26 @@ public class CertificateManagementView extends VerticalLayout {
         }
         formDialog.setCertificate(workshop);
         formDialog.open();
+    }
+
+    private void editCertificate(Certificate certificate) {
+        openFormDialog(certificate);
+    }
+
+    private void deleteWorkshopType(Certificate certificate) {
+        ConfirmDialog dialog = new ConfirmDialog();
+        dialog.setHeader("Workshop Typ löschen?");
+        dialog.setText("Möchten Sie den Workshop Typ \"" + certificate.getTitle() + "\" wirklich löschen?");
+        dialog.setCancelable(true);
+        dialog.setCancelText("Abbrechen");
+        dialog.setConfirmText("Löschen");
+        dialog.setConfirmButtonTheme("error primary");
+        dialog.addConfirmListener(e -> {
+            certificateService.deleteWorkshopType(certificate);
+            Notification.show("Workshop Typ wurde gelöscht!", 3000, Notification.Position.MIDDLE)
+                    .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+            updateGrid();
+        });
+        dialog.open();
     }
 }

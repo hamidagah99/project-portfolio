@@ -25,4 +25,8 @@ public class CertificateService {
     public void saveCertificate(Certificate certificate) {
         certificateRepository.save(certificate);
     }
+
+    public void deleteWorkshopType(Certificate certificate) {
+        certificateRepository.delete(certificate);
+    }
 }
