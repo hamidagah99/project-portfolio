@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-
+import de.ateam.veranstaltungsmanagement.data.entity.User;
 import java.util.List;
 import java.util.UUID;
 
@@ -19,6 +19,10 @@ public interface WorkshopRepository extends JpaRepository<Workshop, UUID> {
 
     List<Workshop> findByCategory(String category);
     List<Workshop> findByStatus(WorkshopStatus status);
+    @Query(value = "SELECT u.* FROM app_user u " +
+            "JOIN workshop_participants wp ON u.uuid = wp.user_uuid " +
+            "WHERE wp.workshop_uuid = :workshopId", nativeQuery = true)
+    List<User> findUsersByWorkshopId(@Param("workshopId") UUID workshopId);
 
     @Query("SELECT w FROM Workshop w WHERE " +
             "LOWER(w.title) LIKE LOWER(CONCAT('%', :searchTerm, '%')) OR " +
