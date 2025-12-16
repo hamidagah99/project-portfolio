@@ -22,7 +22,7 @@ public class WorkshopTypeService {
         return workshopTypeRepository.findAll();
     }
 
-    public void saveCertificate(WorkshopType workshopType) {
+    public void saveWorkshopType(WorkshopType workshopType) {
         workshopTypeRepository.save(workshopType);
     }
 }

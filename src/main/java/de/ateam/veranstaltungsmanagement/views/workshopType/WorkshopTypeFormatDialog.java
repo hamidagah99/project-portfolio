@@ -1,4 +1,4 @@
-package de.ateam.veranstaltungsmanagement.views.certificate;
+package de.ateam.veranstaltungsmanagement.views.workshopType;
 
 import de.ateam.veranstaltungsmanagement.data.entity.WorkshopType;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
@@ -138,7 +138,7 @@ public class WorkshopTypeFormatDialog extends Dialog {
         try {
             binder.writeBean(workshopType);
 
-            workshopTypeService.saveCertificate(workshopType);
+            workshopTypeService.saveWorkshopType(workshopType);
             fireEvent(new SaveEvent(this, workshopType));
             close();
 

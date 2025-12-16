@@ -1,4 +1,4 @@
-package de.ateam.veranstaltungsmanagement.views.certificate;
+package de.ateam.veranstaltungsmanagement.views.workshopType;
 
 import de.ateam.veranstaltungsmanagement.data.entity.WorkshopType;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
