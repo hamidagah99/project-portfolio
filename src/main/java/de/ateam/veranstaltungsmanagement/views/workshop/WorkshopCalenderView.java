@@ -15,8 +15,6 @@ import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.StreamResource;
-import com.vaadin.flow.spring.annotation.SpringComponent;
-import com.vaadin.flow.spring.annotation.UIScope;
 import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
@@ -149,7 +147,7 @@ public class WorkshopCalenderView extends VerticalLayout {
 
             peopleBtn.addClickListener(e ->
                     peopleBtn.getUI().ifPresent(ui ->
-                            ui.navigate(WorkshopParticipantsView.class, workshop.getUuid().toString())
+                            ui.navigate(WorkshopsDetailView.class, workshop.getUuid().toString())
                     )
             );
 
