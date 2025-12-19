@@ -60,7 +60,6 @@ public class WorkshopFormatDialog extends Dialog {
     private MultiSelectComboBox<Certificate> certificatesField;
 
     // Learning Goals
-    //private MultiSelectComboBox<LearningGoal> learningGoalsField;
     private VerticalLayout goalsTab;
     private TextField learningGoal1;
     private TextField learningGoal2;
@@ -202,16 +201,14 @@ public class WorkshopFormatDialog extends Dialog {
 
         learningGoal1 = new TextField("Lernziel 1");
         learningGoal1.setRequired(true);
-        learningGoal1.setRequiredIndicatorVisible(true);
-        learningGoal1.setPlaceholder("Erstes zentrales Lernziel eingeben...");
         learningGoal1.setWidthFull();
 
         learningGoal2 = new TextField("Lernziel 2");
-        learningGoal2.setPlaceholder("Zweites zentrales Lernziel eingeben...");
+        learningGoal2.setRequired(true);
         learningGoal2.setWidthFull();
 
         learningGoal3 = new TextField("Lernziel 3");
-        learningGoal3.setPlaceholder("Drittes zentrales Lernziel eingeben...");
+        learningGoal3.setRequired(true);
         learningGoal3.setWidthFull();
     }
 
@@ -245,7 +242,6 @@ public class WorkshopFormatDialog extends Dialog {
         detailsForm.add(trainersField, 2);
         detailsForm.add(registrationLinkField, zoomLinkField);
         detailsForm.add(certificatesField);
-        //detailsForm.add(learningGoalsField);
 
         detailsTab = new VerticalLayout(detailsForm);
         detailsTab.setPadding(false);
@@ -282,7 +278,6 @@ public class WorkshopFormatDialog extends Dialog {
         binder.forField(trainersField).asRequired("Trainer sind erforderlich").bind(Workshop::getTrainers, Workshop::setTrainers);
         binder.forField(registrationLinkField).bind(Workshop::getRegistrationLink, Workshop::setRegistrationLink);
         binder.forField(zoomLinkField).bind(Workshop::getZoomLink, Workshop::setZoomLink);
-        //binder.forField(learningGoalsField).asRequired("Lernziele sind erforderlich").bind(Workshop::getLearningGoals, Workshop::setLearningGoals);
         binder.forField(certificatesField).asRequired("Zertifikate sind erforderlich").bind(Workshop::getCertificates, Workshop::setCertificates);
 
         binder.forField(learningGoal1)
@@ -290,9 +285,11 @@ public class WorkshopFormatDialog extends Dialog {
                 .bind(Workshop::getLearningGoal1, Workshop::setLearningGoal1);
 
         binder.forField(learningGoal2)
+                .asRequired("Lernziel 2 ist ein Pflichtfeld")
                 .bind(Workshop::getLearningGoal2, Workshop::setLearningGoal2);
 
         binder.forField(learningGoal3)
+                .asRequired("Lernziel 3 ist ein Pflichtfeld")
                 .bind(Workshop::getLearningGoal3, Workshop::setLearningGoal3);
 
     }
@@ -337,6 +334,4 @@ public class WorkshopFormatDialog extends Dialog {
             return workshop;
         }
     }
-
-
 }
