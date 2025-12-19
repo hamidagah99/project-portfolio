@@ -221,4 +221,34 @@ public class Workshop {
     public void setZoomLink(String zoomLink) {
         this.zoomLink = zoomLink;
     }
+    // Inside Workshop.java
+
+    private String learningGoal1;
+    private String learningGoal2;
+    private String learningGoal3;
+
+    // Getters and Setters
+    public String getLearningGoal1() {
+        return learningGoal1;
+    }
+
+    public void setLearningGoal1(String learningGoal1) {
+        this.learningGoal1 = learningGoal1;
+    }
+
+    public String getLearningGoal2() {
+        return learningGoal2;
+    }
+
+    public void setLearningGoal2(String learningGoal2) {
+        this.learningGoal2 = learningGoal2;
+    }
+
+    public String getLearningGoal3() {
+        return learningGoal3;
+    }
+
+    public void setLearningGoal3(String learningGoal3) {
+        this.learningGoal3 = learningGoal3;
+    }
 }

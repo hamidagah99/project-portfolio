@@ -1,20 +1,11 @@
 package de.ateam.veranstaltungsmanagement.views.workshop;
 
-import com.vaadin.flow.component.combobox.MultiSelectComboBox;
-import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
-import de.ateam.veranstaltungsmanagement.data.entity.LearningGoal;
-import de.ateam.veranstaltungsmanagement.data.entity.Trainer;
-import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
-import de.ateam.veranstaltungsmanagement.data.entity.WorkshopType;
-import de.ateam.veranstaltungsmanagement.data.enums.WorkshopFormat;
-import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
-import de.ateam.veranstaltungsmanagement.data.service.TrainerService;
-import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import com.vaadin.flow.component.ComponentEvent;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.combobox.MultiSelectComboBox;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H3;
@@ -31,6 +22,14 @@ import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.data.binder.ValidationException;
+import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
+import de.ateam.veranstaltungsmanagement.data.entity.Trainer;
+import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.entity.WorkshopType;
+import de.ateam.veranstaltungsmanagement.data.enums.WorkshopFormat;
+import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
+import de.ateam.veranstaltungsmanagement.data.service.TrainerService;
+import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 
 public class WorkshopFormatDialog extends Dialog {
@@ -61,7 +60,10 @@ public class WorkshopFormatDialog extends Dialog {
     private MultiSelectComboBox<Certificate> certificatesField;
 
     // Learning Goals
-    private MultiSelectComboBox<LearningGoal> learningGoalsField;
+    private VerticalLayout goalsTab;
+    private TextField learningGoal1;
+    private TextField learningGoal2;
+    private TextField learningGoal3;
 
     private TextField registrationLinkField;
     private TextField zoomLinkField;
@@ -100,7 +102,8 @@ public class WorkshopFormatDialog extends Dialog {
 
         Tabs tabs = new Tabs(
                 new Tab("Grunddaten"),
-                new Tab("Details")
+                new Tab("Details"),
+                new Tab("Lernziele")
         );
         tabs.setWidthFull();
 
@@ -114,6 +117,7 @@ public class WorkshopFormatDialog extends Dialog {
             switch (index) {
                 case 0 -> tabContent.add(basicInfoTab);
                 case 1 -> tabContent.add(detailsTab);
+                case 2 -> tabContent.add(goalsTab);
             }
         });
 
@@ -195,11 +199,21 @@ public class WorkshopFormatDialog extends Dialog {
         certificatesField.setWidthFull();
         certificatesField.setHeight("100px");
 
-        learningGoalsField = new MultiSelectComboBox<>("Lernziele");
-        //learningGoalsField.setRequired(true);
-        learningGoalsField.setWidthFull();
-        learningGoalsField.setHeight("100px");
+        learningGoal1 = new TextField("Lernziel 1");
+        learningGoal1.setRequired(true);
+        learningGoal1.setWidthFull();
+
+        learningGoal2 = new TextField("Lernziel 2");
+        learningGoal2.setRequired(true);
+        learningGoal2.setWidthFull();
+
+        learningGoal3 = new TextField("Lernziel 3");
+        learningGoal3.setRequired(true);
+        learningGoal3.setWidthFull();
     }
+
+
+
 
     private void createTabs() {
         FormLayout basicForm = new FormLayout();
@@ -228,11 +242,19 @@ public class WorkshopFormatDialog extends Dialog {
         detailsForm.add(trainersField, 2);
         detailsForm.add(registrationLinkField, zoomLinkField);
         detailsForm.add(certificatesField);
-        detailsForm.add(learningGoalsField);
 
         detailsTab = new VerticalLayout(detailsForm);
         detailsTab.setPadding(false);
         detailsTab.setSpacing(false);
+
+        FormLayout goalsForm = new FormLayout();
+        // Adding the fields so they appear in the new tab
+        goalsForm.add(learningGoal1, 2);
+        goalsForm.add(learningGoal2, 2);
+        goalsForm.add(learningGoal3, 2);
+
+        goalsTab = new VerticalLayout(goalsForm);
+        goalsTab.setPadding(true);
     }
 
     private void createButtons() {
@@ -256,8 +278,20 @@ public class WorkshopFormatDialog extends Dialog {
         binder.forField(trainersField).asRequired("Trainer sind erforderlich").bind(Workshop::getTrainers, Workshop::setTrainers);
         binder.forField(registrationLinkField).bind(Workshop::getRegistrationLink, Workshop::setRegistrationLink);
         binder.forField(zoomLinkField).bind(Workshop::getZoomLink, Workshop::setZoomLink);
-        //binder.forField(learningGoalsField).asRequired("Lernziele sind erforderlich").bind(Workshop::getLearningGoals, Workshop::setLearningGoals);
         binder.forField(certificatesField).asRequired("Zertifikate sind erforderlich").bind(Workshop::getCertificates, Workshop::setCertificates);
+
+        binder.forField(learningGoal1)
+                .asRequired("Lernziel 1 ist ein Pflichtfeld")
+                .bind(Workshop::getLearningGoal1, Workshop::setLearningGoal1);
+
+        binder.forField(learningGoal2)
+                .asRequired("Lernziel 2 ist ein Pflichtfeld")
+                .bind(Workshop::getLearningGoal2, Workshop::setLearningGoal2);
+
+        binder.forField(learningGoal3)
+                .asRequired("Lernziel 3 ist ein Pflichtfeld")
+                .bind(Workshop::getLearningGoal3, Workshop::setLearningGoal3);
+
     }
 
     public void setWorkshop(Workshop workshop) {
