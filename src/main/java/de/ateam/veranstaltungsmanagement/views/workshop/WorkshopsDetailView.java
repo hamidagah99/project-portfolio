@@ -96,11 +96,7 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
         exportAnchor.getElement().setAttribute("download", true);
 
         Button exportExcelBtn = new Button("Export Excel", VaadinIcon.FILE_TABLE.create());
-        exportExcelBtn.addClickListener(e -> {
-            exportAnchor.getElement().setAttribute("download", "teilnehmer_liste.csv");
-            exportAnchor.setHref(getStreamResource());
-        });
-
+        exportAnchor.add(exportExcelBtn);
 
         Button exportPdfBtn = new Button("Export PDF", VaadinIcon.FILE_TEXT.create());
         exportPdfBtn.addClickListener(e -> {
@@ -110,9 +106,8 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
         HorizontalLayout actionsBar = new HorizontalLayout(
                 userSelect,
                 addParticipantBtn,
-                exportExcelBtn,
-                exportPdfBtn,
-                exportAnchor
+                exportAnchor,
+                exportPdfBtn
         );
         actionsBar.setAlignItems(Alignment.END);
 
