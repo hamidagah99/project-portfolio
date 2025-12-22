@@ -99,9 +99,7 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
         exportAnchor.add(exportExcelBtn);
 
         Button exportPdfBtn = new Button("Export PDF", VaadinIcon.FILE_TEXT.create());
-        exportPdfBtn.addClickListener(e -> {
-            this.getUI().ifPresent(ui -> ui.getPage().executeJs("print();"));
-        });
+        exportPdfBtn.addClickListener(e -> this.getUI().ifPresent(ui -> ui.getPage().executeJs("print();")));
 
         HorizontalLayout actionsBar = new HorizontalLayout(
                 userSelect,
@@ -120,6 +118,7 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
                         "style.innerHTML = `" +
                         "@media print {" +
                         "  html, body { background: white !important; }" +
+                        "  vaadin-app-layout { padding: 0 !important; }" +
                         "  vaadin-app-layout::part(drawer), vaadin-app-layout::part(navbar) { display: none !important; }" +
                         "  vaadin-button, vaadin-combo-box, a[href] { display: none !important; }" +
                         "  vaadin-app-layout::part(content) { margin-left: 0 !important; padding: 0 !important; }" +
