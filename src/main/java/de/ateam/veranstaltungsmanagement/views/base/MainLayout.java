@@ -1,6 +1,8 @@
 package de.ateam.veranstaltungsmanagement.views.base;
 
 import com.vaadin.flow.component.applayout.AppLayout;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Footer;
 import com.vaadin.flow.component.html.Header;
@@ -12,8 +14,11 @@ import com.vaadin.flow.component.orderedlayout.Scroller;
 import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.Layout;
+import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.server.menu.MenuConfiguration;
 import com.vaadin.flow.server.menu.MenuEntry;
+
+import java.util.Locale;
 
 import static com.vaadin.flow.theme.lumo.LumoUtility.*;
 
@@ -52,12 +57,28 @@ public final class MainLayout extends AppLayout {
                 JustifyContent.BETWEEN,
                 AlignItems.CENTER);
 
+
+        Button langBtn = new Button("EN / DE");
+        langBtn.addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_CONTRAST);
+        langBtn.addClassNames("text-white", Margin.Right.MEDIUM);
+
+        langBtn.addClickListener(e -> {
+            Locale current = (Locale) VaadinSession.getCurrent().getAttribute("myLocale");
+            if (current == null || current.equals(Locale.GERMAN)) {
+                VaadinSession.getCurrent().setAttribute("myLocale", Locale.ENGLISH);
+            } else {
+                VaadinSession.getCurrent().setAttribute("myLocale", Locale.GERMAN);
+            }
+            e.getSource().getUI().ifPresent(ui -> ui.getPage().reload());
+        });
+
+
         // Uni Logo (Icon)
         var uniLogo = new Div();
         uniLogo.addClassNames("logo-placeholder");
 
         // 3. Final Header Layout
-        var header = new Header(titleContainer, uniLogo);
+        var header = new Header(titleContainer, langBtn, uniLogo);
 
         header.addClassNames(
                 "unigruen-bg",

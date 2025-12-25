@@ -8,7 +8,6 @@ import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
@@ -16,6 +15,7 @@ import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
+import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 
 import java.time.ZonedDateTime;
@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 @Menu(order = 1, icon = "vaadin:workplace", title = "Workshops")
 @Route(value = "workshops", layout = MainLayout.class)
 @PageTitle("Workshops")
-public class WorkshopsView extends VerticalLayout {
+public class WorkshopsView extends BaseView {
 
     public WorkshopsView(WorkshopRepository workshopRepository) {
         this.setSizeFull();
@@ -35,17 +35,7 @@ public class WorkshopsView extends VerticalLayout {
         this.setSpacing(true);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
-        Button langBtn = new Button("English / Deutsch");
-        langBtn.addClickListener(e -> {
-            java.util.Locale current = (java.util.Locale) com.vaadin.flow.server.VaadinSession.getCurrent().getAttribute("myLocale");
-            if (current == null || current.equals(java.util.Locale.GERMAN)) {
-                com.vaadin.flow.server.VaadinSession.getCurrent().setAttribute("myLocale", java.util.Locale.ENGLISH);
-            } else {
-                com.vaadin.flow.server.VaadinSession.getCurrent().setAttribute("myLocale", java.util.Locale.GERMAN);
-            }
-            e.getSource().getUI().ifPresent(ui -> ui.getPage().reload());
-        });
-        this.add(langBtn);
+
 
         this.add(new H2(getTranslation("view.header"))); // Translated Header
 
@@ -168,16 +158,5 @@ public class WorkshopsView extends VerticalLayout {
         this.add(workshopTabs);
     }
 
-    private String getTranslation(String key) {
-        java.util.Locale locale = (java.util.Locale) com.vaadin.flow.server.VaadinSession.getCurrent().getAttribute("myLocale");
 
-        if (locale == null) locale = java.util.Locale.GERMAN;
-
-        try {
-            java.util.ResourceBundle bundle = java.util.ResourceBundle.getBundle("messages", locale);
-            return bundle.getString(key);
-        } catch (Exception e) {
-            return "!" + key + "!";
-        }
-    }
 }

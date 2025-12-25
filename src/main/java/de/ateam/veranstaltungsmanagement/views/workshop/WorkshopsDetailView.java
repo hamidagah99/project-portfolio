@@ -9,7 +9,6 @@ import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEvent;
 import com.vaadin.flow.router.HasUrlParameter;
 import com.vaadin.flow.router.Route;
@@ -20,6 +19,7 @@ import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
+import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
@@ -29,7 +29,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Route("workshops")
-public class WorkshopsDetailView extends VerticalLayout implements HasUrlParameter<String> {
+public class WorkshopsDetailView extends BaseView implements HasUrlParameter<String> {
 
     private final H1 titleField = new H1();
     private final Paragraph description = new Paragraph();
@@ -52,7 +52,7 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
         this.setSizeFull();
         this.setPadding(true);
 
-        RouterLink backLink = new RouterLink("Zurück zur Übersicht", WorkshopsView.class);
+        RouterLink backLink = new RouterLink(getTranslation("msg.back"), WorkshopsView.class);
         this.add(backLink);
 
         this.add(titleField);
@@ -60,9 +60,9 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
 
         // Participants management UI
         participantsGrid = new Grid<>(Participant.class, false);
-        participantsGrid.addColumn(participant -> participant.getUser().getFirstName()).setHeader("Vorname");
-        participantsGrid.addColumn(participant -> participant.getUser().getLastName()).setHeader("Nachname");
-        participantsGrid.addColumn(participant -> participant.getUser().getEmail()).setHeader("E-Mail");
+        participantsGrid.addColumn(participant -> participant.getUser().getFirstName()).setHeader(getTranslation("vorname"));
+        participantsGrid.addColumn(participant -> participant.getUser().getLastName()).setHeader(getTranslation("nachname"));
+        participantsGrid.addColumn(participant -> participant.getUser().getEmail()).setHeader(getTranslation("email"));
         participantsGrid.addComponentColumn(participant -> {
             Button remove = new Button(VaadinIcon.TRASH.create());
             remove.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_TERTIARY_INLINE, ButtonVariant.LUMO_SMALL);
@@ -73,14 +73,14 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
                 }
             });
             return remove;
-        }).setHeader("Aktion");
+        }).setHeader(getTranslation("header.action"));
 
         userSelect = new ComboBox<>();
-        userSelect.setLabel("Teilnehmende hinzufügen");
+        userSelect.setLabel(getTranslation("add.teiln"));
         userSelect.setItemLabelGenerator(u -> (u.getFirstName() != null ? u.getFirstName() : "") + " " + (u.getLastName() != null ? u.getLastName() : "") + " (" + u.getEmail() + ")");
         userSelect.setWidth("400px");
 
-        Button addParticipantBtn = new Button("Hinzufügen", VaadinIcon.PLUS.create());
+        Button addParticipantBtn = new Button(getTranslation("add"), VaadinIcon.PLUS.create());
         addParticipantBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         addParticipantBtn.addClickListener(e -> {
             User selected = userSelect.getValue();
@@ -93,7 +93,7 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
 
         // export logic
         exportAnchor = new Anchor();
-        exportAnchor.getElement().setAttribute("download", true);
+        exportAnchor.getElement().setAttribute(getTranslation("download"), true);
 
         Button exportExcelBtn = new Button("Export Excel", VaadinIcon.FILE_TABLE.create());
         exportAnchor.add(exportExcelBtn);
@@ -109,7 +109,7 @@ public class WorkshopsDetailView extends VerticalLayout implements HasUrlParamet
         );
         actionsBar.setAlignItems(Alignment.END);
 
-        this.add(new Paragraph("Teilnehmende"), actionsBar, participantsGrid);
+        this.add(new Paragraph(getTranslation("teiln")), actionsBar, participantsGrid);
 
         this.add(new Paragraph("Hier stehen später Trainer, Raum und Inhalte..."));
         // fix for printing pdf

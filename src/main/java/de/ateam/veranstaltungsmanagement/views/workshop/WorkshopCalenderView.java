@@ -8,7 +8,6 @@ import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.Menu;
@@ -18,6 +17,7 @@ import com.vaadin.flow.server.StreamResource;
 import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
+import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 import jakarta.annotation.security.PermitAll;
 
@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
 @Menu(order = 2, icon = "vaadin:calendar-o", title = "Kalender")
 @Route(value = "calendar", layout = MainLayout.class)
 @PageTitle("Workshop Kalender")
-public class WorkshopCalenderView extends VerticalLayout {
+public class WorkshopCalenderView extends BaseView {
 
     private final WorkshopRepository workshopRepository;
 
@@ -58,38 +58,38 @@ public class WorkshopCalenderView extends VerticalLayout {
         this.setPadding(true);
         this.setSpacing(true);
 
-        this.add(new H2("Workshop Kalender"));
+        this.add(new H2(getTranslation("view.calendar.title")));
 
         // filter bar
         HorizontalLayout filterBar = new HorizontalLayout();
         filterBar.setWidthFull();
         filterBar.setAlignItems(Alignment.BASELINE);
 
-        searchField = new TextField("Suche");
+        searchField = new TextField(getTranslation("search"));
         searchField.setPlaceholder("...");
         searchField.setPrefixComponent(VaadinIcon.SEARCH.create());
         searchField.setValueChangeMode(ValueChangeMode.LAZY);
         searchField.addValueChangeListener(e -> updateList());
 
-        formatFilter = new ComboBox<>("Format");
-        formatFilter.setItems("PRESENCE", "ONLINE", "HYBRID");
+        formatFilter = new ComboBox<>(getTranslation("format"));
+        formatFilter.setItems(getTranslation("presence"),getTranslation( "online"),getTranslation( "hybrid"));
         formatFilter.setClearButtonVisible(true);
         formatFilter.addValueChangeListener(e -> updateList());
 
-        monthFilter = new ComboBox<>("Monat");
+        monthFilter = new ComboBox<>(getTranslation("monat"));
         monthFilter.setItems(Month.values());
         monthFilter.setItemLabelGenerator(m -> m.getDisplayName(TextStyle.FULL, Locale.GERMAN));
         monthFilter.setClearButtonVisible(true);
         monthFilter.addValueChangeListener(e -> updateList());
 
-        yearFilter = new ComboBox<>("Jahr");
+        yearFilter = new ComboBox<>(getTranslation("jahr"));
         int currentYear = ZonedDateTime.now().getYear();
         yearFilter.setItems(currentYear, currentYear + 1, currentYear + 2, currentYear + 3);
         //yearFilter.setValue(currentYear);
         yearFilter.setClearButtonVisible(true);
         yearFilter.addValueChangeListener(e -> updateList());
 
-        resetButton = new Button("Alle Filter löschen", VaadinIcon.ERASER.create());
+        resetButton = new Button(getTranslation("msg.dlt.fltr"), VaadinIcon.ERASER.create());
         resetButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
         resetButton.addClickListener(e -> {
             searchField.clear();
@@ -109,19 +109,19 @@ public class WorkshopCalenderView extends VerticalLayout {
             TimeSlot slot = getFirstSlot(w);
             if (slot == null || slot.getEnd() == null) return "-";
             return slot.getEnd().format(DATE_FORMATTER);
-        }).setHeader("Datum").setAutoWidth(true);
+        }).setHeader(getTranslation("header.date")).setAutoWidth(true);
 
         // Column  Time
         grid.addColumn(w -> {
             TimeSlot slot = getFirstSlot(w);
             if (slot == null || slot.getStart() == null || slot.getEnd() == null) return "-";
             return slot.getStart().format(TIME_FORMATTER) + " - " + slot.getEnd().format(TIME_FORMATTER);
-        }).setHeader("Uhrzeit").setAutoWidth(true);
+        }).setHeader(getTranslation("uhrzeit")).setAutoWidth(true);
 
-        grid.addColumn(Workshop::getTitle).setHeader("Titel").setAutoWidth(true);
-        grid.addColumn(Workshop::getCategory).setHeader("Kategorie").setAutoWidth(true);
+        grid.addColumn(Workshop::getTitle).setHeader(getTranslation("header.title")).setAutoWidth(true);
+        grid.addColumn(Workshop::getCategory).setHeader(getTranslation("header.category")).setAutoWidth(true);
         grid.addColumn(w -> w.getFormat() != null ? w.getFormat().toString() : "")
-                .setHeader("Format").setAutoWidth(true);
+                .setHeader(getTranslation("format")).setAutoWidth(true);
 
         //  Column Export
         grid.addComponentColumn(workshop -> {
@@ -130,20 +130,20 @@ public class WorkshopCalenderView extends VerticalLayout {
             // Button 1 Calendar Export
             Button exportBtn = new Button(VaadinIcon.CALENDAR.create());
             exportBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
-            exportBtn.setTooltipText("Termin exportieren (.ics)");
+            exportBtn.setTooltipText(getTranslation("msg.exp.tr"));
 
             StreamResource resource = new StreamResource(
                     workshop.getTitle().replaceAll("\\s+", "_") + ".ics",
                     () -> createIcsContent(workshop)
             );
             Anchor anchor = new Anchor(resource, "");
-            anchor.getElement().setAttribute("download", true);
+            anchor.getElement().setAttribute(getTranslation("download"), true);
             anchor.add(exportBtn);
 
             // Button 2 View Participants
             Button peopleBtn = new Button(VaadinIcon.GROUP.create());
             peopleBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
-            peopleBtn.setTooltipText("Teilnehmende anzeigen");
+            peopleBtn.setTooltipText(getTranslation("teilnehmende"));
 
             peopleBtn.addClickListener(e ->
                     peopleBtn.getUI().ifPresent(ui ->
@@ -153,7 +153,7 @@ public class WorkshopCalenderView extends VerticalLayout {
 
             actions.add(anchor, peopleBtn);
             return actions;
-        }).setHeader("Aktion").setAutoWidth(true);
+        }).setHeader(getTranslation("header.action")).setAutoWidth(true);
 
         this.add(grid);
         updateList();
