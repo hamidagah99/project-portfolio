@@ -24,6 +24,7 @@ import jakarta.annotation.security.PermitAll;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -40,7 +41,7 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
 
     private TextField nameFilter;
     private ComboBox<Workshop> workshopFilter;
-    private ComboBox<ParticipantStatus> statusFilter;
+    private ComboBox<String> statusFilter;
     private ComboBox<String> affiliationFilter;
     private ComboBox<String> roleFilter;
     private Anchor exportAnchor;
@@ -62,26 +63,46 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
     }
 
     private void createToolbar() {
+        // Name Filter
         nameFilter = new TextField("Name suchen");
         nameFilter.addValueChangeListener(e -> refreshGrid());
 
+        // Workshop Filter
         workshopFilter = new ComboBox<>("Workshop");
-        workshopFilter.setItems(workshopService.findAll());
+        List<Workshop> workshops = new ArrayList<>();
+        Workshop allWorkshops = new Workshop();
+        allWorkshops.setTitle("Alle");
+        workshops.add(allWorkshops);
+        workshops.addAll(workshopService.findAll());
+        workshopFilter.setItems(workshops);
         workshopFilter.setItemLabelGenerator(Workshop::getTitle);
+        workshopFilter.setValue(allWorkshops); // Standardmäßig "Alle" auswählen
         workshopFilter.addValueChangeListener(e -> refreshGrid());
 
+        // Status Filter
         statusFilter = new ComboBox<>("Status");
-        statusFilter.setItems(ParticipantStatus.values());
+        List<String> statuses = new ArrayList<>();
+        statuses.add("Alle");
+        for (ParticipantStatus s : ParticipantStatus.values()) {
+            statuses.add(s.name());
+        }
+        statusFilter.setItems(statuses);
+        statusFilter.setValue("Alle"); // Standardmäßig "Alle"
         statusFilter.addValueChangeListener(e -> refreshGrid());
 
+        // Affiliation Filter
         affiliationFilter = new ComboBox<>("Affiliation");
-        affiliationFilter.setItems("INTERN", "EXTERN");
+        affiliationFilter.setItems("Alle", "INTERN", "EXTERN");
+        affiliationFilter.setValue("Alle");
         affiliationFilter.addValueChangeListener(e -> refreshGrid());
 
+        // Role Filter
         roleFilter = new ComboBox<>("Rolle");
-        roleFilter.setItems("PARTICIPANT", "TRAINER", "MANAGER");
+        roleFilter.setItems("Alle", "PARTICIPANT", "TRAINER", "MANAGER");
+        roleFilter.setValue("Alle");
         roleFilter.addValueChangeListener(e -> refreshGrid());
 
+        // Export Button
         exportAnchor = new Anchor();
         exportAnchor.getElement().setAttribute("download", true);
         Button exportBtn = new Button("Export Excel", VaadinIcon.FILE_TABLE.create());
@@ -89,8 +110,10 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         exportBtn.addClickListener(e -> exportAnchor.setHref(createCsvDataUri()));
         exportAnchor.add(exportBtn);
 
-        HorizontalLayout toolbar = new HorizontalLayout(nameFilter, workshopFilter, statusFilter,
-                affiliationFilter, roleFilter, exportAnchor);
+        HorizontalLayout toolbar = new HorizontalLayout(
+                nameFilter, workshopFilter, statusFilter,
+                affiliationFilter, roleFilter, exportAnchor
+        );
         toolbar.setAlignItems(Alignment.END);
         toolbar.setWidthFull();
         add(toolbar);
@@ -117,6 +140,7 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
     private void refreshGrid() {
         List<Participant> participants = participantRepository.findAllWithUserAndWorkshops();
 
+        // Name Filter
         if (!nameFilter.isEmpty()) {
             String f = nameFilter.getValue().toLowerCase();
             participants = participants.stream()
@@ -126,32 +150,48 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
                     .collect(Collectors.toList());
         }
 
-        if (workshopFilter.getValue() != null) {
-            Workshop ws = workshopFilter.getValue();
+        // Workshop Filter
+        Workshop selectedWorkshop = workshopFilter.getValue();
+        if (selectedWorkshop != null && !"Alle".equals(selectedWorkshop.getTitle())) {
             participants = participants.stream()
-                    .filter(p -> p.getWorkshop() != null && p.getWorkshop().contains(ws))
+                    .filter(p -> p.getWorkshop() != null && p.getWorkshop().stream()
+                            .anyMatch(w -> w.getTitle().equals(selectedWorkshop.getTitle())))
                     .collect(Collectors.toList());
         }
 
-        if (statusFilter.getValue() != null) {
+        // Status Filter
+        String selectedStatus = statusFilter.getValue();
+        if (selectedStatus != null && !"Alle".equals(selectedStatus)) {
             participants = participants.stream()
-                    .filter(p -> p.getStatus() == statusFilter.getValue())
+                    .filter(p -> p.getStatus() != null && p.getStatus().name().equals(selectedStatus))
                     .collect(Collectors.toList());
         }
 
-        if (affiliationFilter.getValue() != null) {
-            String aff = affiliationFilter.getValue();
+        // Affiliation Filter
+        String selectedAffiliation = affiliationFilter.getValue();
+        if (selectedAffiliation != null && !"Alle".equals(selectedAffiliation)) {
             participants = participants.stream()
-                    .filter(p -> p.getUser() != null && p.getUser().getAffiliation() != null
-                            && p.getUser().getAffiliation().name().equals(aff))
+                    .filter(p -> {
+                        if (p.getUser() == null || p.getUser().getAffiliation() == null) {
+                            return false;
+                        }
+                        String aff = p.getUser().getAffiliation().name();
+                        if ("INTERN".equals(selectedAffiliation)) {
+                            return "BUW".equalsIgnoreCase(aff); // INTERN -> BUW
+                        } else {
+                            return selectedAffiliation.equalsIgnoreCase(aff); // EXTERN bleibt EXTERN
+                        }
+                    })
                     .collect(Collectors.toList());
         }
 
-        if (roleFilter.getValue() != null) {
-            String role = roleFilter.getValue();
+
+        // Role Filter
+        String selectedRole = roleFilter.getValue();
+        if (selectedRole != null && !"Alle".equals(selectedRole)) {
             participants = participants.stream()
                     .filter(p -> p.getUser() != null && p.getUser().getRole() != null
-                            && p.getUser().getRole().name().equals(role))
+                            && p.getUser().getRole().name().equals(selectedRole))
                     .collect(Collectors.toList());
         }
 
