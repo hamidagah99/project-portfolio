@@ -24,11 +24,12 @@ import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.data.binder.ValidationException;
+import de.ateam.veranstaltungsmanagement.views.base.Translatable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class CertificateFormatDialog extends Dialog {
+public class CertificateFormatDialog extends Dialog implements Translatable {
 
     private final CertificateService certificateService;
     private final CertificateManagerService certificateManagerService;
@@ -63,7 +64,7 @@ public class CertificateFormatDialog extends Dialog {
         layout.setPadding(false);
         layout.setSpacing(false);
 
-        H3 title = new H3("Zertifikat erstellen");
+        H3 title = new H3(getTranslation("certificate.dialog.title"));
         title.getStyle().set("margin", "0");
 
         VerticalLayout header = new VerticalLayout(title);
@@ -71,7 +72,7 @@ public class CertificateFormatDialog extends Dialog {
         header.setSpacing(false);
 
         Tabs tabs = new Tabs(
-                new Tab("Grunddaten")
+                new Tab(getTranslation("certificate.tab.basic"))
         );
         tabs.setWidthFull();
 
@@ -101,19 +102,19 @@ public class CertificateFormatDialog extends Dialog {
     }
 
     private void createFormFields() {
-        titleField = new TextField("Titel");
+        titleField = new TextField(getTranslation("certificate.field.title"));
         titleField.setRequired(true);
         titleField.setRequiredIndicatorVisible(true);
         titleField.setWidthFull();
 
-        descriptionField = new TextArea("Beschreibung");
+        descriptionField = new TextArea(getTranslation("certificate.field.description"));
         descriptionField.setRequired(true);
         descriptionField.setWidthFull();
         descriptionField.setHeight("150px");
 
         List<CertificateManager> availableUsers = new ArrayList<>(certificateManagerService.findAll());
 
-        certificateManagerField = new ComboBox<>("Zertifikats Manager");
+        certificateManagerField = new ComboBox<>(getTranslation("certificate.field.manager"));
         certificateManagerField.setItems(availableUsers);
         certificateManagerField.setItemLabelGenerator(u -> (u.getUser().getFirstName() != null ? u.getUser().getFirstName() : "") + " " + (u.getUser().getLastName() != null ? u.getUser().getLastName() : "") + " (" + u.getUser().getEmail() + ")");
         certificateManagerField.setRequired(true);
@@ -143,18 +144,18 @@ public class CertificateFormatDialog extends Dialog {
     }
 
     private void createButtons() {
-        saveButton = new Button("Speichern");
+        saveButton = new Button(getTranslation("certificate.button.save"));
         saveButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         saveButton.addClickListener(e -> save());
 
-        cancelButton = new Button("Abbrechen");
+        cancelButton = new Button(getTranslation("certificate.button.cancel"));
         cancelButton.addClickListener(e -> close());
     }
 
     private void configureBinder() {
-        binder.forField(titleField).asRequired("Titel ist erforderlich").bind(Certificate::getTitle, Certificate::setTitle);
-        binder.forField(descriptionField).asRequired("Beschreibung ist erforderlich").bind(Certificate::getDescription, Certificate::setDescription);
-        binder.forField(certificateManagerField).asRequired("Zertifikatsmanager ist erforderlich").bind(Certificate::getCertificateManager, Certificate::setCertificateManager);
+        binder.forField(titleField).asRequired(getTranslation("certificate.error.title")).bind(Certificate::getTitle, Certificate::setTitle);
+        binder.forField(descriptionField).asRequired(getTranslation("certificate.error.description")).bind(Certificate::getDescription, Certificate::setDescription);
+        binder.forField(certificateManagerField).asRequired(getTranslation("certificate.error.manager")).bind(Certificate::getCertificateManager, Certificate::setCertificateManager);
     }
 
     public void setCertificate(Certificate certificate) {
@@ -170,11 +171,11 @@ public class CertificateFormatDialog extends Dialog {
             fireEvent(new SaveEvent(this, certificate));
             close();
 
-            Notification.show("Zertifikat wurde gespeichert!", 3000, Notification.Position.MIDDLE)
+            Notification.show(getTranslation("certificate.notification.success"), 3000, Notification.Position.MIDDLE)
                     .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
 
         } catch (ValidationException e) {
-            Notification notification = new Notification("Bitte überprüfen Sie Ihre Eingaben", 3000);
+            Notification notification = new Notification(getTranslation("certificate.notification.error"), 3000);
             notification.addThemeVariants(NotificationVariant.LUMO_ERROR);
             notification.setPosition(Notification.Position.TOP_CENTER);
             notification.open();
