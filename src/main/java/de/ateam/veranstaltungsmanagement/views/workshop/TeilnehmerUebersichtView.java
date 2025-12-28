@@ -2,7 +2,9 @@ package de.ateam.veranstaltungsmanagement.views.participant;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.checkbox.CheckboxGroup;
 import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.html.H1;
@@ -24,8 +26,7 @@ import jakarta.annotation.security.PermitAll;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @PermitAll
@@ -87,7 +88,7 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
             statuses.add(s.name());
         }
         statusFilter.setItems(statuses);
-        statusFilter.setValue("Alle"); // Standardmäßig "Alle"
+        statusFilter.setValue("Alle");
         statusFilter.addValueChangeListener(e -> refreshGrid());
 
         // Affiliation Filter
@@ -96,9 +97,16 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         affiliationFilter.setValue("Alle");
         affiliationFilter.addValueChangeListener(e -> refreshGrid());
 
-        // Role Filter
+        // Role Filter - dynamisch alle vorhandenen Rollen
         roleFilter = new ComboBox<>("Rolle");
-        roleFilter.setItems("Alle", "PARTICIPANT", "TRAINER", "MANAGER");
+        Set<String> roles = participantRepository.findAllWithUserAndWorkshops().stream()
+                .map(p -> p.getUser() != null && p.getUser().getRole() != null ? p.getUser().getRole().name() : null)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+        List<String> roleOptions = new ArrayList<>();
+        roleOptions.add("Alle");
+        roleOptions.addAll(roles);
+        roleFilter.setItems(roleOptions);
         roleFilter.setValue("Alle");
         roleFilter.addValueChangeListener(e -> refreshGrid());
 
@@ -120,20 +128,28 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
     }
 
     private void configureGrid() {
-        participantGrid.addColumn(p -> p.getUser() != null ? p.getUser().getFirstName() : "—").setHeader("Vorname");
-        participantGrid.addColumn(p -> p.getUser() != null ? p.getUser().getLastName() : "—").setHeader("Nachname");
-        participantGrid.addColumn(p -> p.getUser() != null ? p.getUser().getEmail() : "—").setHeader("E-Mail");
-        participantGrid.addColumn(p -> p.getStatus() != null ? p.getStatus().name() : "—").setHeader("Status");
+        participantGrid.addColumn(p -> p.getUser() != null ? p.getUser().getFirstName() : "—").setHeader("Vorname").setSortable(true);
+        participantGrid.addColumn(p -> p.getUser() != null ? p.getUser().getLastName() : "—").setHeader("Nachname").setSortable(true);
+        participantGrid.addColumn(p -> p.getUser() != null ? p.getUser().getEmail() : "—").setHeader("E-Mail").setSortable(true);
+        participantGrid.addColumn(p -> p.getStatus() != null ? p.getStatus().name() : "—").setHeader("Status").setSortable(true);
         participantGrid.addColumn(p -> p.getUser() != null && p.getUser().getAffiliation() != null
-                ? p.getUser().getAffiliation().name() : "—").setHeader("Intern/Extern");
+                ? p.getUser().getAffiliation().name() : "—").setHeader("Intern/Extern").setSortable(true);
         participantGrid.addColumn(p -> p.getUser() != null && p.getUser().getRole() != null
-                ? p.getUser().getRole().name() : "—").setHeader("Rolle");
+                ? p.getUser().getRole().name() : "—").setHeader("Rolle").setSortable(true);
         participantGrid.addComponentColumn(p -> {
             String workshops = p.getWorkshop() != null
                     ? p.getWorkshop().stream().map(Workshop::getTitle).collect(Collectors.joining(", "))
                     : "—";
             return new Span(workshops);
         }).setHeader("Workshops");
+
+        // Action-Spalte für Workshops verwalten
+        participantGrid.addComponentColumn(p -> {
+            Button manageBtn = new Button("Workshops verwalten");
+            manageBtn.addClickListener(e -> openWorkshopDialog(p));
+            return manageBtn;
+        }).setHeader("Aktionen");
+
         participantGrid.setSizeFull();
     }
 
@@ -172,19 +188,13 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         if (selectedAffiliation != null && !"Alle".equals(selectedAffiliation)) {
             participants = participants.stream()
                     .filter(p -> {
-                        if (p.getUser() == null || p.getUser().getAffiliation() == null) {
-                            return false;
-                        }
+                        if (p.getUser() == null || p.getUser().getAffiliation() == null) return false;
                         String aff = p.getUser().getAffiliation().name();
-                        if ("INTERN".equals(selectedAffiliation)) {
-                            return "BUW".equalsIgnoreCase(aff); // INTERN -> BUW
-                        } else {
-                            return selectedAffiliation.equalsIgnoreCase(aff); // EXTERN bleibt EXTERN
-                        }
+                        if ("INTERN".equals(selectedAffiliation)) return "BUW".equalsIgnoreCase(aff);
+                        else return selectedAffiliation.equalsIgnoreCase(aff);
                     })
                     .collect(Collectors.toList());
         }
-
 
         // Role Filter
         String selectedRole = roleFilter.getValue();
@@ -198,16 +208,46 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         participantGrid.setItems(participants);
     }
 
+    private void openWorkshopDialog(Participant participant) {
+        Dialog dialog = new Dialog();
+        dialog.setWidth("400px");
+        dialog.setHeight("400px");
+
+        List<Workshop> allWorkshops = workshopService.findAll();
+        CheckboxGroup<Workshop> workshopCheckbox = new CheckboxGroup<>();
+        workshopCheckbox.setLabel("Workshops auswählen");
+        workshopCheckbox.setItems(allWorkshops);
+        workshopCheckbox.setItemLabelGenerator(Workshop::getTitle);
+        workshopCheckbox.setValue(new HashSet<>(participant.getWorkshop() != null ? participant.getWorkshop() : Collections.emptyList()));
+
+        Button saveBtn = new Button("Speichern");
+        saveBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        saveBtn.addClickListener(e -> {
+            Set<Workshop> selected = workshopCheckbox.getValue();
+            participant.setWorkshop(selected);
+            participantRepository.save(participant);
+            refreshGrid();
+            dialog.close();
+        });
+
+        VerticalLayout layout = new VerticalLayout(workshopCheckbox, saveBtn);
+        dialog.add(layout);
+        dialog.open();
+    }
+
     private String createCsvDataUri() {
-        StringBuilder csv = new StringBuilder("Vorname;Nachname;Email;Status\n");
-        participantRepository.findAllWithUserAndWorkshops().forEach(p ->
+        List<Participant> filtered = participantGrid.getListDataView().getItems().collect(Collectors.toList());
+        StringBuilder csv = new StringBuilder("Vorname;Nachname;Email;Status;Intern/Extern;Rolle;Workshops\n");
+        filtered.forEach(p ->
                 csv.append(p.getUser() != null ? p.getUser().getFirstName() : "").append(";")
                         .append(p.getUser() != null ? p.getUser().getLastName() : "").append(";")
                         .append(p.getUser() != null ? p.getUser().getEmail() : "").append(";")
-                        .append(p.getStatus() != null ? p.getStatus().name() : "")
+                        .append(p.getStatus() != null ? p.getStatus().name() : "").append(";")
+                        .append(p.getUser() != null && p.getUser().getAffiliation() != null ? p.getUser().getAffiliation().name() : "").append(";")
+                        .append(p.getUser() != null && p.getUser().getRole() != null ? p.getUser().getRole().name() : "").append(";")
+                        .append(p.getWorkshop() != null ? p.getWorkshop().stream().map(Workshop::getTitle).collect(Collectors.joining(", ")) : "")
                         .append("\n")
         );
-        return "data:text/csv;charset=utf-8," +
-                URLEncoder.encode(csv.toString(), StandardCharsets.UTF_8);
+        return "data:text/csv;charset=utf-8," + URLEncoder.encode(csv.toString(), StandardCharsets.UTF_8);
     }
 }
