@@ -20,8 +20,9 @@ import com.vaadin.flow.component.tabs.Tabs;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.data.binder.ValidationException;
+import de.ateam.veranstaltungsmanagement.views.base.Translatable;
 
-public class WorkshopTypeFormatDialog extends Dialog {
+public class WorkshopTypeFormatDialog extends Dialog implements Translatable {
 
     private final WorkshopTypeService workshopTypeService;
     private final Binder<WorkshopType> binder = new Binder<>(WorkshopType.class);
@@ -52,7 +53,7 @@ public class WorkshopTypeFormatDialog extends Dialog {
         layout.setPadding(false);
         layout.setSpacing(false);
 
-        H3 title = new H3("Workshop Typ erstellen");
+        H3 title = new H3(getTranslation("crate.workshop"));
         title.getStyle().set("margin", "0");
 
         VerticalLayout header = new VerticalLayout(title);
@@ -60,7 +61,7 @@ public class WorkshopTypeFormatDialog extends Dialog {
         header.setSpacing(false);
 
         Tabs tabs = new Tabs(
-                new Tab("Grunddaten")
+                new Tab(getTranslation("grunddaten"))
         );
         tabs.setWidthFull();
 
@@ -117,16 +118,16 @@ public class WorkshopTypeFormatDialog extends Dialog {
     }
 
     private void createButtons() {
-        saveButton = new Button("Speichern");
+        saveButton = new Button(getTranslation("workshop.button.save"));
         saveButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         saveButton.addClickListener(e -> save());
 
-        cancelButton = new Button("Abbrechen");
+        cancelButton = new Button(getTranslation("certificate.button.cancel"));
         cancelButton.addClickListener(e -> close());
     }
 
     private void configureBinder() {
-        binder.forField(titleField).asRequired("Titel ist erforderlich").bind(WorkshopType::getTitle, WorkshopType::setTitle);
+        binder.forField(titleField).asRequired(getTranslation("titel.req")).bind(WorkshopType::getTitle, WorkshopType::setTitle);
     }
 
     public void setWorkshopType(WorkshopType workshopType) {
@@ -142,11 +143,11 @@ public class WorkshopTypeFormatDialog extends Dialog {
             fireEvent(new SaveEvent(this, workshopType));
             close();
 
-            Notification.show("Workshop Typ wurde gespeichert!", 3000, Notification.Position.MIDDLE)
+            Notification.show(getTranslation("ws.saved"), 3000, Notification.Position.MIDDLE)
                     .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
 
         } catch (ValidationException e) {
-            Notification notification = new Notification("Bitte überprüfen Sie Ihre Eingaben", 3000);
+            Notification notification = new Notification(getTranslation("eingabe.uberpeufenn"), 3000);
             notification.addThemeVariants(NotificationVariant.LUMO_ERROR);
             notification.setPosition(Notification.Position.TOP_CENTER);
             notification.open();

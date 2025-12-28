@@ -6,19 +6,15 @@ import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.data.binder.Binder;
-import com.vaadin.flow.router.BeforeEnterEvent;
-import com.vaadin.flow.router.BeforeEnterObserver;
-import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.QueryParameters;
-import com.vaadin.flow.router.Route;
+import com.vaadin.flow.router.*;
 import de.ateam.veranstaltungsmanagement.data.entity.PasswordResetToken;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
+import de.ateam.veranstaltungsmanagement.data.repository.PasswordResetTokenRepository;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 import de.ateam.veranstaltungsmanagement.data.service.PasswordResetService;
-import de.ateam.veranstaltungsmanagement.data.repository.PasswordResetTokenRepository;
+import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 
 import java.util.List;
 import java.util.Map;
@@ -26,7 +22,7 @@ import java.util.UUID;
 
 @Route(value = "auth/resetPassword")
 @PageTitle("Reset Password")
-public class ResetPasswordView extends VerticalLayout implements BeforeEnterObserver {
+public class ResetPasswordView extends BaseView implements BeforeEnterObserver {
     private final PasswordResetTokenRepository  tokenRepository;
 
     private final AuthService authService;
@@ -62,7 +58,7 @@ public class ResetPasswordView extends VerticalLayout implements BeforeEnterObse
         this.setAlignItems(FlexComponent.Alignment.CENTER);
 
         Div box = new Div();
-        box.setText("Reset Password");
+        box.setText(getTranslation("resetPassword.title"));
         box.getStyle().set("padding", "20px");
         box.getStyle().set("background", "#f0f0f0");
         box.getStyle().set("border-radius", "8px");
@@ -71,18 +67,18 @@ public class ResetPasswordView extends VerticalLayout implements BeforeEnterObse
 
         try {
             if (!this.resetService.validateToken(token)) {
-                box.add(new Paragraph("Invalid or expired token."));
+                box.add(new Paragraph(getTranslation("resetPassword.error.token")));
                 return;
             }
         } catch (IllegalArgumentException | NullPointerException e) {
-            box.add(new Paragraph("Invalid or expired token."));
+            box.add(new Paragraph(getTranslation("resetPassword.error.token")));
             return;
         }
 
-        PasswordField password = new PasswordField("Password");
+        PasswordField password = new PasswordField(getTranslation("resetPassword.field.password"));
         password.setRequiredIndicatorVisible(true);
 
-        PasswordField confirmPassword = new PasswordField("Confirm password");
+        PasswordField confirmPassword = new PasswordField(getTranslation("resetPassword.field.confirmPassword"));
         confirmPassword.setRequiredIndicatorVisible(true);
 
         Binder<User> binder = new Binder<>(User.class);
@@ -90,17 +86,17 @@ public class ResetPasswordView extends VerticalLayout implements BeforeEnterObse
         User user = resetToken.getUser();
 
         binder.forField(password)
-                .withValidator(pw -> pw.length() >= 12, "Password must be at least 12 characters")
-                .asRequired("Password is required")
+                .withValidator(pw -> pw.length() >= 12, getTranslation("resetPassword.error.passwordLength"))
+                .asRequired(getTranslation("resetPassword.error.passwordRequired"))
                 .bind(User::getArgon2hash, User::setArgon2hash);
 
         binder.forField(confirmPassword)
-                .withValidator(confPw -> confPw.length() >= 12, "Password must be at least 12 characters")
-                .withValidator(confPw -> confPw.equals(password.getValue()), "Passwords don't match")
-                .asRequired("Password confirmation is required")
+                .withValidator(confPw -> confPw.length() >= 12, getTranslation("resetPassword.error.passwordLength"))
+                .withValidator(confPw -> confPw.equals(password.getValue()), getTranslation("resetPassword.error.passwordMismatch"))
+                .asRequired(getTranslation("resetPassword.error.confirmPasswordRequired"))
                 .bind(userObj -> "", (userObj, s) -> {});
 
-        Button submitButton = new Button("Reset Password", event -> {
+        Button submitButton = new Button(getTranslation("resetPassword.button.submit"), event -> {
             if (binder.validate().isOk()) {
                 authService.updatePassword(user, password.getValue());
                 tokenRepository.delete(resetToken);

@@ -6,23 +6,23 @@ import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import de.ateam.veranstaltungsmanagement.data.enums.Affiliation;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
-import de.ateam.veranstaltungsmanagement.data.service.AuthService;
+import de.ateam.veranstaltungsmanagement.data.enums.Affiliation;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
+import de.ateam.veranstaltungsmanagement.data.service.AuthService;
+import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 
 
 @Menu(order = 10, icon = "vaadin:clipboard-user", title = "Register")
 @Route("auth/register")
 @PageTitle("Register")
-public class RegisterView extends VerticalLayout {
+public class RegisterView extends BaseView {
 
     public RegisterView(AuthService authService, UserRepository userRepository) {
         setId("registerView");
@@ -32,39 +32,39 @@ public class RegisterView extends VerticalLayout {
         this.setAlignItems(FlexComponent.Alignment.CENTER);
 
         Div box = new Div();
-        box.setText("Register");
+        box.setText(getTranslation("register.title"));
         box.getStyle().set("padding", "20px");
         box.getStyle().set("background", "#f0f0f0");
         box.getStyle().set("border-radius", "8px");
 
         this.add(box);
 
-        TextField title = new TextField("Title");
+        TextField title = new TextField("Titel");
 
-        TextField firstName = new TextField("First name");
+        TextField firstName = new TextField(getTranslation("register.field.firstName"));
         firstName.setRequiredIndicatorVisible(true);
 
-        TextField lastName = new TextField("Last name");
+        TextField lastName = new TextField(getTranslation("register.field.lastName"));
         lastName.setRequiredIndicatorVisible(true);
 
-        TextField email = new TextField("Email address");
+        TextField email = new TextField(getTranslation("login.field.email"));
         email.setRequiredIndicatorVisible(true);
 
-        TextField phone = new TextField("Phone number");
+        TextField phone = new TextField(getTranslation("register.field.phone"));
         phone.setAllowedCharPattern("[0-9()+]");
 
-        PasswordField password = new PasswordField("Password");
+        PasswordField password = new PasswordField(getTranslation("register.field.password"));
         password.setRequiredIndicatorVisible(true);
 
-        PasswordField confirmPassword = new PasswordField("Confirm password");
+        PasswordField confirmPassword = new PasswordField(getTranslation("register.field.confirmPassword"));
         confirmPassword.setRequiredIndicatorVisible(true);
 
-        ComboBox<Affiliation> affiliation = new ComboBox<>("Affiliation");
+        ComboBox<Affiliation> affiliation = new ComboBox<>(getTranslation("register.field.affiliation"));
         affiliation.setRequiredIndicatorVisible(true);
         affiliation.setItems(Affiliation.values());
         affiliation.setItemLabelGenerator(Affiliation::getLabel);
 
-        TextField company = new TextField("Company");
+        TextField company = new TextField(getTranslation("register.field.company"));
 
         Binder<User> binder = new Binder<>(User.class);
         User user = new User();
@@ -73,41 +73,41 @@ public class RegisterView extends VerticalLayout {
 
         binder.forField(firstName)
                 .withValidator(name -> name != null && !name.isEmpty(),
-                        "First name must be at least 1 characters")
+                        getTranslation("register.error.firstNameLength"))
                 .bind(User::getFirstName, User::setFirstName);
 
         binder.forField(lastName)
                 .withValidator(name -> name != null && !name.isEmpty(),
-                        "Last name must be at least 1 characters")
+                        getTranslation("register.error.lastNameLength"))
                 .bind(User::getLastName, User::setLastName);
 
         binder.forField(email)
-                .withValidator(mail -> mail != null && !mail.isEmpty() && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), "Invalid email address")
-                .withValidator(mail -> userRepository.getUserByEmail(email.getValue()) == null, "User with this email already exists")
+                .withValidator(mail -> mail != null && !mail.isEmpty() && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), getTranslation("register.error.emailInvalid"))
+                .withValidator(mail -> userRepository.getUserByEmail(email.getValue()) == null, getTranslation("register.error.emailExists"))
                 .bind(User::getEmail, User::setEmail);
 
         binder.forField(phone)
-                .withValidator(phoneNumber -> phoneNumber.isEmpty() || phoneNumber.matches("^\\+?[0-9]{5,18}$"), "Invalid phone number")
+                .withValidator(phoneNumber -> phoneNumber.isEmpty() || phoneNumber.matches("^\\+?[0-9]{5,18}$"), getTranslation("register.error.phoneInvalid"))
                 .bind(User::getPhone, User::setPhone);
 
         binder.forField(affiliation)
-                .asRequired("Affiliation is required")
+                .asRequired(getTranslation("register.error.affiliationRequired"))
                 .bind(User::getAffiliation, User::setAffiliation);
 
         binder.forField(company).bind(User::getCompany, User::setCompany);
 
         binder.forField(password)
-                .withValidator(pw -> pw.length() >= 12, "Password must be at least 12 characters")
-                .asRequired("Password is required")
+                .withValidator(pw -> pw.length() >= 12, getTranslation("register.error.passwordLength"))
+                .asRequired(getTranslation("register.error.passwordRequired"))
                 .bind(User::getArgon2hash, User::setArgon2hash);
 
         binder.forField(confirmPassword)
-                .withValidator(confPw -> confPw.length() >= 12, "Password must be at least 12 characters")
-                .withValidator(confPw -> confPw.equals(password.getValue()), "Passwords don't match")
-                .asRequired("Password confirmation is required")
+                .withValidator(confPw -> confPw.length() >= 12, getTranslation("register.error.passwordLength"))
+                .withValidator(confPw -> confPw.equals(password.getValue()), getTranslation("register.error.passwordMismatch"))
+                .asRequired(getTranslation("register.error.confirmPasswordRequired"))
                 .bind(userObj -> "", (userObj, s) -> {});
 
-        Button submitButton = new Button("Register", event -> {
+        Button submitButton = new Button(getTranslation("register.button.submit"), event -> {
             if (binder.validate().isOk()) {
                 binder.writeBeanIfValid(user);
                 authService.register(user);
@@ -122,7 +122,7 @@ public class RegisterView extends VerticalLayout {
 
         if (authService.getUserRepositoryCount() == 0) {
             Div important = new Div();
-            important.setText("⚠️ Since this is the first instance start, you need to create the first admin user.");
+            important.setText(getTranslation("register.admin.warning"));
             important.getStyle()
                     .set("padding", "12px")
                     .set("border-radius", "6px")
