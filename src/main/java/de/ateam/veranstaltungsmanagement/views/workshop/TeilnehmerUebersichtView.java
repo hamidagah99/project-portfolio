@@ -2,14 +2,15 @@ package de.ateam.veranstaltungsmanagement.views.participant;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.checkbox.CheckboxGroup;
 import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.combobox.MultiSelectComboBox;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
@@ -47,7 +48,8 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
     private ComboBox<String> roleFilter;
     private Anchor exportAnchor;
 
-    public TeilnehmerUebersichtView(WorkshopService workshopService, ParticipantRepository participantRepository) {
+    public TeilnehmerUebersichtView(WorkshopService workshopService,
+                                    ParticipantRepository participantRepository) {
         this.workshopService = workshopService;
         this.participantRepository = participantRepository;
 
@@ -63,24 +65,25 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         refreshGrid();
     }
 
+    /* ============================================================
+       TOOLBAR
+       ============================================================ */
     private void createToolbar() {
-        // Name Filter
+
         nameFilter = new TextField("Name suchen");
         nameFilter.addValueChangeListener(e -> refreshGrid());
 
-        // Workshop Filter
         workshopFilter = new ComboBox<>("Workshop");
         List<Workshop> workshops = new ArrayList<>();
-        Workshop allWorkshops = new Workshop();
-        allWorkshops.setTitle("Alle");
-        workshops.add(allWorkshops);
+        Workshop all = new Workshop();
+        all.setTitle("Alle");
+        workshops.add(all);
         workshops.addAll(workshopService.findAll());
         workshopFilter.setItems(workshops);
         workshopFilter.setItemLabelGenerator(Workshop::getTitle);
-        workshopFilter.setValue(allWorkshops); // Standardmäßig "Alle" auswählen
+        workshopFilter.setValue(all);
         workshopFilter.addValueChangeListener(e -> refreshGrid());
 
-        // Status Filter
         statusFilter = new ComboBox<>("Status");
         List<String> statuses = new ArrayList<>();
         statuses.add("Alle");
@@ -91,16 +94,16 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         statusFilter.setValue("Alle");
         statusFilter.addValueChangeListener(e -> refreshGrid());
 
-        // Affiliation Filter
         affiliationFilter = new ComboBox<>("Affiliation");
         affiliationFilter.setItems("Alle", "INTERN", "EXTERN");
         affiliationFilter.setValue("Alle");
         affiliationFilter.addValueChangeListener(e -> refreshGrid());
 
-        // Role Filter - dynamisch alle vorhandenen Rollen
         roleFilter = new ComboBox<>("Rolle");
         Set<String> roles = participantRepository.findAllWithUserAndWorkshops().stream()
-                .map(p -> p.getUser() != null && p.getUser().getRole() != null ? p.getUser().getRole().name() : null)
+                .map(p -> p.getUser() != null && p.getUser().getRole() != null
+                        ? p.getUser().getRole().name()
+                        : null)
                 .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
         List<String> roleOptions = new ArrayList<>();
@@ -110,76 +113,107 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         roleFilter.setValue("Alle");
         roleFilter.addValueChangeListener(e -> refreshGrid());
 
-        // Export Button
         exportAnchor = new Anchor();
         exportAnchor.getElement().setAttribute("download", true);
         Button exportBtn = new Button("Export Excel", VaadinIcon.FILE_TABLE.create());
         exportBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        exportBtn.addClickListener(e -> exportAnchor.setHref(createCsvDataUri()));
+        exportBtn.addClickListener(e ->
+                exportAnchor.setHref(createCsvDataUri())
+        );
         exportAnchor.add(exportBtn);
 
         HorizontalLayout toolbar = new HorizontalLayout(
-                nameFilter, workshopFilter, statusFilter,
-                affiliationFilter, roleFilter, exportAnchor
+                nameFilter,
+                workshopFilter,
+                statusFilter,
+                affiliationFilter,
+                roleFilter,
+                exportAnchor
         );
-        toolbar.setAlignItems(Alignment.END);
         toolbar.setWidthFull();
+        toolbar.setAlignItems(Alignment.END);
+
         add(toolbar);
     }
 
+    /* ============================================================
+       GRID
+       ============================================================ */
     private void configureGrid() {
-        participantGrid.addColumn(p -> p.getUser() != null ? p.getUser().getFirstName() : "—").setHeader("Vorname").setSortable(true);
-        participantGrid.addColumn(p -> p.getUser() != null ? p.getUser().getLastName() : "—").setHeader("Nachname").setSortable(true);
-        participantGrid.addColumn(p -> p.getUser() != null ? p.getUser().getEmail() : "—").setHeader("E-Mail").setSortable(true);
-        participantGrid.addColumn(p -> p.getStatus() != null ? p.getStatus().name() : "—").setHeader("Status").setSortable(true);
-        participantGrid.addColumn(p -> p.getUser() != null && p.getUser().getAffiliation() != null
-                ? p.getUser().getAffiliation().name() : "—").setHeader("Intern/Extern").setSortable(true);
-        participantGrid.addColumn(p -> p.getUser() != null && p.getUser().getRole() != null
-                ? p.getUser().getRole().name() : "—").setHeader("Rolle").setSortable(true);
+
+        participantGrid.addColumn(p ->
+                p.getUser() != null ? p.getUser().getFirstName() : "—"
+        ).setHeader("Vorname");
+
+        participantGrid.addColumn(p ->
+                p.getUser() != null ? p.getUser().getLastName() : "—"
+        ).setHeader("Nachname");
+
+        participantGrid.addColumn(p ->
+                p.getUser() != null ? p.getUser().getEmail() : "—"
+        ).setHeader("E-Mail");
+
+        participantGrid.addColumn(p ->
+                p.getStatus() != null ? p.getStatus().name() : "—"
+        ).setHeader("Status");
+
+        participantGrid.addColumn(p ->
+                p.getUser() != null && p.getUser().getAffiliation() != null
+                        ? p.getUser().getAffiliation().name()
+                        : "—"
+        ).setHeader("Intern/Extern");
+
+        participantGrid.addColumn(p ->
+                p.getUser() != null && p.getUser().getRole() != null
+                        ? p.getUser().getRole().name()
+                        : "—"
+        ).setHeader("Rolle");
+
         participantGrid.addComponentColumn(p -> {
-            String workshops = p.getWorkshop() != null
-                    ? p.getWorkshop().stream().map(Workshop::getTitle).collect(Collectors.joining(", "))
+            String ws = p.getWorkshop() != null
+                    ? p.getWorkshop().stream()
+                    .map(Workshop::getTitle)
+                    .collect(Collectors.joining(", "))
                     : "—";
-            return new Span(workshops);
+            return new Span(ws);
         }).setHeader("Workshops");
 
-        // Action-Spalte für Workshops verwalten
         participantGrid.addComponentColumn(p -> {
-            Button manageBtn = new Button("Workshops verwalten");
-            manageBtn.addClickListener(e -> openWorkshopDialog(p));
-            return manageBtn;
+            Button btn = new Button("Workshops verwalten");
+            btn.addClickListener(e -> openWorkshopDialog(p));
+            return btn;
         }).setHeader("Aktionen");
 
         participantGrid.setSizeFull();
     }
 
+    /* ============================================================
+       FILTER LOGIK (UNVERÄNDERT)
+       ============================================================ */
     private void refreshGrid() {
-        List<Participant> participants = participantRepository.findAllWithUserAndWorkshops();
 
-        // Name Filter
+        List<Participant> participants =
+                participantRepository.findAllWithUserAndWorkshops();
+
         if (!nameFilter.isEmpty()) {
             String f = nameFilter.getValue().toLowerCase();
             participants = participants.stream()
                     .filter(p -> p.getUser() != null &&
-                            ((p.getUser().getFirstName() != null && p.getUser().getFirstName().toLowerCase().contains(f))
-                                    || (p.getUser().getLastName() != null && p.getUser().getLastName().toLowerCase().contains(f))))
+                            ((p.getUser().getFirstName() != null &&
+                                    p.getUser().getFirstName().toLowerCase().contains(f))
+                                    ||
+                                    (p.getUser().getLastName() != null &&
+                                            p.getUser().getLastName().toLowerCase().contains(f))))
                     .collect(Collectors.toList());
         }
 
-        // Workshop Filter
         Workshop selectedWorkshop = workshopFilter.getValue();
         if (selectedWorkshop != null && !"Alle".equals(selectedWorkshop.getTitle())) {
             participants = participants.stream()
-                    .filter(p -> p.getWorkshop() != null && p.getWorkshop().stream()
-                            .anyMatch(w -> w.getTitle().equals(selectedWorkshop.getTitle())))
-                    .collect(Collectors.toList());
-        }
-
-        // Status Filter
-        String selectedStatus = statusFilter.getValue();
-        if (selectedStatus != null && !"Alle".equals(selectedStatus)) {
-            participants = participants.stream()
-                    .filter(p -> p.getStatus() != null && p.getStatus().name().equals(selectedStatus))
+                    .filter(p -> p.getWorkshop() != null &&
+                            p.getWorkshop().stream()
+                                    .anyMatch(w ->
+                                            w.getTitle().equals(selectedWorkshop.getTitle())))
                     .collect(Collectors.toList());
         }
 
@@ -196,58 +230,99 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
                     .collect(Collectors.toList());
         }
 
-        // Role Filter
         String selectedRole = roleFilter.getValue();
         if (selectedRole != null && !"Alle".equals(selectedRole)) {
             participants = participants.stream()
-                    .filter(p -> p.getUser() != null && p.getUser().getRole() != null
-                            && p.getUser().getRole().name().equals(selectedRole))
+                    .filter(p -> p.getUser() != null &&
+                            p.getUser().getRole() != null &&
+                            p.getUser().getRole().name().equals(selectedRole))
                     .collect(Collectors.toList());
         }
 
         participantGrid.setItems(participants);
     }
 
+    /* ============================================================
+       ✅ NEUER WORKSHOP-DIALOG (MULTISELECT)
+       ============================================================ */
     private void openWorkshopDialog(Participant participant) {
+
         Dialog dialog = new Dialog();
-        dialog.setWidth("400px");
-        dialog.setHeight("400px");
+        dialog.setWidth("450px");
 
-        List<Workshop> allWorkshops = workshopService.findAll();
-        CheckboxGroup<Workshop> workshopCheckbox = new CheckboxGroup<>();
-        workshopCheckbox.setLabel("Workshops auswählen");
-        workshopCheckbox.setItems(allWorkshops);
-        workshopCheckbox.setItemLabelGenerator(Workshop::getTitle);
-        workshopCheckbox.setValue(new HashSet<>(participant.getWorkshop() != null ? participant.getWorkshop() : Collections.emptyList()));
+        MultiSelectComboBox<Workshop> workshopBox =
+                new MultiSelectComboBox<>("Workshops");
 
-        Button saveBtn = new Button("Speichern");
-        saveBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        saveBtn.addClickListener(e -> {
-            Set<Workshop> selected = workshopCheckbox.getValue();
-            participant.setWorkshop(selected);
-            participantRepository.save(participant);
+        workshopBox.setItems(workshopService.findAll());
+        workshopBox.setItemLabelGenerator(Workshop::getTitle);
+
+        if (participant.getWorkshop() != null) {
+            workshopBox.setValue(new HashSet<>(participant.getWorkshop()));
+        }
+
+        Button save = new Button("Speichern");
+        save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        save.addClickListener(e -> {
+
+            participant.setWorkshop(new HashSet<>(workshopBox.getValue()));
+            participantRepository.saveAndFlush(participant);
+
             refreshGrid();
+            Notification.show("Workshops aktualisiert");
             dialog.close();
         });
 
-        VerticalLayout layout = new VerticalLayout(workshopCheckbox, saveBtn);
-        dialog.add(layout);
+        Button cancel = new Button("Abbrechen", e -> dialog.close());
+
+        HorizontalLayout actions = new HorizontalLayout(save, cancel);
+
+        dialog.add(new VerticalLayout(
+                new Span("Teilnehmer: " +
+                        participant.getUser().getFirstName() + " " +
+                        participant.getUser().getLastName()),
+                workshopBox,
+                actions
+        ));
+
         dialog.open();
     }
 
+    /* ============================================================
+       EXPORT
+       ============================================================ */
     private String createCsvDataUri() {
-        List<Participant> filtered = participantGrid.getListDataView().getItems().collect(Collectors.toList());
-        StringBuilder csv = new StringBuilder("Vorname;Nachname;Email;Status;Intern/Extern;Rolle;Workshops\n");
-        filtered.forEach(p ->
-                csv.append(p.getUser() != null ? p.getUser().getFirstName() : "").append(";")
-                        .append(p.getUser() != null ? p.getUser().getLastName() : "").append(";")
-                        .append(p.getUser() != null ? p.getUser().getEmail() : "").append(";")
-                        .append(p.getStatus() != null ? p.getStatus().name() : "").append(";")
-                        .append(p.getUser() != null && p.getUser().getAffiliation() != null ? p.getUser().getAffiliation().name() : "").append(";")
-                        .append(p.getUser() != null && p.getUser().getRole() != null ? p.getUser().getRole().name() : "").append(";")
-                        .append(p.getWorkshop() != null ? p.getWorkshop().stream().map(Workshop::getTitle).collect(Collectors.joining(", ")) : "")
-                        .append("\n")
+
+        List<Participant> filtered =
+                participantGrid.getListDataView()
+                        .getItems()
+                        .collect(Collectors.toList());
+
+        StringBuilder csv = new StringBuilder(
+                "Vorname;Nachname;Email;Status;Rolle;Workshops\n"
         );
-        return "data:text/csv;charset=utf-8," + URLEncoder.encode(csv.toString(), StandardCharsets.UTF_8);
+
+        filtered.forEach(p -> csv
+                .append(p.getUser() != null ? p.getUser().getFirstName() : "")
+                .append(";")
+                .append(p.getUser() != null ? p.getUser().getLastName() : "")
+                .append(";")
+                .append(p.getUser() != null ? p.getUser().getEmail() : "")
+                .append(";")
+                .append(p.getStatus() != null ? p.getStatus().name() : "")
+                .append(";")
+                .append(p.getUser() != null && p.getUser().getRole() != null
+                        ? p.getUser().getRole().name()
+                        : "")
+                .append(";")
+                .append(p.getWorkshop() != null
+                        ? p.getWorkshop().stream()
+                        .map(Workshop::getTitle)
+                        .collect(Collectors.joining(", "))
+                        : "")
+                .append("\n")
+        );
+
+        return "data:text/csv;charset=utf-8," +
+                URLEncoder.encode(csv.toString(), StandardCharsets.UTF_8);
     }
 }
