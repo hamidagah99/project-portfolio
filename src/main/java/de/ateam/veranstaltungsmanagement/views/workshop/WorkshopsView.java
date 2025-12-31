@@ -10,13 +10,9 @@ import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.tabs.TabSheet;
-import com.vaadin.flow.router.Menu;
-import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
-import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -24,9 +20,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Menu(order = 1, icon = "vaadin:workplace", title = "Workshops")
-@Route(value = "workshops", layout = MainLayout.class)
-@PageTitle("Workshops")
 public class WorkshopsView extends VerticalLayout {
 
     public WorkshopsView(WorkshopRepository workshopRepository) {

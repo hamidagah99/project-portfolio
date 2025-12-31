@@ -1,0 +1,57 @@
+package de.ateam.veranstaltungsmanagement.views.base;
+
+import com.vaadin.flow.component.avatar.Avatar;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import de.ateam.veranstaltungsmanagement.data.entity.User;
+
+public class UserProfileCard extends HorizontalLayout {
+
+    public Button logoutButton;
+
+    public UserProfileCard(User user, boolean logout) {
+
+        // Profile image (left)
+        Avatar avatar = new Avatar(user.getFirstName() + " " + user.getLastName());
+        avatar.getElement().setAttribute("tabindex", "-1");
+        avatar.setWidth("48px");
+        avatar.setHeight("48px");
+
+        // Username (top right)
+        Span usernameSpan = new Span(user.getFirstName() + " " + user.getLastName());
+        usernameSpan.getStyle()
+                .set("font-weight", "600")
+                .set("font-size", "14px");
+
+        // Email (bottom right)
+        Span emailSpan = new Span(user.getEmail());
+        emailSpan.getStyle()
+                .set("font-size", "12px")
+                .set("color", "#666");
+
+        // Right side layout
+        VerticalLayout textLayout = new VerticalLayout(usernameSpan, emailSpan);
+        textLayout.setPadding(false);
+        textLayout.setSpacing(false);
+
+        // Logout button
+        logoutButton = new Button(VaadinIcon.SIGN_OUT.create());
+        logoutButton.addThemeVariants(ButtonVariant.LUMO_ERROR);
+
+        // Main layout
+        setAlignItems(Alignment.CENTER);
+        setSpacing(true);
+        add(avatar, textLayout);
+        if (logout) add(logoutButton);
+
+        // Gray highlight background
+        getStyle()
+                .set("background", "#f2f2f2")
+                .set("border-radius", "8px")
+                .set("padding", "8px 12px");
+    }
+}
