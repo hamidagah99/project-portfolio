@@ -19,8 +19,6 @@ import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.Layout;
 import com.vaadin.flow.server.VaadinSession;
-import com.vaadin.flow.server.menu.MenuConfiguration;
-import com.vaadin.flow.server.menu.MenuEntry;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 import de.ateam.veranstaltungsmanagement.views.auth.LoginView;
@@ -36,11 +34,15 @@ public final class MainLayout extends AppLayout {
 
     private final AuthService authService;
 
+    private final Scroller scroller = new Scroller();
+
     private final VerticalLayout footerLayout = new VerticalLayout();
 
     MainLayout(AuthService authService) {
         this.authService = authService;
-        addToDrawer(new Scroller(createSideNav()));
+
+        scroller.setContent(createSideNav());
+        addToDrawer(scroller);
         addToNavbar(false, createHeader());
         footerLayout.add(createFooter());
         footerLayout.setPadding(false);
@@ -96,19 +98,21 @@ public final class MainLayout extends AppLayout {
     private SideNav createSideNav() {
         var nav = new SideNav();
         nav.addClassNames(Margin.MEDIUM);
-        MenuConfiguration.getMenuEntries().forEach(entry -> nav.addItem(createSideNavItem(entry)));
+        User user = VaadinSession.getCurrent().getAttribute(User.class);
+        if(user != null) {
+            authService.getAuthorizedRoutes(user).forEach(r -> {
+                if (r.visible())
+                    nav.addItem(new SideNavItem(r.name(), r.path(), new Icon(r.icon())));
+            });
+        }
         return nav;
     }
 
-    private SideNavItem createSideNavItem(MenuEntry menuEntry) {
-        if (menuEntry.icon() != null) {
-            return new SideNavItem(menuEntry.title(), menuEntry.path(), new Icon(menuEntry.icon()));
-        } else {
-            return new SideNavItem(menuEntry.title(), menuEntry.path());
-        }
+    public void updateNavbar() {
+        scroller.setContent(createSideNav());
     }
 
-    public Footer createFooter() {
+    private Footer createFooter() {
         VerticalLayout layout = new VerticalLayout();
         layout.setPadding(false);
         layout.setClassName(AlignItems.STRETCH);

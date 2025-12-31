@@ -2,6 +2,7 @@ package de.ateam.veranstaltungsmanagement.data.service;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.router.RouteConfiguration;
 import com.vaadin.flow.server.VaadinSession;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
@@ -23,7 +24,7 @@ import java.util.List;
 @Service
 public class AuthService {
 
-    public record AuthorizedRoute(String path, String name, Class<? extends Component> view) {}
+    public record AuthorizedRoute(String path, String name, Class<? extends Component> view, boolean visible, VaadinIcon icon) {}
 
     public static class AuthException extends Exception {
         public AuthException(String message) {
@@ -45,8 +46,10 @@ public class AuthService {
                     .filter(c -> c instanceof MainLayout)
                     .findFirst()
                     .orElse(null);
-            if (mainLayout != null)
+            if (mainLayout != null) {
                 mainLayout.updateFooter();
+                mainLayout.updateNavbar();
+            }
             createRoutes(user);
         } else {
             throw new AuthException("Invalid email or password");
@@ -78,15 +81,15 @@ public class AuthService {
     public List<AuthorizedRoute> getAuthorizedRoutes(User user) {
         ArrayList<AuthorizedRoute> routes = new ArrayList<>();
 
+        routes.add(new AuthorizedRoute("dashboard", "Dashboard", DashboardView.class, true, VaadinIcon.DASHBOARD));
+        routes.add(new AuthorizedRoute("workshops", "Workshop", WorkshopsView.class, true, VaadinIcon.WORKPLACE));
+        routes.add(new AuthorizedRoute("workshops", "Workshop Details", WorkshopsDetailView.class, false, null));
         if(user.isAdmin()) {
-            routes.add(new AuthorizedRoute("workshop-types", "Workshop Types Übersicht", WorkshopTypeManagementView.class));
-            routes.add(new AuthorizedRoute("workshop", "Workshops Übersicht", WorkshopManagementView.class));
-            routes.add(new AuthorizedRoute("workshop-calender", "Workshop Kalender Übersicht", WorkshopCalenderView.class));
-            routes.add(new AuthorizedRoute("certificate", "Zertifikats Übersicht", CertificateManagementView.class));
+            routes.add(new AuthorizedRoute("workshop", "Workshop Management", WorkshopManagementView.class, true, VaadinIcon.COG));
+            routes.add(new AuthorizedRoute("workshop-types", "Workshop Typen Management", WorkshopTypeManagementView.class, true, VaadinIcon.COGS));
+            routes.add(new AuthorizedRoute("certificate", "Zertifikat Management", CertificateManagementView.class, true, VaadinIcon.SCALE_UNBALANCE));
+            routes.add(new AuthorizedRoute("workshop-calender", "Workshop Kalender", WorkshopCalenderView.class, true, VaadinIcon.CALENDAR_O));
         }
-        routes.add(new AuthorizedRoute("dashboard", "Dashboard", DashboardView.class));
-        routes.add(new AuthorizedRoute("workshops", "Workshop Übersicht", WorkshopsView.class));
-        routes.add(new AuthorizedRoute("workshops", "Workshop Details", WorkshopsDetailView.class));
 
         return routes;
     }
