@@ -2,7 +2,6 @@ package de.ateam.veranstaltungsmanagement.data.entity;
 
 import com.github.f4b6a3.uuid.UuidCreator;
 import de.ateam.veranstaltungsmanagement.data.enums.Affiliation;
-import de.ateam.veranstaltungsmanagement.data.enums.Role;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -31,7 +30,7 @@ public class User {
 
     private String argon2hash;
 
-    private Role role;
+    private boolean admin;
 
     @OneToOne(mappedBy = "user")
     private Participant participant;
@@ -86,8 +85,8 @@ public class User {
         this.firstName = firstName;
     }
 
-    public Role getRole() {
-        return this.role;
+    public boolean isAdmin() {
+        return this.admin;
     }
 
     public Affiliation getAffiliation() {
@@ -130,8 +129,8 @@ public class User {
         this.argon2hash = argon2hash;
     }
 
-    public void setRole(Role role) {
-        this.role = role;
+    public void setAdmin(boolean role) {
+        this.admin = role;
     }
 
     public UUID getUuid() {

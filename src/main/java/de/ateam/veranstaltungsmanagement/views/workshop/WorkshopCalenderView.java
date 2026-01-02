@@ -11,15 +11,10 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
-import com.vaadin.flow.router.Menu;
-import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.StreamResource;
 import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
-import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
-import jakarta.annotation.security.PermitAll;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
@@ -31,10 +26,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
-@PermitAll
-@Menu(order = 2, icon = "vaadin:calendar-o", title = "Kalender")
-@Route(value = "calendar", layout = MainLayout.class)
-@PageTitle("Workshop Kalender")
 public class WorkshopCalenderView extends VerticalLayout {
 
     private final WorkshopRepository workshopRepository;

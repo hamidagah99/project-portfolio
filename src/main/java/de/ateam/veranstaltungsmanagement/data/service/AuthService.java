@@ -1,12 +1,20 @@
 package de.ateam.veranstaltungsmanagement.data.service;
 
 import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.router.RouteConfiguration;
-import de.ateam.veranstaltungsmanagement.data.enums.Role;
+import com.vaadin.flow.server.VaadinSession;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
+import de.ateam.veranstaltungsmanagement.views.certificate.CertificateManagementView;
 import de.ateam.veranstaltungsmanagement.views.landing.DashboardView;
+import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopCalenderView;
+import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopManagementView;
+import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopsDetailView;
+import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopsView;
+import de.ateam.veranstaltungsmanagement.views.workshopType.WorkshopTypeManagementView;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +24,7 @@ import java.util.List;
 @Service
 public class AuthService {
 
-    public record AuthorizedRoute(String path, String name, Class<? extends Component> view) {}
+    public record AuthorizedRoute(String path, String name, Class<? extends Component> view, boolean visible, VaadinIcon icon) {}
 
     public static class AuthException extends Exception {
         public AuthException(String message) {
@@ -33,20 +41,30 @@ public class AuthService {
     public void authenticate(String email, String password) throws AuthException {
         User user = userRepository.getUserByEmail(email);
         if (user != null && user.checkPassword(password)) {
-            createRoutes(user.getRole());
+            VaadinSession.getCurrent().setAttribute(User.class, user);
+            MainLayout mainLayout = (MainLayout) UI.getCurrent().getChildren()
+                    .filter(c -> c instanceof MainLayout)
+                    .findFirst()
+                    .orElse(null);
+            if (mainLayout != null) {
+                mainLayout.updateFooter();
+                mainLayout.updateNavbar();
+            }
+            createRoutes(user);
         } else {
             throw new AuthException("Invalid email or password");
         }
     }
 
+    public void logout() {
+        VaadinSession.getCurrent().getSession().invalidate();
+        VaadinSession.getCurrent().close();
+    }
+
     public void register(User user) {
         Argon2PasswordEncoder arg2SpringSecurity = new Argon2PasswordEncoder(16, 32, 1, 60000, 10);
         user.setArgon2hash(arg2SpringSecurity.encode(user.getArgon2hash()));
-        if (getUserRepositoryCount() == 0) {
-            user.setRole(Role.ADMIN);
-        } else {
-            user.setRole(Role.PARTICIPANT);
-        }
+        user.setAdmin(getUserRepositoryCount() == 0);
         userRepository.save(user);
     }
 
@@ -56,17 +74,21 @@ public class AuthService {
         userRepository.save(user);
     }
 
-    private void createRoutes(Role role) {
-        getAuthorizedRoutes(role)
+    private void createRoutes(User user) {
+        getAuthorizedRoutes(user)
                 .forEach(route -> RouteConfiguration.forSessionScope().setRoute(route.path, route.view, MainLayout.class));    }
 
-    public List<AuthorizedRoute> getAuthorizedRoutes(Role role) {
+    public List<AuthorizedRoute> getAuthorizedRoutes(User user) {
         ArrayList<AuthorizedRoute> routes = new ArrayList<>();
 
-        if(role.equals(Role.PARTICIPANT)) {
-            routes.add(new AuthorizedRoute("dashboard", "Dashboard", DashboardView.class));
-        } else if (role.equals(Role.ADMIN)) {
-            routes.add(new AuthorizedRoute("dashboard", "Dashboard", DashboardView.class));
+        routes.add(new AuthorizedRoute("dashboard", "Dashboard", DashboardView.class, true, VaadinIcon.DASHBOARD));
+        routes.add(new AuthorizedRoute("workshops", "Workshop", WorkshopsView.class, true, VaadinIcon.WORKPLACE));
+        routes.add(new AuthorizedRoute("workshops", "Workshop Details", WorkshopsDetailView.class, false, null));
+        if(user.isAdmin()) {
+            routes.add(new AuthorizedRoute("workshop", "Workshop Management", WorkshopManagementView.class, true, VaadinIcon.COG));
+            routes.add(new AuthorizedRoute("workshop-types", "Workshop Typen Management", WorkshopTypeManagementView.class, true, VaadinIcon.COGS));
+            routes.add(new AuthorizedRoute("certificate", "Zertifikat Management", CertificateManagementView.class, true, VaadinIcon.SCALE_UNBALANCE));
+            routes.add(new AuthorizedRoute("workshop-calender", "Workshop Kalender", WorkshopCalenderView.class, true, VaadinIcon.CALENDAR_O));
         }
 
         return routes;
