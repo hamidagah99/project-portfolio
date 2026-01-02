@@ -204,11 +204,9 @@ public class WorkshopFormatDialog extends Dialog {
         learningGoal1.setWidthFull();
 
         learningGoal2 = new TextField("Lernziel 2");
-        learningGoal2.setRequired(true);
         learningGoal2.setWidthFull();
 
         learningGoal3 = new TextField("Lernziel 3");
-        learningGoal3.setRequired(true);
         learningGoal3.setWidthFull();
     }
 
@@ -285,11 +283,9 @@ public class WorkshopFormatDialog extends Dialog {
                 .bind(Workshop::getLearningGoal1, Workshop::setLearningGoal1);
 
         binder.forField(learningGoal2)
-                .asRequired("Lernziel 2 ist ein Pflichtfeld")
                 .bind(Workshop::getLearningGoal2, Workshop::setLearningGoal2);
 
         binder.forField(learningGoal3)
-                .asRequired("Lernziel 3 ist ein Pflichtfeld")
                 .bind(Workshop::getLearningGoal3, Workshop::setLearningGoal3);
 
     }
