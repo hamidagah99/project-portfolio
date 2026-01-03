@@ -1,23 +1,27 @@
 package de.ateam.veranstaltungsmanagement.views.auth;
 
+import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.server.VaadinSession;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.enums.Affiliation;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 import de.ateam.veranstaltungsmanagement.views.base.BaseView;
-
+import de.ateam.veranstaltungsmanagement.views.landing.DashboardView;
 
 @Menu(order = 10, icon = "vaadin:clipboard-user", title = "Register")
 @Route("auth/register")

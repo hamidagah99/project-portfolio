@@ -168,16 +168,5 @@ public class WorkshopsView extends BaseView {
         this.add(workshopTabs);
     }
 
-    private String getTranslation(String key) {
-        java.util.Locale locale = (java.util.Locale) com.vaadin.flow.server.VaadinSession.getCurrent().getAttribute("myLocale");
 
-        if (locale == null) locale = java.util.Locale.GERMAN;
-
-        try {
-            java.util.ResourceBundle bundle = java.util.ResourceBundle.getBundle("messages", locale);
-            return bundle.getString(key);
-        } catch (Exception e) {
-            return "!" + key + "!";
-        }
-    }
 }
