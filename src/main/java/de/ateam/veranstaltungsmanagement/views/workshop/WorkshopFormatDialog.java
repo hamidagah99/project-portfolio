@@ -31,8 +31,9 @@ import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
 import de.ateam.veranstaltungsmanagement.data.service.TrainerService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
+import de.ateam.veranstaltungsmanagement.views.base.Translatable;
 
-public class WorkshopFormatDialog extends Dialog {
+public class WorkshopFormatDialog extends Dialog implements Translatable {
 
     private final WorkshopService workshopService;
     private final WorkshopTypeService workshopTypeService;
@@ -93,7 +94,7 @@ public class WorkshopFormatDialog extends Dialog {
         layout.setPadding(false);
         layout.setSpacing(false);
 
-        H3 title = new H3("Workshop erstellen");
+        H3 title = new H3(getTranslation("workshop.dialog.title"));
         title.getStyle().set("margin", "0");
 
         VerticalLayout header = new VerticalLayout(title);
@@ -101,9 +102,9 @@ public class WorkshopFormatDialog extends Dialog {
         header.setSpacing(false);
 
         Tabs tabs = new Tabs(
-                new Tab("Grunddaten"),
-                new Tab("Details"),
-                new Tab("Lernziele")
+                new Tab(getTranslation("workshop.tab.basic")),
+                new Tab(getTranslation("workshop.tab.details")),
+                new Tab(getTranslation("workshop.tab.goals"))
         );
         tabs.setWidthFull();
 
@@ -135,85 +136,82 @@ public class WorkshopFormatDialog extends Dialog {
     }
 
     private void createFormFields() {
-        titleField = new TextField("Titel");
+        titleField = new TextField(getTranslation("workshop.field.title"));
         titleField.setRequired(true);
         titleField.setRequiredIndicatorVisible(true);
         titleField.setWidthFull();
 
-        descriptionField = new TextArea("Beschreibung");
+        descriptionField = new TextArea(getTranslation("workshop.field.description"));
         descriptionField.setRequired(true);
         descriptionField.setWidthFull();
         descriptionField.setHeight("150px");
 
-        formatField = new ComboBox<>("Format");
+        formatField = new ComboBox<>(getTranslation("workshop.field.format"));
         formatField.setItems(WorkshopFormat.values());
         formatField.setItemLabelGenerator(WorkshopFormat::getLabel);
         formatField.setRequired(true);
         formatField.setWidthFull();
 
-        typeField = new ComboBox<>("Typ");
+        typeField = new ComboBox<>(getTranslation("workshop.field.type"));
         typeField.setItems(workshopTypeService.findAll());
         typeField.setItemLabelGenerator(WorkshopType::getTitle);
         typeField.setRequired(true);
         typeField.setWidthFull();
 
-        categoryField = new TextField("Kategorie");
+        categoryField = new TextField(getTranslation("workshop.field.category"));
         categoryField.setRequired(true);
         categoryField.setWidthFull();
 
-        minParticipantsField = new IntegerField("Min. Teilnehmer");
+        minParticipantsField = new IntegerField(getTranslation("workshop.field.minParticipants"));
         minParticipantsField.setRequired(true);
         minParticipantsField.setMin(1);
         minParticipantsField.setValue(0);
         minParticipantsField.setStepButtonsVisible(true);
 
-        maxParticipantsField = new IntegerField("Max. Teilnehmer");
+        maxParticipantsField = new IntegerField(getTranslation("workshop.field.maxParticipants"));
         maxParticipantsField.setRequired(true);
         maxParticipantsField.setMin(1);
         maxParticipantsField.setValue(0);
         maxParticipantsField.setStepButtonsVisible(true);
 
-        workUnitsField = new IntegerField("Arbeitseinheiten (AE)");
+        workUnitsField = new IntegerField(getTranslation("workshop.field.workUnits"));
         workUnitsField.setRequired(true);
-        workUnitsField.setHelperText("1 AE = 45 Minuten");
+        workUnitsField.setHelperText(getTranslation("workshop.field.workUnits.helper"));
         workUnitsField.setMin(1);
         workUnitsField.setValue(0);
         workUnitsField.setStepButtonsVisible(true);
 
-        trainersField = new MultiSelectComboBox<>("Trainer");
+        trainersField = new MultiSelectComboBox<>(getTranslation("workshop.field.trainers"));
         trainersField.setItems(trainerService.findAll());
         trainersField.setItemLabelGenerator(u -> (u.getUser().getFirstName() != null ? u.getUser().getFirstName() : "") + " " + (u.getUser().getLastName() != null ? u.getUser().getLastName() : "") + " (" + u.getUser().getEmail() + ")");
         trainersField.setRequired(true);
         trainersField.setWidthFull();
 
-        registrationLinkField = new TextField("Anmeldelink");
+        registrationLinkField = new TextField(getTranslation("workshop.field.registrationLink"));
         registrationLinkField.setWidthFull();
 
-        zoomLinkField = new TextField("Zoomlink");
+        zoomLinkField = new TextField(getTranslation("workshop.field.zoomLink"));
         zoomLinkField.setWidthFull();
 
-        certificatesField = new MultiSelectComboBox<>("Zertifikate");
+        certificatesField = new MultiSelectComboBox<>(getTranslation("workshop.field.certificates"));
         certificatesField.setItems(certificateService.findAll());
         certificatesField.setItemLabelGenerator(Certificate::getTitle);
         certificatesField.setRequired(true);
         certificatesField.setWidthFull();
         certificatesField.setHeight("100px");
 
-        learningGoal1 = new TextField("Lernziel 1");
+        learningGoal1 = new TextField(getTranslation("workshop.field.learningGoal1"));
         learningGoal1.setRequired(true);
         learningGoal1.setWidthFull();
 
-        learningGoal2 = new TextField("Lernziel 2");
+        learningGoal2 = new TextField(getTranslation("workshop.field.learningGoal2"));
         learningGoal2.setRequired(true);
         learningGoal2.setWidthFull();
 
-        learningGoal3 = new TextField("Lernziel 3");
+        learningGoal3 = new TextField(getTranslation("workshop.field.learningGoal3"));
         learningGoal3.setRequired(true);
         learningGoal3.setWidthFull();
     }
-
-
-
 
     private void createTabs() {
         FormLayout basicForm = new FormLayout();
@@ -258,40 +256,39 @@ public class WorkshopFormatDialog extends Dialog {
     }
 
     private void createButtons() {
-        saveButton = new Button("Speichern");
+        saveButton = new Button(getTranslation("workshop.button.save"));
         saveButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         saveButton.addClickListener(e -> save());
 
-        cancelButton = new Button("Abbrechen");
+        cancelButton = new Button(getTranslation("workshop.button.cancel"));
         cancelButton.addClickListener(e -> close());
     }
 
     private void configureBinder() {
-        binder.forField(titleField).asRequired("Titel ist erforderlich").bind(Workshop::getTitle, Workshop::setTitle);
-        binder.forField(descriptionField).asRequired("Beschreibung ist erforderlich").bind(Workshop::getDescription, Workshop::setDescription);
-        binder.forField(formatField).asRequired("Format ist erforderlich").bind(Workshop::getFormat, Workshop::setFormat);
-        binder.forField(typeField).asRequired("Typ ist erforderlich").bind(Workshop::getWorkshopType, Workshop::setWorkshopType);
-        binder.forField(categoryField).asRequired("Kategorie ist erforderlich").bind(Workshop::getCategory, Workshop::setCategory);
-        binder.forField(minParticipantsField).asRequired("Minimale Teilnehmerzahl ist erforderlich").bind(Workshop::getMinParticipants, Workshop::setMinParticipants);
-        binder.forField(maxParticipantsField).asRequired("Maximale Teilnehmerzahl ist erforderlich").withValidator(integer -> integer >= minParticipantsField.getValue(), "Maximale Teilnehmerzahl muss größer gleich der minimalen Teilnehmerzahl sein").bind(Workshop::getMaxParticipants, Workshop::setMaxParticipants);
-        binder.forField(workUnitsField).asRequired("Arbeitseinheiten sind erforderlich").bind(Workshop::getWorkUnits, Workshop::setWorkUnits);
-        binder.forField(trainersField).asRequired("Trainer sind erforderlich").bind(Workshop::getTrainers, Workshop::setTrainers);
+        binder.forField(titleField).asRequired(getTranslation("workshop.error.title")).bind(Workshop::getTitle, Workshop::setTitle);
+        binder.forField(descriptionField).asRequired(getTranslation("workshop.error.description")).bind(Workshop::getDescription, Workshop::setDescription);
+        binder.forField(formatField).asRequired(getTranslation("workshop.error.format")).bind(Workshop::getFormat, Workshop::setFormat);
+        binder.forField(typeField).asRequired(getTranslation("workshop.error.type")).bind(Workshop::getWorkshopType, Workshop::setWorkshopType);
+        binder.forField(categoryField).asRequired(getTranslation("workshop.error.category")).bind(Workshop::getCategory, Workshop::setCategory);
+        binder.forField(minParticipantsField).asRequired(getTranslation("workshop.error.minParticipants")).bind(Workshop::getMinParticipants, Workshop::setMinParticipants);
+        binder.forField(maxParticipantsField).asRequired(getTranslation("workshop.error.maxParticipants")).withValidator(integer -> integer >= minParticipantsField.getValue(), getTranslation("workshop.error.participantsCheck")).bind(Workshop::getMaxParticipants, Workshop::setMaxParticipants);
+        binder.forField(workUnitsField).asRequired(getTranslation("workshop.error.workUnits")).bind(Workshop::getWorkUnits, Workshop::setWorkUnits);
+        binder.forField(trainersField).asRequired(getTranslation("workshop.error.trainers")).bind(Workshop::getTrainers, Workshop::setTrainers);
         binder.forField(registrationLinkField).bind(Workshop::getRegistrationLink, Workshop::setRegistrationLink);
         binder.forField(zoomLinkField).bind(Workshop::getZoomLink, Workshop::setZoomLink);
-        binder.forField(certificatesField).asRequired("Zertifikate sind erforderlich").bind(Workshop::getCertificates, Workshop::setCertificates);
+        binder.forField(certificatesField).asRequired(getTranslation("workshop.error.certificates")).bind(Workshop::getCertificates, Workshop::setCertificates);
 
         binder.forField(learningGoal1)
-                .asRequired("Lernziel 1 ist ein Pflichtfeld")
+                .asRequired(getTranslation("workshop.error.learningGoal1"))
                 .bind(Workshop::getLearningGoal1, Workshop::setLearningGoal1);
 
         binder.forField(learningGoal2)
-                .asRequired("Lernziel 2 ist ein Pflichtfeld")
+                .asRequired(getTranslation("workshop.error.learningGoal2"))
                 .bind(Workshop::getLearningGoal2, Workshop::setLearningGoal2);
 
         binder.forField(learningGoal3)
-                .asRequired("Lernziel 3 ist ein Pflichtfeld")
+                .asRequired(getTranslation("workshop.error.learningGoal3"))
                 .bind(Workshop::getLearningGoal3, Workshop::setLearningGoal3);
-
     }
 
     public void setWorkshop(Workshop workshop) {
@@ -307,11 +304,11 @@ public class WorkshopFormatDialog extends Dialog {
             fireEvent(new SaveEvent(this, workshop));
             close();
 
-            Notification.show("Workshop wurde gespeichert!", 3000, Notification.Position.MIDDLE)
+            Notification.show(getTranslation("workshop.notification.success"), 3000, Notification.Position.MIDDLE)
                     .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
 
         } catch (ValidationException e) {
-            Notification notification = new Notification("Bitte überprüfen Sie Ihre Eingaben", 3000);
+            Notification notification = new Notification(getTranslation("workshop.notification.error"), 3000);
             notification.addThemeVariants(NotificationVariant.LUMO_ERROR);
             notification.setPosition(Notification.Position.TOP_CENTER);
             notification.open();

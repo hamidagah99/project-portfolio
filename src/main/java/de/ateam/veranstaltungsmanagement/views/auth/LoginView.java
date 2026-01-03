@@ -20,15 +20,16 @@ import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.router.*;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 import de.ateam.veranstaltungsmanagement.data.service.PasswordResetService;
+import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 import de.ateam.veranstaltungsmanagement.views.landing.DashboardView;
 
 @Route(value = "auth/login")
 @PageTitle("Login")
-public class LoginView extends VerticalLayout implements BeforeEnterObserver {
-
+public class LoginView extends BaseView implements BeforeEnterObserver {
     private final AuthService authService;
 
     public LoginView(AuthService authService, PasswordResetService resetService) {
@@ -41,34 +42,34 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         this.setAlignItems(FlexComponent.Alignment.CENTER);
 
         Div box = new Div();
-        box.add(new H3("Login"));
+        box.setText(getTranslation("login.title"));
         box.getStyle().set("padding", "20px");
         box.getStyle().set("background", "#f0f0f0");
         box.getStyle().set("border-radius", "8px");
 
         this.add(box);
 
-        TextField email = new TextField("Email address");
+        TextField email = new TextField(getTranslation("login.field.email"));
         email.setRequired(true);
 
-        PasswordField password = new PasswordField("Password");
+        PasswordField password = new PasswordField(getTranslation("login.field.password"));
         password.setRequired(true);
 
-        Span error = new Span("Wrong username or password");
+        Span error = new Span(getTranslation("login.error.auth"));
         error.getStyle().set("color", "var(--lumo-error-text-color)");
         error.setVisible(false);
 
         Binder<User> binderLogin = new Binder<>(User.class);
 
         binderLogin.forField(email)
-                .withValidator(mail -> mail != null && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), "Invalid email address")
+                .withValidator(mail -> mail != null && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), getTranslation("login.error.email"))
                 .bind(User::getEmail, User::setEmail);
 
         binderLogin.forField(password)
-                .asRequired("Password is required")
+                .asRequired(getTranslation("login.error.passwordRequired"))
                 .bind(userObj -> "", (userObj, s) -> {});
 
-        Button submitButton = new Button("Login", event -> {
+        Button submitButton = new Button(getTranslation("login.button.submit"), event -> {
             if (binderLogin.validate().isOk()) {
                 try {
                     authService.authenticate(email.getValue(), password.getValue());
@@ -87,13 +88,13 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         Binder<User> binderReset = new Binder<>(User.class);
 
         binderReset.forField(email)
-                .withValidator(mail -> mail != null && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), "Invalid email address")
+                .withValidator(mail -> mail != null && mail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"), getTranslation("login.error.email"))
                 .bind(User::getEmail, User::setEmail);
 
-        Button forgotPasswordButton = new Button("Forgot password", event -> {
+        Button forgotPasswordButton = new Button(getTranslation("login.button.forgot"), event -> {
             if (binderReset.validate().isOk()) {
                 resetService.createPasswordResetToken(email.getValue());
-                Notification.show("If your email exists, a reset link has been sent.");
+                Notification.show(getTranslation("login.notification.reset"));
             }
         });
 
