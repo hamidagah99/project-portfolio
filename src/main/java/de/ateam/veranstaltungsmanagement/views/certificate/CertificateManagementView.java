@@ -3,7 +3,6 @@ package de.ateam.veranstaltungsmanagement.views.certificate;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
-import com.vaadin.flow.router.Menu;
 import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.CertificateManagerService;
@@ -20,14 +19,8 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
-import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.Route;
-
 import java.util.List;
 
-@Menu(order = 4, icon = "vaadin:scale-unbalance", title = "Zertifikatsverwaltung")
-@Route("certificate-management")
-@PageTitle("Zertifikats Verwaltung")
 public class CertificateManagementView extends VerticalLayout {
 
     private final CertificateService certificateService;
