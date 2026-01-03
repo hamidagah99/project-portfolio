@@ -82,18 +82,19 @@ public final class MainLayout extends AppLayout implements Translatable {
     }
 
     private SideNav createSideNav() {
-        var nav = new SideNav();
+        SideNav nav = new SideNav();
         nav.addClassNames(Margin.MEDIUM);
-        User user = VaadinSession.getCurrent().getAttribute(User.class);
-        if(user != null) {
-            authService.getAuthorizedRoutes(user).forEach(r -> {
-                if (r.visible())
-                    nav.addItem(new SideNavItem(r.name(), r.path(), new Icon(r.icon())));
-            });
-        }
+
+        com.vaadin.flow.server.menu.MenuConfiguration.getMenuEntries().forEach(entry -> {
+            if (entry.icon() != null) {
+                nav.addItem(new SideNavItem(entry.title(), entry.path(), new Icon(entry.icon())));
+            } else {
+                nav.addItem(new SideNavItem(entry.title(), entry.path()));
+            }
+        });
+
         return nav;
     }
-
     public void updateNavbar() {
         scroller.setContent(createSideNav());
     }
