@@ -1,5 +1,13 @@
 package de.ateam.veranstaltungsmanagement.views.certificate;
 
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
+import com.vaadin.flow.router.Menu;
+import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
+import de.ateam.veranstaltungsmanagement.data.entity.User;
+import de.ateam.veranstaltungsmanagement.data.service.CertificateManagerService;
+import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -117,8 +125,8 @@ public class CertificateManagementView extends BaseView {
                 .setSortable(true);
 
         grid.addComponentColumn(certificate -> {
-                    HorizontalLayout actions = new HorizontalLayout();
-                    actions.setSpacing(true);
+            HorizontalLayout actions = new HorizontalLayout();
+            actions.setSpacing(true);
 
                     Button editButton = new Button(new Icon(VaadinIcon.EDIT));
                     editButton.addThemeVariants(ButtonVariant.LUMO_WARNING, ButtonVariant.LUMO_SMALL);

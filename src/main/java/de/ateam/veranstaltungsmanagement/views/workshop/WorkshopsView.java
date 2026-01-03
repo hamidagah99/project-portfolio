@@ -35,7 +35,17 @@ public class WorkshopsView extends BaseView {
         this.setSpacing(true);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
-
+        Button langBtn = new Button("English / Deutsch");
+        langBtn.addClickListener(e -> {
+            java.util.Locale current = (java.util.Locale) com.vaadin.flow.server.VaadinSession.getCurrent().getAttribute("myLocale");
+            if (current == null || current.equals(java.util.Locale.GERMAN)) {
+                com.vaadin.flow.server.VaadinSession.getCurrent().setAttribute("myLocale", java.util.Locale.ENGLISH);
+            } else {
+                com.vaadin.flow.server.VaadinSession.getCurrent().setAttribute("myLocale", java.util.Locale.GERMAN);
+            }
+            e.getSource().getUI().ifPresent(ui -> ui.getPage().reload());
+        });
+        this.add(langBtn);
 
         this.add(new H2(getTranslation("view.header"))); // Translated Header
 
@@ -158,5 +168,16 @@ public class WorkshopsView extends BaseView {
         this.add(workshopTabs);
     }
 
+    private String getTranslation(String key) {
+        java.util.Locale locale = (java.util.Locale) com.vaadin.flow.server.VaadinSession.getCurrent().getAttribute("myLocale");
 
+        if (locale == null) locale = java.util.Locale.GERMAN;
+
+        try {
+            java.util.ResourceBundle bundle = java.util.ResourceBundle.getBundle("messages", locale);
+            return bundle.getString(key);
+        } catch (Exception e) {
+            return "!" + key + "!";
+        }
+    }
 }

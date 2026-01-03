@@ -117,6 +117,11 @@ public class RegisterView extends BaseView {
                 } catch (AuthService.AuthException ignored) {}
             }
         });
+        submitButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        submitButton.getElement().setAttribute("autofocus", "true");
+        submitButton.addClickShortcut(Key.ENTER);
+
+        Button switchToLogin = new Button("Login instead?", e -> UI.getCurrent().navigate(LoginView.class));
 
         FormLayout registerForm = new FormLayout();
 
@@ -139,11 +144,24 @@ public class RegisterView extends BaseView {
         registerForm.addFormRow(email, phone);
         registerForm.addFormRow(affiliation, company);
         registerForm.addFormRow(password, confirmPassword);
-        registerForm.setColspan(submitButton, 2);
-        registerForm.addFormRow(submitButton);
+
+        HorizontalLayout footer = new HorizontalLayout(switchToLogin, submitButton);
+        footer.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
+        footer.setWidthFull();
+        footer.getStyle().set("padding-top", "10px");
+
+        registerForm.setColspan(footer, 2);
+        registerForm.add(footer);
 
         registerForm.setAutoResponsive(true);
 
         box.add(registerForm);
+
+        if (VaadinSession.getCurrent().getAttribute(User.class) != null) {
+            LogoutConfirmDialog logoutConfirmDialog = new LogoutConfirmDialog(authService);
+            logoutConfirmDialog.confirmButton.addClickListener(e -> {logoutConfirmDialog.close(); authService.logout();});
+            logoutConfirmDialog.cancelButton.addClickListener(e -> {logoutConfirmDialog.close(); UI.getCurrent().navigate(DashboardView.class);});
+            logoutConfirmDialog.open();
+        }
     }
 }

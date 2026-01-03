@@ -1,8 +1,6 @@
 package de.ateam.veranstaltungsmanagement.views.base;
 
 import com.vaadin.flow.component.applayout.AppLayout;
-import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Footer;
 import com.vaadin.flow.component.html.Header;
@@ -94,38 +92,84 @@ public final class MainLayout extends AppLayout {
 
     private SideNav createSideNav() {
         var nav = new SideNav();
-        nav.addClassNames(Margin.Horizontal.MEDIUM);
-        MenuConfiguration.getMenuEntries().forEach(entry -> nav.addItem(createSideNavItem(entry)));
+        nav.addClassNames(Margin.MEDIUM);
+        User user = VaadinSession.getCurrent().getAttribute(User.class);
+        if(user != null) {
+            authService.getAuthorizedRoutes(user).forEach(r -> {
+                if (r.visible())
+                    nav.addItem(new SideNavItem(r.name(), r.path(), new Icon(r.icon())));
+            });
+        }
         return nav;
     }
 
-    private SideNavItem createSideNavItem(MenuEntry menuEntry) {
-        if (menuEntry.icon() != null) {
-            return new SideNavItem(menuEntry.title(), menuEntry.path(), new Icon(menuEntry.icon()));
-        } else {
-            return new SideNavItem(menuEntry.title(), menuEntry.path());
-        }
+    public void updateNavbar() {
+        scroller.setContent(createSideNav());
     }
 
-    public Footer createFooter() {
-        var footerText = new Paragraph("© 2025 A-Team");
+    private Footer createFooter() {
+        VerticalLayout layout = new VerticalLayout();
+        layout.setPadding(false);
+        layout.setClassName(AlignItems.STRETCH);
+        layout.getStyle().set("gap", "0");
+
+        if (VaadinSession.getCurrent().getAttribute(User.class) != null) {
+            UserProfileCard user = new UserProfileCard(VaadinSession.getCurrent().getAttribute(User.class), true);
+            user.logoutButton.addClickListener(event -> {
+                LogoutConfirmDialog logoutConfirmDialog = new LogoutConfirmDialog(authService);
+                logoutConfirmDialog.confirmButton.addClickListener(e -> {logoutConfirmDialog.close(); authService.logout(); UI.getCurrent().navigate("");});
+                logoutConfirmDialog.cancelButton.addClickListener(e -> logoutConfirmDialog.close());
+                logoutConfirmDialog.open();
+            });
+
+            user.addClassNames(Margin.MEDIUM);
+
+            layout.add(user);
+        } else {
+            HorizontalLayout horizontal = new HorizontalLayout();
+            Button loginButton = new Button("Anmelden", e -> UI.getCurrent().navigate(LoginView.class));
+            loginButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+            horizontal.add(loginButton, new Button("Registrieren", e -> UI.getCurrent().navigate(RegisterView.class)));
+            horizontal.setAlignItems(FlexComponent.Alignment.CENTER);
+            horizontal.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
+            horizontal.addClassNames(Margin.MEDIUM);
+            layout.add(horizontal);
+        }
+
+        Paragraph footerText = new Paragraph("© " + LocalDate.now().getYear() + " A-Team");
         footerText.addClassNames(FontSize.SMALL, "text-white"); // Use high contrast for text
 
-        var footer = new Footer(footerText);
-
         // Apply Unigrün background and standard padding
-        footer.addClassNames(
+        footerText.addClassNames(
                 "unigruen-bg",
                 Display.FLEX,
                 JustifyContent.CENTER,
                 AlignItems.CENTER,
                 Padding.Vertical.MEDIUM,
-                Padding.Horizontal.LARGE
+                Padding.Horizontal.LARGE,
+                Margin.NONE
+        );
+
+        layout.add(footerText);
+
+        Footer footer = new Footer(layout);
+
+        footer.addClassNames(
+                Display.FLEX,
+                JustifyContent.CENTER,
+                AlignItems.CENTER,
+                Margin.NONE,
+                Padding.NONE
         );
 
         // Set a slight margin on top to separate it visually from content if needed
         footer.addClassNames(Margin.Top.XLARGE);
 
         return footer;
+    }
+
+    public void updateFooter() {
+        footerLayout.removeAll();
+        footerLayout.add(createFooter());
     }
 }
