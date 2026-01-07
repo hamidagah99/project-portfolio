@@ -1,33 +1,40 @@
 package de.ateam.veranstaltungsmanagement.views.workshop;
 
-import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
-import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.NotificationVariant;
-import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
-import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
-import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
-import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
-import de.ateam.veranstaltungsmanagement.data.service.TrainerService;
-import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.router.Menu;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.Route;
+import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
+import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
+import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
+import de.ateam.veranstaltungsmanagement.data.service.TrainerService;
+import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
+import de.ateam.veranstaltungsmanagement.views.base.BaseView;
+import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 
 import java.util.stream.Collectors;
 
-public class WorkshopManagementView extends VerticalLayout {
+@Menu(order = 5, icon = "vaadin:cog", title = "Workshop Verwaltung")
+@Route(value = "workshop-management", layout = MainLayout.class)
+@PageTitle("Workshop Verwaltung")
+public class WorkshopManagementView extends BaseView {
 
     private final WorkshopService workshopService;
     private final WorkshopTypeService workshopTypeService;
@@ -57,7 +64,7 @@ public class WorkshopManagementView extends VerticalLayout {
     }
 
     private Component createHeader() {
-        H2 title = new H2("Workshop Verwaltung");
+        H2 title = new H2(getTranslation("verwalten"));
         title.getStyle().set("margin", "0").set("color", "var(--lumo-primary-text-color)");
 
         HorizontalLayout header = new HorizontalLayout(title);
@@ -74,14 +81,14 @@ public class WorkshopManagementView extends VerticalLayout {
     private Component createToolbar() {
         // Suchfeld
         searchField = new TextField();
-        searchField.setPlaceholder("Workshop suchen...");
+        searchField.setPlaceholder(getTranslation("srchws"));
         searchField.setPrefixComponent(new Icon(VaadinIcon.SEARCH));
         searchField.setValueChangeMode(ValueChangeMode.LAZY);
         searchField.addValueChangeListener(e -> updateGrid());
         searchField.setWidth("350px");
 
         // Neuer Workshop Button
-        Button newButton = new Button("Neuer Workshop", new Icon(VaadinIcon.PLUS));
+        Button newButton = new Button(getTranslation("newws"), new Icon(VaadinIcon.PLUS));
         newButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         newButton.addClickListener(e -> openFormDialog(new Workshop()));
 
@@ -114,23 +121,23 @@ public class WorkshopManagementView extends VerticalLayout {
                 .setSortable(true);
 
         grid.addColumn(Workshop::getDescription)
-                .setHeader("Beschreibung")
+                .setHeader(getTranslation("disc"))
                 .setSortable(true);
 
         grid.addColumn(workshop -> workshop.getWorkshopType().getTitle())
-                .setHeader("Workshop Typ")
+                .setHeader(getTranslation("wstyp"))
                 .setSortable(true);
 
         grid.addColumn(Workshop::getMinParticipants)
-                .setHeader("Minimale Teilnehmer")
+                .setHeader(getTranslation("minpart"))
                 .setSortable(true);
 
         grid.addColumn(Workshop::getMaxParticipants)
-                .setHeader("Maximale Teilnehmer")
+                .setHeader(getTranslation("maxpart"))
                 .setSortable(true);
 
         grid.addColumn(Workshop::getWorkUnits)
-                .setHeader("Arbeitseinheiten")
+                .setHeader(getTranslation("ae"))
                 .setSortable(true);
 
         grid.addColumn(workshop -> {
@@ -144,7 +151,7 @@ public class WorkshopManagementView extends VerticalLayout {
             Workshop workshopWithCertificates = workshopService.getWorkshopWithCertificates(workshop.getUuid());
             return workshopWithCertificates.getCertificates().stream().map(Certificate::getTitle).collect(Collectors.joining(", "));
         })
-                .setHeader("Zertifikate")
+                .setHeader(getTranslation("cert"))
                 .setSortable(true);
 
         // Implementierung für /F11/ und /F12/
@@ -155,7 +162,7 @@ public class WorkshopManagementView extends VerticalLayout {
             // Button fürs Veröffentlichen /F11/
             Button publishBtn = new Button(new Icon(VaadinIcon.CHECK));
             publishBtn.addThemeVariants(ButtonVariant.LUMO_SUCCESS, ButtonVariant.LUMO_SMALL);
-            publishBtn.setTooltipText("Veröffentlichen");
+            publishBtn.setTooltipText(getTranslation("publish"));
             WorkshopStatus status = workshop.getStatus();
             if (status == null) workshop.setStatus(WorkshopStatus.DRAFT);
             publishBtn.setEnabled(workshop.getStatus() == WorkshopStatus.DRAFT || workshop.getStatus() == WorkshopStatus.ARCHIVED || workshop.getStatus() == WorkshopStatus.CANCELLED);
@@ -164,31 +171,31 @@ public class WorkshopManagementView extends VerticalLayout {
             // Button fürs Zurücknehmen /F12/
             Button cancelBtn = new Button(new Icon(VaadinIcon.CLOSE));
             cancelBtn.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_SMALL);
-            cancelBtn.setTooltipText("Zurücknehmen");
+            cancelBtn.setTooltipText(getTranslation("wdraw"));
             cancelBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PUBLISHED);
             cancelBtn.addClickListener(e -> cancelWorkshop(workshop));
 
             // Button für Duplizieren /F13/
             Button duplicateBtn = new Button(new Icon(VaadinIcon.COPY));
             duplicateBtn.addThemeVariants(ButtonVariant.LUMO_SUCCESS, ButtonVariant.LUMO_SMALL);
-            duplicateBtn.setTooltipText("Duplizieren");
+            duplicateBtn.setTooltipText(getTranslation("dup"));
             duplicateBtn.addClickListener(e -> duplicateWorkshop(workshop));
 
             Button editButton = new Button(new Icon(VaadinIcon.EDIT));
             editButton.addThemeVariants(ButtonVariant.LUMO_WARNING, ButtonVariant.LUMO_SMALL);
-            editButton.setTooltipText("Bearbeiten");
+            editButton.setTooltipText(getTranslation("edit"));
             editButton.addClickListener(e -> editWorkshop(workshop));
 
             Button deleteButton = new Button(new Icon(VaadinIcon.TRASH));
             deleteButton.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_SMALL);
-            deleteButton.setTooltipText("Löschen");
+            deleteButton.setTooltipText(getTranslation("del"));
             deleteButton.addClickListener(e -> deleteWorkshop(workshop));
 
             actions.add(publishBtn, cancelBtn, duplicateBtn, editButton, deleteButton);
             return actions;
 
         })
-                .setHeader("Aktionen")
+                .setHeader(getTranslation("header.action"))
                 .setFlexGrow(0)
                 .setAutoWidth(true);
 
@@ -224,19 +231,19 @@ public class WorkshopManagementView extends VerticalLayout {
     // /F11/ Workshop veröffentlichen
     private void publishWorkshop(Workshop workshop) {
         ConfirmDialog dialog = new ConfirmDialog();
-        dialog.setHeader("Workshop veröffentlichen");
-        dialog.setText("Möchten Sie den Workshop \"" + workshop.getTitle() + "\" wirklich veröffentlichen?");
+        dialog.setHeader(getTranslation("msg.publish"));
+        dialog.setText( workshop.getTitle() +getTranslation( "msg.pall"));
         dialog.setCancelable(true);
-        dialog.setCancelText("Abbrechen");
-        dialog.setConfirmText("Veröffentlichen");
+        dialog.setCancelText(getTranslation("cancel"));
+        dialog.setConfirmText(getTranslation("publish"));
         dialog.addConfirmListener(e -> {
             boolean success = workshopService.publishWorkshop(workshop.getUuid());
             if (success) {
-                Notification.show("Workshop wurde veröffentlicht!", 3000, Notification.Position.MIDDLE)
+                Notification.show(getTranslation("wspub"), 3000, Notification.Position.MIDDLE)
                         .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
                 updateGrid();
             } else {
-                Notification.show("Fehler beim Veröffentlichen!", 3000, Notification.Position.MIDDLE)
+                Notification.show(getTranslation("epub"), 3000, Notification.Position.MIDDLE)
                         .addThemeVariants(NotificationVariant.LUMO_ERROR);
             }
         });
@@ -247,18 +254,18 @@ public class WorkshopManagementView extends VerticalLayout {
     private void cancelWorkshop(Workshop workshop) {
         ConfirmDialog dialog = new ConfirmDialog();
         dialog.setHeader("Workshop zurücknehmen");
-        dialog.setText("Möchten Sie den Workshop \"" + workshop.getTitle() + "\" wirklich zurücknehmen?");
+        dialog.setText(workshop.getTitle() +getTranslation( "frage.withdraw"));
         dialog.setCancelable(true);
-        dialog.setCancelText("Abbrechen");
-        dialog.setConfirmText("Zurücknehmen");
+        dialog.setCancelText(getTranslation("cancel"));
+        dialog.setConfirmText(getTranslation("withdraw"));
         dialog.addConfirmListener(e -> {
             boolean success = workshopService.cancelWorkshop(workshop.getUuid());
             if (success) {
-                Notification.show("Workshop wurde zurückgenommen!", 3000, Notification.Position.MIDDLE)
+                Notification.show(getTranslation("wswithdraw"), 3000, Notification.Position.MIDDLE)
                         .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
                 updateGrid();
             } else {
-                Notification.show("Fehler beim Zurücknehmen!", 3000, Notification.Position.MIDDLE)
+                Notification.show(getTranslation("error.withdraw"), 3000, Notification.Position.MIDDLE)
                         .addThemeVariants(NotificationVariant.LUMO_ERROR);
             }
         });
@@ -268,11 +275,11 @@ public class WorkshopManagementView extends VerticalLayout {
     private void duplicateWorkshop(Workshop originalWorkshop) {
 
         ConfirmDialog dialog = new ConfirmDialog();
-        dialog.setHeader("Workshop duplizieren");
-        dialog.setText("Möchten Sie den Workshop \"" + originalWorkshop.getTitle() + "\" wirklich duplizieren?");
+        dialog.setHeader(getTranslation("dup.ws"));
+        dialog.setText( originalWorkshop.getTitle() + getTranslation("frage.dup"));
         dialog.setCancelable(true);
-        dialog.setCancelText("Abbrechen");
-        dialog.setConfirmText("Duplizieren");
+        dialog.setCancelText(getTranslation("cancel"));
+        dialog.setConfirmText(getTranslation("dup"));
 
         // 2. Confirmation Listener
         dialog.addConfirmListener(e -> {
@@ -281,16 +288,16 @@ public class WorkshopManagementView extends VerticalLayout {
                 Workshop duplicated = workshopService.duplicateWorkshop(originalWorkshop);
 
                 if (duplicated != null) {
-                    Notification.show("Workshop \"" + duplicated.getTitle() + "\" wurde erfolgreich als Entwurf erstellt.",
+                    Notification.show(" \"" + duplicated.getTitle() + getTranslation("ws.succ"),
                                     5000, Notification.Position.MIDDLE)
                             .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
                     updateGrid(); // Grid aktualisieren, um den neuen Workshop anzuzeigen
                 } else {
-                    Notification.show("Duplizierung fehlgeschlagen!", 3000, Notification.Position.MIDDLE)
+                    Notification.show(getTranslation("dup.fail"), 3000, Notification.Position.MIDDLE)
                             .addThemeVariants(NotificationVariant.LUMO_ERROR);
                 }
             } catch (Exception ex) {
-                Notification.show("Fehler beim Duplizieren des Workshops! " + ex.getMessage(), 3000, Notification.Position.MIDDLE)
+                Notification.show(getTranslation("error.dup " )+ ex.getMessage(), 3000, Notification.Position.MIDDLE)
                         .addThemeVariants(NotificationVariant.LUMO_ERROR);
             }
         });
@@ -304,15 +311,15 @@ public class WorkshopManagementView extends VerticalLayout {
 
     private void deleteWorkshop(Workshop workshop) {
         ConfirmDialog dialog = new ConfirmDialog();
-        dialog.setHeader("Workshop löschen?");
-        dialog.setText("Möchten Sie den Workshop \"" + workshop.getTitle() + "\" wirklich löschen?");
+        dialog.setHeader(getTranslation("frage.dlt"));
+        dialog.setText(workshop.getTitle() +getTranslation("frage.really") );
         dialog.setCancelable(true);
-        dialog.setCancelText("Abbrechen");
-        dialog.setConfirmText("Löschen");
+        dialog.setCancelText(getTranslation("cancel"));
+        dialog.setConfirmText(getTranslation("del"));
         dialog.setConfirmButtonTheme("error primary");
         dialog.addConfirmListener(e -> {
             workshopService.deleteWorkshop(workshop);
-            Notification.show("Workshop wurde gelöscht!", 3000, Notification.Position.MIDDLE)
+            Notification.show(getTranslation("ws.dlt"), 3000, Notification.Position.MIDDLE)
                     .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
             updateGrid();
         });

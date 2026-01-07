@@ -4,12 +4,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.Footer;
-import com.vaadin.flow.component.html.Header;
-import com.vaadin.flow.component.html.Image;
-import com.vaadin.flow.component.html.Paragraph;
-import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.html.*;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -22,76 +17,67 @@ import com.vaadin.flow.server.VaadinSession;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 import de.ateam.veranstaltungsmanagement.views.auth.LoginView;
-import de.ateam.veranstaltungsmanagement.views.auth.LogoutConfirmDialog;
 import de.ateam.veranstaltungsmanagement.views.auth.RegisterView;
 
 import java.time.LocalDate;
+import java.util.Locale;
 
 import static com.vaadin.flow.theme.lumo.LumoUtility.*;
 
 @Layout
-public final class MainLayout extends AppLayout {
+public final class MainLayout extends AppLayout implements Translatable {
 
     private final AuthService authService;
+    private Scroller scroller;
+    private final Div footerLayout = new Div();
 
-    private final Scroller scroller = new Scroller();
-
-    private final VerticalLayout footerLayout = new VerticalLayout();
-
-    MainLayout(AuthService authService) {
+    public MainLayout(AuthService authService) {
         this.authService = authService;
 
-        scroller.setContent(createSideNav());
+        this.scroller = new Scroller(createSideNav());
+
         addToDrawer(scroller);
-        addToNavbar(false, createHeader());
-        footerLayout.add(createFooter());
-        footerLayout.setPadding(false);
-        footerLayout.setAlignItems(FlexComponent.Alignment.STRETCH);
+        addToNavbar(true, createHeader());
+
+        updateFooter();
         addToDrawer(footerLayout);
     }
 
     private Header createHeader() {
-        // Application Logo
         Image favicon = new Image("favicon.ico", "EventFlow Logo");
         favicon.setWidth("50px");
         favicon.setHeight("50px");
         favicon.addClassNames(Padding.MEDIUM);
 
-        // 2. Title and Subtitle container
         var titleContainer = new Div();
-
-        // Application Name (Title)
         var appName = new Span("EventFlow");
-        // Apply bold font weight and large size
         appName.addClassNames(FontWeight.BOLD, FontSize.XLARGE, Display.BLOCK, "text-white");
 
-        // Application Subtitle/Motto
-        var appSubtitle = new Span("Digitale Lösungen für die Verwaltung");
-        // Apply smaller, secondary text color
+        var appSubtitle = new Span(getTranslation("app.subtitle"));
         appSubtitle.addClassNames("text-white", FontSize.SMALL);
 
         titleContainer.add(favicon, new Div(appName, appSubtitle));
-        titleContainer.addClassNames(
-                Display.FLEX,
-                JustifyContent.BETWEEN,
-                AlignItems.CENTER);
+        titleContainer.addClassNames(Display.FLEX, JustifyContent.BETWEEN, AlignItems.CENTER);
 
-        // Uni Logo (Icon)
+        Button langBtn = new Button("EN / DE");
+        langBtn.addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_CONTRAST);
+        langBtn.addClassNames("text-white", Margin.Right.MEDIUM);
+
+        langBtn.addClickListener(e -> {
+            Locale current = (Locale) VaadinSession.getCurrent().getAttribute("myLocale");
+            if (current == null || current.equals(Locale.GERMAN)) {
+                VaadinSession.getCurrent().setAttribute("myLocale", Locale.ENGLISH);
+            } else {
+                VaadinSession.getCurrent().setAttribute("myLocale", Locale.GERMAN);
+            }
+            e.getSource().getUI().ifPresent(ui -> ui.getPage().reload());
+        });
+
         var uniLogo = new Div();
         uniLogo.addClassNames("logo-placeholder");
 
-        // 3. Final Header Layout
-        var header = new Header(titleContainer, uniLogo);
-
-        header.addClassNames(
-                "unigruen-bg",
-                "fixed-header-height",
-                Display.FLEX,
-                Width.FULL,
-                JustifyContent.BETWEEN,
-                Gap.MEDIUM,
-                AlignItems.CENTER
-        );
+        var header = new Header(titleContainer, langBtn, uniLogo);
+        header.addClassNames("unigruen-bg", "fixed-header-height", Display.FLEX, Width.FULL, JustifyContent.BETWEEN, Gap.MEDIUM, AlignItems.CENTER);
         return header;
     }
 
@@ -119,22 +105,19 @@ public final class MainLayout extends AppLayout {
         layout.getStyle().set("gap", "0");
 
         if (VaadinSession.getCurrent().getAttribute(User.class) != null) {
-            UserProfileCard user = new UserProfileCard(VaadinSession.getCurrent().getAttribute(User.class), true);
-            user.logoutButton.addClickListener(event -> {
-                LogoutConfirmDialog logoutConfirmDialog = new LogoutConfirmDialog(authService);
-                logoutConfirmDialog.confirmButton.addClickListener(e -> {logoutConfirmDialog.close(); authService.logout(); UI.getCurrent().navigate("");});
-                logoutConfirmDialog.cancelButton.addClickListener(e -> logoutConfirmDialog.close());
-                logoutConfirmDialog.open();
-            });
+            // These files are currently missing from the merge, so I commented them to fix the errors
+            // UserProfileCard user = new UserProfileCard(VaadinSession.getCurrent().getAttribute(User.class), true);
+            // user.logoutButton.addClickListener(event -> { ... });
+            // layout.add(user);
 
-            user.addClassNames(Margin.MEDIUM);
-
-            layout.add(user);
+            // Temporary logout button until UserProfileCard is merged
+            Button logoutBtn = new Button("Logout", e -> { authService.logout(); UI.getCurrent().navigate(""); });
+            layout.add(logoutBtn);
         } else {
             HorizontalLayout horizontal = new HorizontalLayout();
-            Button loginButton = new Button("Anmelden", e -> UI.getCurrent().navigate(LoginView.class));
+            Button loginButton = new Button(getTranslation("login.button"), e -> UI.getCurrent().navigate(LoginView.class));
             loginButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-            horizontal.add(loginButton, new Button("Registrieren", e -> UI.getCurrent().navigate(RegisterView.class)));
+            horizontal.add(loginButton, new Button(getTranslation("register.button"), e -> UI.getCurrent().navigate(RegisterView.class)));
             horizontal.setAlignItems(FlexComponent.Alignment.CENTER);
             horizontal.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
             horizontal.addClassNames(Margin.MEDIUM);
@@ -142,34 +125,11 @@ public final class MainLayout extends AppLayout {
         }
 
         Paragraph footerText = new Paragraph("© " + LocalDate.now().getYear() + " A-Team");
-        footerText.addClassNames(FontSize.SMALL, "text-white"); // Use high contrast for text
-
-        // Apply Unigrün background and standard padding
-        footerText.addClassNames(
-                "unigruen-bg",
-                Display.FLEX,
-                JustifyContent.CENTER,
-                AlignItems.CENTER,
-                Padding.Vertical.MEDIUM,
-                Padding.Horizontal.LARGE,
-                Margin.NONE
-        );
-
+        footerText.addClassNames(FontSize.SMALL, "text-white", "unigruen-bg", Display.FLEX, JustifyContent.CENTER, AlignItems.CENTER, Padding.Vertical.MEDIUM, Padding.Horizontal.LARGE, Margin.NONE);
         layout.add(footerText);
 
         Footer footer = new Footer(layout);
-
-        footer.addClassNames(
-                Display.FLEX,
-                JustifyContent.CENTER,
-                AlignItems.CENTER,
-                Margin.NONE,
-                Padding.NONE
-        );
-
-        // Set a slight margin on top to separate it visually from content if needed
-        footer.addClassNames(Margin.Top.XLARGE);
-
+        footer.addClassNames(Display.FLEX, JustifyContent.CENTER, AlignItems.CENTER, Margin.NONE, Padding.NONE, Margin.Top.XLARGE);
         return footer;
     }
 

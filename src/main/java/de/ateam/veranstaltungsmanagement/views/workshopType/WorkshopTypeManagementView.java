@@ -3,24 +3,37 @@ package de.ateam.veranstaltungsmanagement.views.workshopType;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
+import com.vaadin.flow.router.Menu;
 import de.ateam.veranstaltungsmanagement.data.entity.WorkshopType;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.router.Menu;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.Route;
+import de.ateam.veranstaltungsmanagement.data.entity.WorkshopType;
+import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
+import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 
 import java.util.List;
 
-public class WorkshopTypeManagementView extends VerticalLayout {
+@Menu(order = 6, icon = "vaadin:cogs", title = "Workshop Typ Verwaltung")
+@Route("workshop-type-management")
+@PageTitle("workshoptype.view.title")
+public class WorkshopTypeManagementView extends BaseView {
 
     private final WorkshopTypeService workshopTypeService;
 
@@ -44,7 +57,7 @@ public class WorkshopTypeManagementView extends VerticalLayout {
     }
 
     private Component createHeader() {
-        H2 title = new H2("Workshop Typ Verwaltung");
+        H2 title = new H2(getTranslation("workshoptype.view.title"));
         title.getStyle().set("margin", "0").set("color", "var(--lumo-primary-text-color)");
 
         HorizontalLayout header = new HorizontalLayout(title);
@@ -61,14 +74,14 @@ public class WorkshopTypeManagementView extends VerticalLayout {
     private Component createToolbar() {
         // Suchfeld
         searchField = new TextField();
-        searchField.setPlaceholder("Workshop Typ suchen...");
+        searchField.setPlaceholder(getTranslation("workshoptype.search.placeholder"));
         searchField.setPrefixComponent(new Icon(VaadinIcon.SEARCH));
         searchField.setValueChangeMode(ValueChangeMode.LAZY);
         searchField.addValueChangeListener(e -> updateGrid());
         searchField.setWidth("350px");
 
         // Neuer Workshop Type Button
-        Button newButton = new Button("Neuer Workshop Typ", new Icon(VaadinIcon.PLUS));
+        Button newButton = new Button(getTranslation("workshoptype.button.new"), new Icon(VaadinIcon.PLUS));
         newButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         newButton.addClickListener(e -> openFormDialog(new WorkshopType()));
 
@@ -97,23 +110,23 @@ public class WorkshopTypeManagementView extends VerticalLayout {
                 .setSortable(true);
 
         grid.addComponentColumn(workshopType -> {
-            HorizontalLayout actions = new HorizontalLayout();
-            actions.setSpacing(true);
+                    HorizontalLayout actions = new HorizontalLayout();
+                    actions.setSpacing(true);
 
-            Button editButton = new Button(new Icon(VaadinIcon.EDIT));
-            editButton.addThemeVariants(ButtonVariant.LUMO_WARNING, ButtonVariant.LUMO_SMALL);
-            editButton.setTooltipText("Bearbeiten");
-            editButton.addClickListener(e -> editWorkshopType(workshopType));
+                    Button editButton = new Button(new Icon(VaadinIcon.EDIT));
+                    editButton.addThemeVariants(ButtonVariant.LUMO_WARNING, ButtonVariant.LUMO_SMALL);
+                    editButton.setTooltipText(getTranslation("certificate.tooltip.edit"));
+                    editButton.addClickListener(e -> editWorkshopType(workshopType));
 
-            Button deleteButton = new Button(new Icon(VaadinIcon.TRASH));
-            deleteButton.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_SMALL);
-            deleteButton.setTooltipText("Löschen");
-            deleteButton.addClickListener(e -> deleteWorkshopType(workshopType));
+                    Button deleteButton = new Button(new Icon(VaadinIcon.TRASH));
+                    deleteButton.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_SMALL);
+                    deleteButton.setTooltipText(getTranslation("del"));
+                    deleteButton.addClickListener(e -> deleteWorkshopType(workshopType));
 
-            actions.add(editButton, deleteButton);
-            return actions;
-        })
-                .setHeader("Aktionen")
+                    actions.add(editButton, deleteButton);
+                    return actions;
+                })
+                .setHeader(getTranslation("workshoptype.grid.actions"))
                 .setFlexGrow(0)
                 .setAutoWidth(true);
 
@@ -151,15 +164,15 @@ public class WorkshopTypeManagementView extends VerticalLayout {
 
     private void deleteWorkshopType(WorkshopType workshopType) {
         ConfirmDialog dialog = new ConfirmDialog();
-        dialog.setHeader("Workshop Typ löschen?");
-        dialog.setText("Möchten Sie den Workshop Typ \"" + workshopType.getTitle() + "\" wirklich löschen?");
+        dialog.setHeader(getTranslation("workshoptype.dialog.delete.header"));
+        dialog.setText(getTranslation("workshoptype.dialog.delete.text", workshopType.getTitle()));
         dialog.setCancelable(true);
-        dialog.setCancelText("Abbrechen");
-        dialog.setConfirmText("Löschen");
+        dialog.setCancelText(getTranslation("cancel"));
+        dialog.setConfirmText(getTranslation("delete"));
         dialog.setConfirmButtonTheme("error primary");
         dialog.addConfirmListener(e -> {
             workshopTypeService.deleteWorkshopType(workshopType);
-            Notification.show("Workshop Typ wurde gelöscht!", 3000, Notification.Position.MIDDLE)
+            Notification.show(getTranslation("workshoptype.notification.deleted"), 3000, Notification.Position.MIDDLE)
                     .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
             updateGrid();
         });
