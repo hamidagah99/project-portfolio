@@ -295,7 +295,7 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         List<Participant> filtered =
                 participantGrid.getListDataView()
                         .getItems()
-                        .collect(Collectors.toList());
+                        .toList();
 
         StringBuilder csv = new StringBuilder(
                 "Vorname;Nachname;Email;Status;Rolle;Workshops\n"
