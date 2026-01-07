@@ -1,4 +1,4 @@
-package de.ateam.veranstaltungsmanagement.views.participant;
+package de.ateam.veranstaltungsmanagement.views.workshop;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -20,6 +20,8 @@ import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.entity.Participant;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.enums.ParticipantStatus;
+import de.ateam.veranstaltungsmanagement.data.enums.Role;
+import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.repository.ParticipantRepository;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
@@ -43,7 +45,6 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
 
     private TextField nameFilter;
     private ComboBox<Workshop> workshopFilter;
-    private ComboBox<String> statusFilter;
     private ComboBox<String> affiliationFilter;
     private ComboBox<String> roleFilter;
     private Anchor exportAnchor;
@@ -84,7 +85,7 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         workshopFilter.setValue(all);
         workshopFilter.addValueChangeListener(e -> refreshGrid());
 
-        statusFilter = new ComboBox<>("Status");
+        ComboBox<String> statusFilter = new ComboBox<>("Status");
         List<String> statuses = new ArrayList<>();
         statuses.add("Alle");
         for (ParticipantStatus s : ParticipantStatus.values()) {
@@ -101,9 +102,7 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
 
         roleFilter = new ComboBox<>("Rolle");
         Set<String> roles = participantRepository.findAllWithUserAndWorkshops().stream()
-                .map(p -> p.getUser() != null && p.getUser().getRole() != null
-                        ? p.getUser().getRole().name()
-                        : null)
+                .map(p -> getRoleName(p.getUser()))
                 .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
         List<String> roleOptions = new ArrayList<>();
@@ -163,11 +162,10 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
                         : "—"
         ).setHeader("Intern/Extern");
 
-        participantGrid.addColumn(p ->
-                p.getUser() != null && p.getUser().getRole() != null
-                        ? p.getUser().getRole().name()
-                        : "—"
-        ).setHeader("Rolle");
+        participantGrid.addColumn(p -> {
+                String r = getRoleName(p.getUser());
+                return r != null ? r : "—";
+        }).setHeader("Rolle");
 
         participantGrid.addComponentColumn(p -> {
             String ws = p.getWorkshop() != null
@@ -233,9 +231,10 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         String selectedRole = roleFilter.getValue();
         if (selectedRole != null && !"Alle".equals(selectedRole)) {
             participants = participants.stream()
-                    .filter(p -> p.getUser() != null &&
-                            p.getUser().getRole() != null &&
-                            p.getUser().getRole().name().equals(selectedRole))
+                    .filter(p -> {
+                        String r = getRoleName(p.getUser());
+                        return r != null && r.equals(selectedRole);
+                    })
                     .collect(Collectors.toList());
         }
 
@@ -287,6 +286,15 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         dialog.open();
     }
 
+    private String getRoleName(User user) {
+        if (user == null) return null;
+        if (user.isAdmin()) return Role.ADMIN.name();
+        if (user.getCertificateManager() != null) return Role.CERTIFICATE_MANAGER.name();
+        if (user.getTrainer() != null) return Role.TRAINER.name();
+        if (user.getParticipant() != null) return Role.PARTICIPANT.name();
+        return null;
+    }
+
     /* ============================================================
        EXPORT
        ============================================================ */
@@ -310,8 +318,8 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
                 .append(";")
                 .append(p.getStatus() != null ? p.getStatus().name() : "")
                 .append(";")
-                .append(p.getUser() != null && p.getUser().getRole() != null
-                        ? p.getUser().getRole().name()
+                .append(getRoleName(p.getUser()) != null
+                        ? getRoleName(p.getUser())
                         : "")
                 .append(";")
                 .append(p.getWorkshop() != null
