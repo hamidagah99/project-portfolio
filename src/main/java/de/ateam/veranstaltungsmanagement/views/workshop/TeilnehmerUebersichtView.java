@@ -14,9 +14,6 @@ import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
-import com.vaadin.flow.router.Menu;
-import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.entity.Participant;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.enums.ParticipantStatus;
@@ -24,18 +21,12 @@ import de.ateam.veranstaltungsmanagement.data.enums.Role;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.repository.ParticipantRepository;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
-import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
-import jakarta.annotation.security.PermitAll;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@PermitAll
-@Menu(order = 6, icon = "vaadin:users", title = "Teilnehmerübersicht")
-@Route(value = "teilnehmer-uebersicht", layout = MainLayout.class)
-@PageTitle("Teilnehmerübersicht")
 public class TeilnehmerUebersichtView extends VerticalLayout {
 
     private final WorkshopService workshopService;

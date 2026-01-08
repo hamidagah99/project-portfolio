@@ -10,17 +10,11 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
-import com.vaadin.flow.router.Menu;
-import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.StreamResource;
 import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.repository.WorkshopRepository;
 import de.ateam.veranstaltungsmanagement.views.base.BaseView;
-import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
-import jakarta.annotation.security.PermitAll;
-
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Month;
@@ -30,21 +24,17 @@ import java.time.format.TextStyle;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
-@PermitAll
-@Menu(order = 2, icon = "vaadin:calendar-o", title = "Kalender")
-@Route(value = "calendar", layout = MainLayout.class)
-@PageTitle("Workshop Kalender")
+
 public class WorkshopCalenderView extends BaseView {
 
     private final WorkshopRepository workshopRepository;
 
-    private Grid<Workshop> grid;
-    private TextField searchField;
-    private ComboBox<String> formatFilter;
+    private final Grid<Workshop> grid;
+    private final TextField searchField;
+    private final ComboBox<String> formatFilter;
 
-    private ComboBox<Month> monthFilter;
-    private ComboBox<Integer> yearFilter;
-    private Button resetButton;
+    private final ComboBox<Month> monthFilter;
+    private final ComboBox<Integer> yearFilter;
 
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
@@ -88,7 +78,7 @@ public class WorkshopCalenderView extends BaseView {
         yearFilter.setClearButtonVisible(true);
         yearFilter.addValueChangeListener(e -> updateList());
 
-        resetButton = new Button(getTranslation("msg.dlt.fltr"), VaadinIcon.ERASER.create());
+        Button resetButton = new Button(getTranslation("msg.dlt.fltr"), VaadinIcon.ERASER.create());
         resetButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
         resetButton.addClickListener(e -> {
             searchField.clear();

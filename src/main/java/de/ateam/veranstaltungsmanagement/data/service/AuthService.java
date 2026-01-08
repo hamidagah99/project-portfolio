@@ -8,8 +8,10 @@ import com.vaadin.flow.server.VaadinSession;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
+import de.ateam.veranstaltungsmanagement.views.base.Translatable;
 import de.ateam.veranstaltungsmanagement.views.certificate.CertificateManagementView;
 import de.ateam.veranstaltungsmanagement.views.landing.DashboardView;
+import de.ateam.veranstaltungsmanagement.views.workshop.TeilnehmerUebersichtView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopCalenderView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopManagementView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopsDetailView;
@@ -22,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class AuthService {
+public class AuthService implements Translatable {
 
     public record AuthorizedRoute(String path, String name, Class<? extends Component> view, boolean visible, VaadinIcon icon) {}
 
@@ -81,14 +83,15 @@ public class AuthService {
     public List<AuthorizedRoute> getAuthorizedRoutes(User user) {
         ArrayList<AuthorizedRoute> routes = new ArrayList<>();
 
-        routes.add(new AuthorizedRoute("dashboard", "Dashboard", DashboardView.class, true, VaadinIcon.DASHBOARD));
-        routes.add(new AuthorizedRoute("workshops", "Workshop", WorkshopsView.class, true, VaadinIcon.WORKPLACE));
-        routes.add(new AuthorizedRoute("workshops", "Workshop Details", WorkshopsDetailView.class, false, null));
+        routes.add(new AuthorizedRoute("dashboard", getTranslation("dashboard.title"), DashboardView.class, true, VaadinIcon.DASHBOARD));
+        routes.add(new AuthorizedRoute("workshops", getTranslation("workshop.view.title"), WorkshopsView.class, true, VaadinIcon.WORKPLACE));
+        routes.add(new AuthorizedRoute("workshops", getTranslation("workshop.view.details.title"), WorkshopsDetailView.class, false, null));
         if(user.isAdmin()) {
-            routes.add(new AuthorizedRoute("workshop", "Workshop Management", WorkshopManagementView.class, true, VaadinIcon.COG));
-            routes.add(new AuthorizedRoute("workshop-types", "Workshop Typen Management", WorkshopTypeManagementView.class, true, VaadinIcon.COGS));
-            routes.add(new AuthorizedRoute("certificate", "Zertifikat Management", CertificateManagementView.class, true, VaadinIcon.SCALE_UNBALANCE));
-            routes.add(new AuthorizedRoute("workshop-calender", "Workshop Kalender", WorkshopCalenderView.class, true, VaadinIcon.CALENDAR_O));
+            routes.add(new AuthorizedRoute("workshop", getTranslation("verwalten"), WorkshopManagementView.class, true, VaadinIcon.COG));
+            routes.add(new AuthorizedRoute("types", getTranslation("workshoptype.view.title"), WorkshopTypeManagementView.class, true, VaadinIcon.COGS));
+            routes.add(new AuthorizedRoute("certificate", getTranslation("certificate.view.menu.title"), CertificateManagementView.class, true, VaadinIcon.SCALE_UNBALANCE));
+            routes.add(new AuthorizedRoute("calender", getTranslation("view.calendar.title"), WorkshopCalenderView.class, true, VaadinIcon.CALENDAR_O));
+            routes.add(new AuthorizedRoute("participant", getTranslation("participant.view.title"), TeilnehmerUebersichtView.class, true, VaadinIcon.USERS));
         }
 
         return routes;

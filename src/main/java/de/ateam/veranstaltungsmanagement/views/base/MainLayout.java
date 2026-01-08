@@ -17,6 +17,7 @@ import com.vaadin.flow.server.VaadinSession;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 import de.ateam.veranstaltungsmanagement.views.auth.LoginView;
+import de.ateam.veranstaltungsmanagement.views.auth.LogoutConfirmDialog;
 import de.ateam.veranstaltungsmanagement.views.auth.RegisterView;
 
 import java.time.LocalDate;
@@ -28,18 +29,20 @@ import static com.vaadin.flow.theme.lumo.LumoUtility.*;
 public final class MainLayout extends AppLayout implements Translatable {
 
     private final AuthService authService;
-    private Scroller scroller;
-    private final Div footerLayout = new Div();
 
-    public MainLayout(AuthService authService) {
+    private final Scroller scroller = new Scroller();
+
+    private final VerticalLayout footerLayout = new VerticalLayout();
+
+    MainLayout(AuthService authService) {
         this.authService = authService;
 
-        this.scroller = new Scroller(createSideNav());
-
+        scroller.setContent(createSideNav());
         addToDrawer(scroller);
-        addToNavbar(true, createHeader());
-
-        updateFooter();
+        addToNavbar(false, createHeader());
+        footerLayout.add(createFooter());
+        footerLayout.setPadding(false);
+        footerLayout.setAlignItems(FlexComponent.Alignment.STRETCH);
         addToDrawer(footerLayout);
     }
 
@@ -59,39 +62,24 @@ public final class MainLayout extends AppLayout implements Translatable {
         titleContainer.add(favicon, new Div(appName, appSubtitle));
         titleContainer.addClassNames(Display.FLEX, JustifyContent.BETWEEN, AlignItems.CENTER);
 
-        Button langBtn = new Button("EN / DE");
-        langBtn.addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_CONTRAST);
-        langBtn.addClassNames("text-white", Margin.Right.MEDIUM);
-
-        langBtn.addClickListener(e -> {
-            Locale current = (Locale) VaadinSession.getCurrent().getAttribute("myLocale");
-            if (current == null || current.equals(Locale.GERMAN)) {
-                VaadinSession.getCurrent().setAttribute("myLocale", Locale.ENGLISH);
-            } else {
-                VaadinSession.getCurrent().setAttribute("myLocale", Locale.GERMAN);
-            }
-            e.getSource().getUI().ifPresent(ui -> ui.getPage().reload());
-        });
-
         var uniLogo = new Div();
         uniLogo.addClassNames("logo-placeholder");
 
-        var header = new Header(titleContainer, langBtn, uniLogo);
+        var header = new Header(titleContainer, uniLogo);
         header.addClassNames("unigruen-bg", "fixed-header-height", Display.FLEX, Width.FULL, JustifyContent.BETWEEN, Gap.MEDIUM, AlignItems.CENTER);
         return header;
     }
 
     private SideNav createSideNav() {
-        SideNav nav = new SideNav();
+        var nav = new SideNav();
         nav.addClassNames(Margin.MEDIUM);
-
-        com.vaadin.flow.server.menu.MenuConfiguration.getMenuEntries().forEach(entry -> {
-            if (entry.icon() != null) {
-                nav.addItem(new SideNavItem(entry.title(), entry.path(), new Icon(entry.icon())));
-            } else {
-                nav.addItem(new SideNavItem(entry.title(), entry.path()));
-            }
-        });
+        User user = VaadinSession.getCurrent().getAttribute(User.class);
+        if(user != null) {
+            authService.getAuthorizedRoutes(user).forEach(r -> {
+                if (r.visible())
+                    nav.addItem(new SideNavItem(r.name(), r.path(), new Icon(r.icon())));
+            });
+        }
 
         return nav;
     }
@@ -105,15 +93,34 @@ public final class MainLayout extends AppLayout implements Translatable {
         layout.setClassName(AlignItems.STRETCH);
         layout.getStyle().set("gap", "0");
 
-        if (VaadinSession.getCurrent().getAttribute(User.class) != null) {
-            // These files are currently missing from the merge, so I commented them to fix the errors
-            // UserProfileCard user = new UserProfileCard(VaadinSession.getCurrent().getAttribute(User.class), true);
-            // user.logoutButton.addClickListener(event -> { ... });
-            // layout.add(user);
+        Button langBtn = new Button(getTranslation("language.button"));
+        langBtn.addClassNames(Margin.MEDIUM);
 
-            // Temporary logout button until UserProfileCard is merged
-            Button logoutBtn = new Button("Logout", e -> { authService.logout(); UI.getCurrent().navigate(""); });
-            layout.add(logoutBtn);
+        langBtn.addClickListener(e -> {
+            Locale current = (Locale) VaadinSession.getCurrent().getAttribute("myLocale");
+            if (current == null || current.equals(Locale.GERMAN)) {
+                VaadinSession.getCurrent().setAttribute("myLocale", Locale.ENGLISH);
+            } else {
+                VaadinSession.getCurrent().setAttribute("myLocale", Locale.GERMAN);
+            }
+            e.getSource().getUI().ifPresent(ui -> ui.getPage().reload());
+        });
+
+        layout.add(langBtn);
+
+        if (VaadinSession.getCurrent().getAttribute(User.class) != null) {
+            UserProfileCard user = new UserProfileCard(VaadinSession.getCurrent().getAttribute(User.class), true);
+            user.logoutButton.addClickListener(event -> {
+                LogoutConfirmDialog logoutConfirmDialog = new LogoutConfirmDialog(authService);
+                logoutConfirmDialog.confirmButton.addClickListener(e -> {logoutConfirmDialog.close(); authService.logout(); UI.getCurrent().navigate("");});
+                logoutConfirmDialog.cancelButton.addClickListener(e -> logoutConfirmDialog.close());
+                logoutConfirmDialog.open();
+            });
+
+            user.addClassNames(Margin.MEDIUM);
+
+            layout.add(user);
+
         } else {
             HorizontalLayout horizontal = new HorizontalLayout();
             Button loginButton = new Button(getTranslation("login.button"), e -> UI.getCurrent().navigate(LoginView.class));
