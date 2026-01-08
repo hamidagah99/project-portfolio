@@ -9,17 +9,19 @@ import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import de.ateam.veranstaltungsmanagement.data.entity.Participant;
+import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.enums.ParticipantStatus;
 import de.ateam.veranstaltungsmanagement.data.enums.Role;
-import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.repository.ParticipantRepository;
+import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 
 import java.net.URLEncoder;
@@ -31,6 +33,7 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
 
     private final WorkshopService workshopService;
     private final ParticipantRepository participantRepository;
+    private final UserRepository userRepository;
 
     private final Grid<Participant> participantGrid = new Grid<>(Participant.class, false);
 
@@ -41,9 +44,11 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
     private Anchor exportAnchor;
 
     public TeilnehmerUebersichtView(WorkshopService workshopService,
-                                    ParticipantRepository participantRepository) {
+                                    ParticipantRepository participantRepository,
+                                    UserRepository userRepository) {
         this.workshopService = workshopService;
         this.participantRepository = participantRepository;
+        this.userRepository = userRepository;
 
         setSizeFull();
         setPadding(true);
@@ -123,6 +128,13 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         toolbar.setWidthFull();
         toolbar.setAlignItems(Alignment.END);
 
+        Button addBtn = new Button("Teilnehmer hinzufügen", new Icon(VaadinIcon.PLUS));
+        addBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_SUCCESS);
+        addBtn.addClickListener(e -> openNewParticipantDialog());
+
+
+        toolbar.add(addBtn);
+
         add(toolbar);
     }
 
@@ -158,6 +170,14 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
                 return r != null ? r : "—";
         }).setHeader("Rolle");
 
+
+        participantGrid.addComponentColumn(p -> {
+            Button manageBtn = new Button("Workshops verwalten", new Icon(VaadinIcon.EDIT));
+            manageBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
+            manageBtn.addClickListener(e -> openWorkshopDialog(p));
+            return manageBtn;
+        }).setHeader("Aktionen").setAutoWidth(true);
+
         participantGrid.addComponentColumn(p -> {
             String ws = p.getWorkshop() != null
                     ? p.getWorkshop().stream()
@@ -167,11 +187,7 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
             return new Span(ws);
         }).setHeader("Workshops");
 
-        participantGrid.addComponentColumn(p -> {
-            Button btn = new Button("Workshops verwalten");
-            btn.addClickListener(e -> openWorkshopDialog(p));
-            return btn;
-        }).setHeader("Aktionen");
+
 
         participantGrid.setSizeFull();
     }
@@ -232,50 +248,7 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         participantGrid.setItems(participants);
     }
 
-    /* ============================================================
-       ✅ NEUER WORKSHOP-DIALOG (MULTISELECT)
-       ============================================================ */
-    private void openWorkshopDialog(Participant participant) {
 
-        Dialog dialog = new Dialog();
-        dialog.setWidth("450px");
-
-        MultiSelectComboBox<Workshop> workshopBox =
-                new MultiSelectComboBox<>("Workshops");
-
-        workshopBox.setItems(workshopService.findAll());
-        workshopBox.setItemLabelGenerator(Workshop::getTitle);
-
-        if (participant.getWorkshop() != null) {
-            workshopBox.setValue(new HashSet<>(participant.getWorkshop()));
-        }
-
-        Button save = new Button("Speichern");
-        save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        save.addClickListener(e -> {
-
-            participant.setWorkshop(new HashSet<>(workshopBox.getValue()));
-            participantRepository.saveAndFlush(participant);
-
-            refreshGrid();
-            Notification.show("Workshops aktualisiert");
-            dialog.close();
-        });
-
-        Button cancel = new Button("Abbrechen", e -> dialog.close());
-
-        HorizontalLayout actions = new HorizontalLayout(save, cancel);
-
-        dialog.add(new VerticalLayout(
-                new Span("Teilnehmer: " +
-                        participant.getUser().getFirstName() + " " +
-                        participant.getUser().getLastName()),
-                workshopBox,
-                actions
-        ));
-
-        dialog.open();
-    }
 
     private String getRoleName(User user) {
         if (user == null) return null;
@@ -323,5 +296,99 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
 
         return "data:text/csv;charset=utf-8," +
                 URLEncoder.encode(csv.toString(), StandardCharsets.UTF_8);
+    }
+
+
+    private void openNewParticipantDialog() {
+        Dialog dialog = new Dialog();
+        dialog.setHeaderTitle("Neuen Teilnehmer registrieren");
+        dialog.setWidth("400px");
+
+        // Auswahl-Feld für alle registrierten User (aus app_user)
+        ComboBox<User> userComboBox = new ComboBox<>("Benutzer auswählen");
+
+        // Wir zeigen nur User an, die noch nicht in der Teilnehmerliste (Participant-Tabelle) sind
+        List<User> allUsers = userRepository.findAll();
+        List<Participant> allParticipants = participantRepository.findAll();
+
+        Set<UUID> existingParticipantUuids = allParticipants.stream()
+                .map(p -> p.getUser().getUuid())
+                .collect(Collectors.toSet());
+
+        List<User> usersToRegister = allUsers.stream()
+                .filter(u -> !existingParticipantUuids.contains(u.getUuid()))
+                .collect(Collectors.toList());
+
+        userComboBox.setItems(usersToRegister);
+        userComboBox.setItemLabelGenerator(u -> u.getFirstName() + " " + u.getLastName() + " (" + u.getEmail() + ")");
+        userComboBox.setWidthFull();
+
+        // Buttons für den Dialog
+        Button saveBtn = new Button("Anlegen", e -> {
+            User selectedUser = userComboBox.getValue();
+            if (selectedUser != null) {
+                // 1. Participant-Objekt erstellen (Manuelle Zuordnung durch Admin)
+                Participant newParticipant = new Participant();
+                newParticipant.setUser(selectedUser);
+                newParticipant.setStatus(ParticipantStatus.REGISTERED); // Standard-Status setzen
+                newParticipant.setWorkshop(new HashSet<>());
+
+                // 2. In der Datenbank speichern
+                participantRepository.save(newParticipant);
+
+                Notification.show(selectedUser.getFirstName() + " wurde als Teilnehmer hinzugefügt.");
+                refreshGrid(); // Grid aktualisieren, damit der neue Eintrag erscheint
+                dialog.close();
+            }
+        });
+        saveBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+
+        Button cancelBtn = new Button("Abbrechen", e -> dialog.close());
+
+        VerticalLayout layout = new VerticalLayout(userComboBox);
+        dialog.add(layout);
+        dialog.getFooter().add(cancelBtn, saveBtn);
+
+        dialog.open();
+    }
+
+    private void openWorkshopDialog(Participant participant) {
+        Dialog dialog = new Dialog();
+        dialog.setHeaderTitle("Workshops für " + participant.getUser().getFirstName() + " " + participant.getUser().getLastName());
+        dialog.setWidth("500px");
+
+        // MultiSelectComboBox zur Verwaltung der Workshop-Zugehörigkeit
+        MultiSelectComboBox<Workshop> workshopBox = new MultiSelectComboBox<>("Zugeordnete Workshops");
+
+        // Alle verfügbaren Workshops laden
+        workshopBox.setItems(workshopService.findAll());
+        workshopBox.setItemLabelGenerator(Workshop::getTitle);
+
+        // Die aktuell zugeordneten Workshops des Teilnehmers vorselektieren
+        if (participant.getWorkshop() != null) {
+            workshopBox.setValue(new HashSet<>(participant.getWorkshop()));
+        }
+
+        Button saveBtn = new Button("Speichern", e -> {
+            // Hinzufügen/Entfernen Logik:
+            // Die neue Auswahl aus der ComboBox überschreibt die alte Liste
+            participant.setWorkshop(new HashSet<>(workshopBox.getValue()));
+
+            // Speichern der Änderung in der Datenbank
+            participantRepository.saveAndFlush(participant);
+
+            Notification.show("Workshop-Zuordnung erfolgreich aktualisiert");
+            refreshGrid(); // Grid aktualisieren, um Änderungen anzuzeigen
+            dialog.close();
+        });
+        saveBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+
+        Button cancelBtn = new Button("Abbrechen", e -> dialog.close());
+
+        VerticalLayout layout = new VerticalLayout(workshopBox);
+        dialog.add(layout);
+        dialog.getFooter().add(cancelBtn, saveBtn);
+
+        dialog.open();
     }
 }
