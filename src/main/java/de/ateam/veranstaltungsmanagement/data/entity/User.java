@@ -164,4 +164,6 @@ public class User {
     public void setWorkshop(Set<Workshop> workshop) {
         this.workshop = workshop;
     }
+
+
 }

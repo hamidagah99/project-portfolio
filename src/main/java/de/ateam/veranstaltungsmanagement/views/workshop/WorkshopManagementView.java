@@ -154,6 +154,20 @@ public class WorkshopManagementView extends BaseView {
                 .setHeader(getTranslation("cert"))
                 .setSortable(true);
 
+
+        //
+        grid.addComponentColumn(workshop -> {
+            Button manageParticipantsBtn = new Button(new Icon(VaadinIcon.USERS));
+            manageParticipantsBtn.addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_CONTRAST);
+            manageParticipantsBtn.setTooltipText("Teilnehmer verwalten");
+
+            // Navigation zur Teilnehmerübersicht
+            manageParticipantsBtn.addClickListener(e -> e.getSource().getUI().ifPresent(ui ->
+                    ui.navigate(TeilnehmerUebersichtView.class)
+            ));
+            return manageParticipantsBtn;
+        }).setHeader("Teilnehmer").setAutoWidth(true).setFlexGrow(0);
+
         // Implementierung für /F11/ und /F12/
         grid.addComponentColumn(workshop -> {
             HorizontalLayout actions = new HorizontalLayout();
@@ -194,13 +208,18 @@ public class WorkshopManagementView extends BaseView {
             actions.add(publishBtn, cancelBtn, duplicateBtn, editButton, deleteButton);
             return actions;
 
+
         })
+
                 .setHeader(getTranslation("header.action"))
                 .setFlexGrow(0)
                 .setAutoWidth(true);
 
         grid.setSizeFull();
         return grid;
+
+
+
     }
 
     private Component createStatusBadge(Workshop workshop) {
