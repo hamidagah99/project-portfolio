@@ -3,7 +3,6 @@ package de.ateam.veranstaltungsmanagement.views.certificate;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
-import com.vaadin.flow.router.Menu;
 import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.CertificateManagerService;
@@ -11,31 +10,18 @@ import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
-import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
-import com.vaadin.flow.router.Menu;
-import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.Route;
-import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
-import de.ateam.veranstaltungsmanagement.data.entity.User;
-import de.ateam.veranstaltungsmanagement.data.service.CertificateManagerService;
-import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
 import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 
 import java.util.List;
 
-@Menu(order = 4, icon = "vaadin:scale-unbalance", title = "certificate.view.menu.title")
-@Route("certificate-management")
-@PageTitle("certificate.view.pagetitle")
 public class CertificateManagementView extends BaseView {
 
     private final CertificateService certificateService;
