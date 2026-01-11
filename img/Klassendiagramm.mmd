@@ -1,0 +1,143 @@
+---
+config:
+  look: classic
+  theme: forest
+  layout: dagre
+---
+classDiagram
+    class Role {
+        <<enumeration>>
+        ADMIN
+        CERTIFICATE_MANAGER
+        TRAINER
+        PARTICIPANT
+    }
+
+    class Affiliation {
+        <<enumeration>>
+        EXTERN
+        BUW
+    }
+
+    class ParticipantStatus {
+        <<enumeration>>
+        REGISTERED
+        CANCELLED
+        WAITLIST
+    }
+
+    class WorkshopStatus {
+        <<enumeration>>
+        PRESET
+        DRAFT
+        PUBLISHED
+        ARCHIVED
+        CANCELLED
+    }
+
+    class WorkshopFormat {
+        <<enumeration>>
+        PRESENCE
+        ONLINE
+        HYBRID
+    }
+
+    class Room {
+        <<enumeration>>
+        M_12_08
+        M_12_09
+        M_12_10
+        I_14_10
+    }
+    class User {
+        -UUID uuid
+        -String title
+        -String firstName
+        -String lastName
+        -String email
+        -String phone
+        -String company
+        -String argon2hash
+        -Role role
+        -Affiliation affiliation
+        +checkPassword(String password) boolean
+    }
+
+    class Workshop {
+        -UUID uuid
+        -String title
+        -String description
+        -WorkshopFormat format
+        -String category
+        -int workUnits
+        -String registrationLink
+        -String zoomLink
+        -int maxParticipants
+        -int minParticipants
+        -WorkshopStatus status
+        -String learningGoal1
+        -String learningGoal2
+        -String learningGoal3
+        +addParticipant(Participant)
+        +removeParticipant(Participant)
+        +isFull() boolean
+    }
+
+    class WorkshopType {
+        -UUID uuid
+        -String title
+    }
+
+    class TimeSlot {
+        -UUID uuid
+        -ZonedDateTime start
+        -ZonedDateTime end
+        -Room room
+    }
+
+    class LearningGoal {
+        -UUID uuid
+        -String name
+    }
+
+    class Certificate {
+        -UUID uuid
+        -String title
+        -String description
+    }
+
+    class PasswordResetToken {
+        -UUID uuid
+        -ZonedDateTime expiryDate
+    }
+    class Participant {
+        -UUID uuid
+        -ParticipantStatus status
+        -ZonedDateTime registeredAt
+    }
+
+    class Trainer {
+        -UUID uuid
+    }
+
+    class CertificateManager {
+        -UUID uuid
+    }
+    User --> Role : has
+    User --> Affiliation : has
+    User "1" -- "0..1" Participant : identity for
+    User "1" -- "0..1" Trainer : identity for
+    User "1" -- "0..1" CertificateManager : identity for
+    User "1" -- "0..1" PasswordResetToken : resets via
+    Workshop "*" --> "1" WorkshopType : type
+    Workshop "*" --> "1" WorkshopFormat : format
+    Workshop "*" --> "1" WorkshopStatus : status
+    Workshop "1" *-- "*" TimeSlot : has slots
+    TimeSlot --> Room : located in
+    Workshop "*" -- "1" User : federfuehrung
+    Workshop "*" -- "*" Trainer : led by
+    Workshop "*" -- "*" Participant : participants
+    Workshop "*" -- "*" Certificate : certificates
+    Workshop "*" -- "*" LearningGoal : learningGoals
+    Participant --> ParticipantStatus : status
+    CertificateManager "1" -- "*" Certificate : manages
