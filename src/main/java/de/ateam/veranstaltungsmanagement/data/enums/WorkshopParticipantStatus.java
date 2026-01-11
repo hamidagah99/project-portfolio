@@ -1,7 +1,7 @@
 package de.ateam.veranstaltungsmanagement.data.enums;
 
 public enum WorkshopParticipantStatus {
-    EMPTY,
+    NEEDED,
     AVAILABLE,
     FULL
 }

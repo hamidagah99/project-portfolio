@@ -73,8 +73,8 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
         hero.setPadding(true);
 
         hero.add(
-                new H1(getTranslation("landing.page.title")), // "Professional Workshops & Certified Learning"
-                new Paragraph(getTranslation("landing.page.description")) // "Join hands-on workshops led by experts. Create an account, enroll in workshops, and receive certificates upon completion."
+                new H1(getTranslation("landing.page.title")),
+                new Paragraph(getTranslation("landing.page.description"))
         );
 
         return hero;
@@ -96,10 +96,10 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
 
         if (workshops.size() > 4) {
             Card moreWorkshops = new Card();
-            moreWorkshops.setTitle("More Workshops");
-            moreWorkshops.add(new Paragraph("Check out our other workshops!"));
+            moreWorkshops.setTitle(getTranslation("landing.workshops.more.title"));
+            moreWorkshops.add(new Paragraph(getTranslation("landing.workshops.more.description")));
             moreWorkshops.addThemeVariants(CardVariant.LUMO_ELEVATED, CardVariant.LUMO_COVER_MEDIA);
-            moreWorkshops.setMedia(new Image("https://placehold.co/600x400?text=" + "More workshops", "More workshops"));
+            moreWorkshops.setMedia(new Image("https://placehold.co/600x400?text=" + getTranslation("landing.workshops.more.title"), getTranslation("landing.workshops.more.title")));
             User user = VaadinSession.getCurrent().getAttribute(User.class);
 
             HorizontalLayout footer = new HorizontalLayout();
@@ -108,11 +108,11 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
             footer.setWidthFull();
 
             if (user != null) {
-                Button enroll = new Button("More workshops", e -> UI.getCurrent().navigate(WorkshopsView.class));
+                Button enroll = new Button(getTranslation("landing.workshops.more.title"), e -> UI.getCurrent().navigate(WorkshopsView.class));
                 enroll.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
                 footer.add(enroll);
             } else {
-                footer.add(createMenuButton("More workshops"));
+                footer.add(createMenuButton(getTranslation("landing.workshops.more.title")));
             }
 
             moreWorkshops.addToFooter(footer);
@@ -121,7 +121,7 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
         }
 
         if (!workshops.isEmpty()) {
-            section.add(new H2(getTranslation("landing.workshops.title"))); // "Available Workshops"
+            section.add(new H2(getTranslation("landing.workshops.title")));
             section.add(grid);
         }
         return section;
@@ -132,9 +132,9 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
 
         String text = "";
         switch (getStatus(workshop)) {
-            case EMPTY -> text = (workshop.getMinParticipants() - currentParticipants) + " needed";
-            case AVAILABLE -> text = (workshop.getMaxParticipants() - currentParticipants) + " available";
-            case FULL -> text = "Full";
+            case NEEDED -> text = (workshop.getMinParticipants() - currentParticipants) + " " + getTranslation("landing.workshops.badge.needed");
+            case AVAILABLE -> text = (workshop.getMaxParticipants() - currentParticipants) + " " + getTranslation("landing.workshops.badge.available");
+            case FULL -> text = getTranslation("landing.workshops.badge.full");
         }
         Span badge = new Span(text);
 
@@ -145,9 +145,9 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
 
         String detailText = "";
         switch (getStatus(workshop)) {
-            case EMPTY -> detailText = (workshop.getMinParticipants() - currentParticipants) + " more participants needed to run workshop.";
-            case AVAILABLE -> detailText = (workshop.getMaxParticipants() - currentParticipants) + " available more participants can register for the workshop.";
-            case FULL -> detailText = "Workshop is full, you can register for the waitlist.";
+            case NEEDED -> detailText = (workshop.getMinParticipants() - currentParticipants) + " " + getTranslation("landing.workshops.badge.needed.description");
+            case AVAILABLE -> detailText = (workshop.getMaxParticipants() - currentParticipants) + " " + getTranslation("landing.workshops.badge.available.description");
+            case FULL -> detailText = getTranslation("landing.workshops.badge.full.description");
         }
         Tooltip.forComponent(badge).withText(detailText).setFocusDelay(0);
         badge.getElement().getThemeList().add("badge " + getStatusTheme(workshop));
@@ -161,15 +161,15 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
         if (user != null) {
             Button enroll = new Button(
                     getStatus(workshop) == WorkshopParticipantStatus.FULL
-                            ? "Join Waitlist"
-                            : "Enroll",
+                            ? getTranslation("landing.workshops.button.waitlist")
+                            : getTranslation("landing.workshops.button.enroll"),
                     e -> workshopService.addParticipant(workshop.getUuid(), user)
             );
             enroll.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
             return enroll;
         }
 
-        return createMenuButton("Enroll");
+        return createMenuButton(getTranslation("landing.workshops.button.enroll"));
     }
 
     private MenuBar createMenuButton(String text) {
@@ -179,8 +179,8 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
         MenuItem enroll = menu.addItem(text);
         SubMenu sub = enroll.getSubMenu();
 
-        sub.addItem("Login", e -> UI.getCurrent().navigate(LoginView.class));
-        sub.addItem("Register", e -> UI.getCurrent().navigate(RegisterView.class));
+        sub.addItem(getTranslation("landing.workshops.button.login"), e -> UI.getCurrent().navigate(LoginView.class));
+        sub.addItem(getTranslation("landing.workshops.button.register"), e -> UI.getCurrent().navigate(RegisterView.class));
 
         return menu;
     }
@@ -223,7 +223,7 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
         int currentParticipants = workshopService.getCurrentParticipants(workshop);
 
         if (currentParticipants < workshop.getMinParticipants()) {
-            return WorkshopParticipantStatus.EMPTY;
+            return WorkshopParticipantStatus.NEEDED;
         }
         if (currentParticipants < workshop.getMaxParticipants()) {
             return WorkshopParticipantStatus.AVAILABLE;
@@ -233,7 +233,7 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
 
     private String getStatusTheme(Workshop item) {
         return switch (getStatus(item)) {
-            case WorkshopParticipantStatus.EMPTY -> "warning";
+            case WorkshopParticipantStatus.NEEDED -> "warning";
             case WorkshopParticipantStatus.AVAILABLE -> "success";
             case WorkshopParticipantStatus.FULL -> "error";
         };
@@ -244,14 +244,14 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
         cta.setAlignItems(Alignment.CENTER);
         cta.setPadding(true);
 
-        Button register = new Button(getTranslation("landing.register"),
+        Button register = new Button(getTranslation("landing.cta.register"),
                 e -> UI.getCurrent().navigate(RegisterView.class));
 
         register.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_LARGE);
 
         cta.add(
-                new H2(getTranslation("landing.cta.title")), // "Start Learning Today"
-                new Paragraph(getTranslation("landing.cta.description")), // "Create your account and join your first workshop."
+                new H2(getTranslation("landing.cta.title")),
+                new Paragraph(getTranslation("landing.cta.description")),
                 register
         );
 
