@@ -26,6 +26,9 @@ public class Workshop {
     private String registrationLink;
     private String zoomLink;
 
+    @ManyToOne
+    private File image;
+
     @ManyToMany
     private Set<Participant> participants;
 
@@ -52,6 +55,14 @@ public class Workshop {
     public Workshop() {
         this.uuid = UuidCreator.getTimeOrderedEpoch();
         this.status = WorkshopStatus.PRESET;
+    }
+
+    public File getImage() {
+        return image;
+    }
+
+    public void setImage(File image) {
+        this.image = image;
     }
 
     public UUID getUuid() {

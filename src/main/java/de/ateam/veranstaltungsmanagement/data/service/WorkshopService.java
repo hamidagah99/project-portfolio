@@ -112,6 +112,9 @@ public class WorkshopService {
         return workshopRepository.findByStatus(status);
     }
 
+    public List<Workshop> findByStatusWithTimeSlots(WorkshopStatus status) {
+        return workshopRepository.findByStatusWithTimeSlots(status);
+    }
 
     // 4. Publish a workshop
     public boolean publishWorkshop(UUID uuid) {
@@ -149,5 +152,9 @@ public class WorkshopService {
 
     public Workshop getWorkshopWithCertificates(UUID workshopUuid) {
         return workshopRepository.getByUuidWithCertificates(workshopUuid);
+    }
+
+    public int getCurrentParticipants(Workshop workshop) {
+        return workshopRepository.getByUuidWithParticipants(workshop.getUuid()).getParticipants().size();
     }
 }

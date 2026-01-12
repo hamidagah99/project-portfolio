@@ -1,4 +1,4 @@
-package de.ateam.veranstaltungsmanagement.views.workshop;
+package de.ateam.veranstaltungsmanagement.views.participant;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -29,7 +29,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class TeilnehmerUebersichtView extends VerticalLayout {
+public class ParticipantManagementView extends VerticalLayout {
 
     private final WorkshopService workshopService;
     private final ParticipantRepository participantRepository;
@@ -43,9 +43,9 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
     private ComboBox<String> roleFilter;
     private Anchor exportAnchor;
 
-    public TeilnehmerUebersichtView(WorkshopService workshopService,
-                                    ParticipantRepository participantRepository,
-                                    UserRepository userRepository) {
+    public ParticipantManagementView(WorkshopService workshopService,
+                                     ParticipantRepository participantRepository,
+                                     UserRepository userRepository) {
         this.workshopService = workshopService;
         this.participantRepository = participantRepository;
         this.userRepository = userRepository;
