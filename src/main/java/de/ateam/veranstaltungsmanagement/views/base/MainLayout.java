@@ -19,6 +19,7 @@ import de.ateam.veranstaltungsmanagement.data.service.AuthService;
 import de.ateam.veranstaltungsmanagement.views.auth.LoginView;
 import de.ateam.veranstaltungsmanagement.views.auth.LogoutConfirmDialog;
 import de.ateam.veranstaltungsmanagement.views.auth.RegisterView;
+import de.ateam.veranstaltungsmanagement.views.user.ProfileView;
 
 import java.time.LocalDate;
 import java.util.Locale;
@@ -79,6 +80,10 @@ public final class MainLayout extends AppLayout implements Translatable {
                 if (r.visible())
                     nav.addItem(new SideNavItem(r.name(), r.path(), new Icon(r.icon())));
             });
+
+            nav.addItem(new SideNavItem("Benutzerverwaltung",
+                    de.ateam.veranstaltungsmanagement.views.user.UserManagementView.class,
+                    com.vaadin.flow.component.icon.VaadinIcon.USERS.create()));
         }
 
         return nav;
@@ -109,18 +114,28 @@ public final class MainLayout extends AppLayout implements Translatable {
         layout.add(langBtn);
 
         if (VaadinSession.getCurrent().getAttribute(User.class) != null) {
-            UserProfileCard user = new UserProfileCard(VaadinSession.getCurrent().getAttribute(User.class), true);
-            user.logoutButton.addClickListener(event -> {
+            // Capturing the user object to use for navigation
+            User loggedInUser = VaadinSession.getCurrent().getAttribute(User.class);
+            UserProfileCard userCard = new UserProfileCard(loggedInUser, true);
+
+            // ADD THIS: Navigate to ProfileView when clicking the card
+            userCard.addClickListener(e -> UI.getCurrent().navigate(ProfileView.class));
+            userCard.getStyle().set("cursor", "pointer");
+
+            userCard.logoutButton.addClickListener(event -> {
                 LogoutConfirmDialog logoutConfirmDialog = new LogoutConfirmDialog(authService);
-                logoutConfirmDialog.confirmButton.addClickListener(e -> {logoutConfirmDialog.close(); authService.logout(); UI.getCurrent().navigate("");});
+                logoutConfirmDialog.confirmButton.addClickListener(e -> {
+                    logoutConfirmDialog.close();
+                    authService.logout();
+                    UI.getCurrent().navigate("");
+                });
                 logoutConfirmDialog.cancelButton.addClickListener(e -> logoutConfirmDialog.close());
                 logoutConfirmDialog.open();
             });
 
-            user.addClassNames(Margin.MEDIUM);
 
-            layout.add(user);
-
+            userCard.addClassNames(Margin.MEDIUM);
+            layout.add(userCard);
         } else {
             HorizontalLayout horizontal = new HorizontalLayout();
             Button loginButton = new Button(getTranslation("login.button"), e -> UI.getCurrent().navigate(LoginView.class));
@@ -145,4 +160,6 @@ public final class MainLayout extends AppLayout implements Translatable {
         footerLayout.removeAll();
         footerLayout.add(createFooter());
     }
+
+
 }

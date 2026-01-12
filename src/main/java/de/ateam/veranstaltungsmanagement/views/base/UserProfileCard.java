@@ -7,7 +7,10 @@ import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.server.StreamResource;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
+
+import java.io.ByteArrayInputStream;
 
 public class UserProfileCard extends HorizontalLayout {
 
@@ -53,5 +56,14 @@ public class UserProfileCard extends HorizontalLayout {
                 .set("background", "#f2f2f2")
                 .set("border-radius", "8px")
                 .set("padding", "8px 12px");
+
+
+        if (user.getProfilePicture() != null && user.getProfilePicture().length > 0) {
+            StreamResource resource = new StreamResource("avatar.png",
+                    () -> new ByteArrayInputStream(user.getProfilePicture()));
+
+
+            avatar.setImageResource(resource);
+        }
     }
 }

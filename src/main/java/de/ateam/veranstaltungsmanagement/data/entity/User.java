@@ -165,5 +165,16 @@ public class User {
         this.workshop = workshop;
     }
 
+    @Lob
+    @Column(length = 1000000) // Allows up to 1MB
+    private byte[] profilePicture;
+
+    public byte[] getProfilePicture() {
+        return profilePicture;
+    }
+
+    public void setProfilePicture(byte[] profilePicture) {
+        this.profilePicture = profilePicture;
+    }
 
 }
