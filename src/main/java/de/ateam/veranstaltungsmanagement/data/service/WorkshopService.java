@@ -131,6 +131,16 @@ public class WorkshopService {
         }).orElse(false);
     }
 
+    // Events suchen (PUBLISHED, ARCHIVED, CANCELLED)
+    public List<Workshop> searchEventWorkshops(String searchTerm) {
+        List<WorkshopStatus> eventStatuses = List.of(
+                WorkshopStatus.PUBLISHED,
+                WorkshopStatus.ARCHIVED,
+                WorkshopStatus.CANCELLED
+        );
+        return workshopRepository.searchWorkshopsByStatusList(searchTerm, eventStatuses);
+    }
+
     public List<Workshop> findAll() {
         return workshopRepository.findAll();
     }

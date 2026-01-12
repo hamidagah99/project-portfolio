@@ -14,6 +14,7 @@ import de.ateam.veranstaltungsmanagement.views.landing.DashboardView;
 import de.ateam.veranstaltungsmanagement.views.workshop.TeilnehmerUebersichtView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopCalenderView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopManagementView;
+import de.ateam.veranstaltungsmanagement.views.workshop.EventManagementView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopsDetailView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopsView;
 import de.ateam.veranstaltungsmanagement.views.workshopType.WorkshopTypeManagementView;
@@ -88,6 +89,7 @@ public class AuthService implements Translatable {
         routes.add(new AuthorizedRoute("workshops", getTranslation("workshop.view.details.title"), WorkshopsDetailView.class, false, null));
         if(user.isAdmin()) {
             routes.add(new AuthorizedRoute("workshop", getTranslation("verwalten"), WorkshopManagementView.class, true, VaadinIcon.COG));
+            routes.add(new AuthorizedRoute("event-management", "Event-Verwaltung", EventManagementView.class, true, VaadinIcon.CALENDAR_CLOCK));
             routes.add(new AuthorizedRoute("types", getTranslation("workshoptype.view.title"), WorkshopTypeManagementView.class, true, VaadinIcon.COGS));
             routes.add(new AuthorizedRoute("certificate", getTranslation("certificate.view.menu.title"), CertificateManagementView.class, true, VaadinIcon.SCALE_UNBALANCE));
             routes.add(new AuthorizedRoute("calender", getTranslation("view.calendar.title"), WorkshopCalenderView.class, true, VaadinIcon.CALENDAR_O));

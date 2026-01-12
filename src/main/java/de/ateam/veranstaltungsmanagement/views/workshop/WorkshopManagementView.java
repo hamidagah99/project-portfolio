@@ -172,7 +172,7 @@ public class WorkshopManagementView extends BaseView {
             publishBtn.setTooltipText(getTranslation("publish"));
             WorkshopStatus status = workshop.getStatus();
             if (status == null) workshop.setStatus(WorkshopStatus.DRAFT);
-            publishBtn.setEnabled(workshop.getStatus() == WorkshopStatus.DRAFT || workshop.getStatus() == WorkshopStatus.ARCHIVED || workshop.getStatus() == WorkshopStatus.CANCELLED);
+            publishBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PRESET || workshop.getStatus() == WorkshopStatus.DRAFT || workshop.getStatus() == WorkshopStatus.ARCHIVED || workshop.getStatus() == WorkshopStatus.CANCELLED);
             publishBtn.addClickListener(e -> publishWorkshop(workshop));
 
             // Button fürs Zurücknehmen /F12/

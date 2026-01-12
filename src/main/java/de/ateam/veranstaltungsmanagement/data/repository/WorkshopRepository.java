@@ -48,4 +48,10 @@ public interface WorkshopRepository extends JpaRepository<Workshop, UUID> {
 
     @Query("SELECT w FROM Workshop w LEFT JOIN FETCH w.trainers WHERE w.uuid = :uuid")
     Workshop getByUuidWithTrainers(UUID uuid);
+
+    @Query("SELECT DISTINCT w FROM Workshop w LEFT JOIN FETCH w.timeSlots WHERE w.status IN :statusList AND " +
+            "(LOWER(w.title) LIKE LOWER(CONCAT('%', :searchTerm, '%')) OR " +
+            "LOWER(w.description) LIKE LOWER(CONCAT('%', :searchTerm, '%')) OR " +
+            "LOWER(w.category) LIKE LOWER(CONCAT('%', :searchTerm, '%')))")
+    List<Workshop> searchWorkshopsByStatusList(@Param("searchTerm") String searchTerm, @Param("statusList") List<WorkshopStatus> statusList);
 }
