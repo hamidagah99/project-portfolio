@@ -7,8 +7,8 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
@@ -30,17 +30,18 @@ public class RegisterView extends BaseView {
     public RegisterView(AuthService authService, UserRepository userRepository) {
         setId("registerView");
 
-        this.setSizeFull();
-        this.setJustifyContentMode(JustifyContentMode.CENTER);
-        this.setAlignItems(FlexComponent.Alignment.CENTER);
+        setSizeFull();
+        setJustifyContentMode(JustifyContentMode.CENTER);
+        setAlignItems(FlexComponent.Alignment.CENTER);
 
         Div box = new Div();
-        box.setText(getTranslation("register.title"));
         box.getStyle().set("padding", "20px");
         box.getStyle().set("background", "#f0f0f0");
         box.getStyle().set("border-radius", "8px");
+        box.getStyle().set("max-width", "calc(100% - 40px)");
 
-        this.add(box);
+        H2 header = new H2(getTranslation("register.title"));
+        box.add(header);
 
         TextField title = new TextField("Titel");
 
@@ -123,8 +124,10 @@ public class RegisterView extends BaseView {
         submitButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         submitButton.getElement().setAttribute("autofocus", "true");
         submitButton.addClickShortcut(Key.ENTER);
+        submitButton.setWidthFull();
 
         Button switchToLogin = new Button("Login instead?", e -> UI.getCurrent().navigate(LoginView.class));
+        switchToLogin.setWidthFull();
 
         FormLayout registerForm = new FormLayout();
 
@@ -147,18 +150,13 @@ public class RegisterView extends BaseView {
         registerForm.addFormRow(email, phone);
         registerForm.addFormRow(affiliation, company);
         registerForm.addFormRow(password, confirmPassword);
-
-        HorizontalLayout footer = new HorizontalLayout(switchToLogin, submitButton);
-        footer.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
-        footer.setWidthFull();
-        footer.getStyle().set("padding-top", "10px");
-
-        registerForm.setColspan(footer, 2);
-        registerForm.add(footer);
+        registerForm.addFormRow(switchToLogin, submitButton);
 
         registerForm.setAutoResponsive(true);
 
         box.add(registerForm);
+
+        add(box);
 
         if (VaadinSession.getCurrent().getAttribute(User.class) != null) {
             LogoutConfirmDialog logoutConfirmDialog = new LogoutConfirmDialog(authService);

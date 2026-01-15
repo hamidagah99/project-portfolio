@@ -3,10 +3,12 @@ package de.ateam.veranstaltungsmanagement.views.user;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
@@ -35,10 +37,18 @@ public class ProfileView extends BaseView {
         if (currentUser == null) return;
 
         setSizeFull();
-        setPadding(true);
-        setAlignItems(Alignment.CENTER); // Centers the profile form
+        setJustifyContentMode(JustifyContentMode.CENTER);
+        setAlignItems(FlexComponent.Alignment.CENTER);
+
+        Div box = new Div();
+        box.getStyle().set("padding", "20px");
+        box.getStyle().set("background", "#f0f0f0");
+        box.getStyle().set("border-radius", "8px");
+        box.getStyle().set("display", "grid");
+        box.getStyle().set("justify-items", "center");
 
         H2 header = new H2("Mein Profil bearbeiten");
+        box.add(header);
 
         // 1. Profile Picture Preview
         Image profileImage = new Image();
@@ -47,6 +57,7 @@ public class ProfileView extends BaseView {
         profileImage.getStyle().set("border-radius", "50%");
         profileImage.getStyle().set("object-fit", "cover");
         profileImage.getStyle().set("border", "3px solid var(--lumo-primary-color)");
+        profileImage.getStyle().set("margin", "20px");
 
         // Load existing image if available
         if (currentUser.getProfilePicture() != null && currentUser.getProfilePicture().length > 0) {
@@ -54,12 +65,14 @@ public class ProfileView extends BaseView {
                     () -> new ByteArrayInputStream(currentUser.getProfilePicture()));
             profileImage.setSrc(resource);
         }
+        box.add(profileImage);
 
         // 2. Image Upload Logic
         MemoryBuffer buffer = new MemoryBuffer();
         Upload upload = new Upload(buffer);
         upload.setAcceptedFileTypes("image/jpeg", "image/png");
         upload.setDropLabel(new Span("Profilbild hierher ziehen"));
+        upload.setUploadButton(new Button("Bild hochladen"));
 
         upload.addSucceededListener(event -> {
             try {
@@ -75,19 +88,24 @@ public class ProfileView extends BaseView {
                 Notification.show("Fehler beim Verarbeiten des Bildes");
             }
         });
+        box.add(upload);
 
         //Form Fields (Defined BEFORE the Save Button to fix "Cannot Find Symbol")
         TextField firstName = new TextField("Vorname");
         firstName.setValue(currentUser.getFirstName() != null ? currentUser.getFirstName() : "");
         firstName.setWidth("350px");
+        box.add(firstName);
+
 
         TextField lastName = new TextField("Nachname");
         lastName.setValue(currentUser.getLastName() != null ? currentUser.getLastName() : "");
         lastName.setWidth("350px");
+        box.add(lastName);
 
         EmailField email = new EmailField("Email");
         email.setValue(currentUser.getEmail() != null ? currentUser.getEmail() : "");
         email.setWidth("350px");
+        box.add(email);
 
         //Save Button
         Button saveBtn = new Button("Änderungen speichern", e -> {
@@ -103,8 +121,8 @@ public class ProfileView extends BaseView {
         });
         saveBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         saveBtn.setWidth("350px");
+        box.add(saveBtn);
 
-        // Add components to the view
-        add(header, profileImage, upload, firstName, lastName, email, saveBtn);
+        add(box);
     }
 }

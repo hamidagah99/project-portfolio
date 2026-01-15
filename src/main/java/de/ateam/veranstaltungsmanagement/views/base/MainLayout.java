@@ -20,6 +20,7 @@ import de.ateam.veranstaltungsmanagement.views.auth.LoginView;
 import de.ateam.veranstaltungsmanagement.views.auth.LogoutConfirmDialog;
 import de.ateam.veranstaltungsmanagement.views.auth.RegisterView;
 import de.ateam.veranstaltungsmanagement.views.user.ProfileView;
+import de.ateam.veranstaltungsmanagement.views.user.UserProfileCard;
 
 import java.time.LocalDate;
 import java.util.Locale;

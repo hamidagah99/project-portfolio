@@ -1,4 +1,4 @@
-package de.ateam.veranstaltungsmanagement.views.base;
+package de.ateam.veranstaltungsmanagement.views.user;
 
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.button.Button;
