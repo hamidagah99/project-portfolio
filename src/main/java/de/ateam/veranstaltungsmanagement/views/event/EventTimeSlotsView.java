@@ -1,4 +1,4 @@
-package de.ateam.veranstaltungsmanagement.views.workshop;
+package de.ateam.veranstaltungsmanagement.views.event;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -22,16 +22,15 @@ import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.service.TimeSlotService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
+import de.ateam.veranstaltungsmanagement.views.workshop.TimeSlotDialog;
 import jakarta.annotation.security.RolesAllowed;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
 
-@Route(value = "workshop-timeslots", layout = MainLayout.class)
 @PageTitle("Terminverwaltung | EventFlow")
-@RolesAllowed("ADMIN")
-public class WorkshopTimeSlotsView extends VerticalLayout implements HasUrlParameter<String> {
+public class EventTimeSlotsView extends VerticalLayout implements HasUrlParameter<String> {
 
     private final TimeSlotService timeSlotService;
     private final WorkshopService workshopService;
@@ -44,7 +43,7 @@ public class WorkshopTimeSlotsView extends VerticalLayout implements HasUrlParam
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
 
-    public WorkshopTimeSlotsView(TimeSlotService timeSlotService, WorkshopService workshopService) {
+    public EventTimeSlotsView(TimeSlotService timeSlotService, WorkshopService workshopService) {
         this.timeSlotService = timeSlotService;
         this.workshopService = workshopService;
 
