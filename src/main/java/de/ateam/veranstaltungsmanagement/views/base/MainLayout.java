@@ -80,10 +80,6 @@ public final class MainLayout extends AppLayout implements Translatable {
                 if (r.visible())
                     nav.addItem(new SideNavItem(r.name(), r.path(), new Icon(r.icon())));
             });
-
-            nav.addItem(new SideNavItem("Benutzerverwaltung",
-                    de.ateam.veranstaltungsmanagement.views.user.UserManagementView.class,
-                    com.vaadin.flow.component.icon.VaadinIcon.USERS.create()));
         }
 
         return nav;

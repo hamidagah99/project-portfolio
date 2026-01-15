@@ -5,5 +5,4 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
 public class BaseView extends VerticalLayout implements Translatable {
 
-
-    }
+}

@@ -11,18 +11,15 @@ import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
-import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.StreamResource;
 import com.vaadin.flow.server.VaadinSession;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import de.ateam.veranstaltungsmanagement.views.base.BaseView;
-import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 
-@Route(value = "profile", layout = MainLayout.class)
 public class ProfileView extends BaseView {
 
     private final UserRepository userRepository;
