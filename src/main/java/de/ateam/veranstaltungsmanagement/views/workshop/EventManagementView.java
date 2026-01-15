@@ -208,8 +208,22 @@ public class EventManagementView extends BaseView {
         Button editButton = new Button(new Icon(VaadinIcon.EDIT));
         editButton.addThemeVariants(ButtonVariant.LUMO_SMALL);
         editButton.setTooltipText("Bearbeiten");
+        editButton.setEnabled(workshop.getStatus() != WorkshopStatus.ARCHIVED);
         editButton.addClickListener(e -> openFormDialog(
                 workshopService.getWorkshopWithTrainersAndCertificates(workshop.getUuid())));
+
+        // Button für Veröffentlichen / Zurück zu Entwurf
+        Button togglePublishBtn = new Button(new Icon(VaadinIcon.EXCHANGE));
+        togglePublishBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
+        if (workshop.getStatus() == WorkshopStatus.DRAFT) {
+            togglePublishBtn.setTooltipText("Veröffentlichen");
+            togglePublishBtn.addClickListener(e -> publishEvent(workshop));
+        } else {
+            togglePublishBtn.setTooltipText("Zurück zu Entwurf");
+            togglePublishBtn.addClickListener(e -> unpublishEvent(workshop));
+        }
+        togglePublishBtn.setEnabled(workshop.getStatus() == WorkshopStatus.DRAFT ||
+                workshop.getStatus() == WorkshopStatus.PUBLISHED);
 
         // Button für Absagen (nur wenn PUBLISHED)
         Button cancelBtn = new Button(new Icon(VaadinIcon.CLOSE));
@@ -226,7 +240,22 @@ public class EventManagementView extends BaseView {
                 workshop.getStatus() == WorkshopStatus.CANCELLED);
         archiveBtn.addClickListener(e -> archiveEvent(workshop));
 
-        actions.add(editButton, cancelBtn, archiveBtn);
+        // Button für Wiederherstellen (De-Archivieren)
+        Button unarchiveBtn = new Button(new Icon(VaadinIcon.REFRESH));
+        unarchiveBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
+        unarchiveBtn.setTooltipText("Wiederherstellen");
+        unarchiveBtn.setEnabled(workshop.getStatus() == WorkshopStatus.ARCHIVED);
+        unarchiveBtn.addClickListener(e -> unarchiveEvent(workshop));
+
+        // Button für Reaktivieren (nach Absage)
+        Button reactivateBtn = new Button(new Icon(VaadinIcon.CHECK));
+        reactivateBtn.addThemeVariants(ButtonVariant.LUMO_SUCCESS, ButtonVariant.LUMO_SMALL);
+        reactivateBtn.setTooltipText("Reaktivieren");
+        reactivateBtn.setEnabled(workshop.getStatus() == WorkshopStatus.CANCELLED);
+        reactivateBtn.addClickListener(e -> reactivateEvent(workshop));
+
+        actions.add(timeSlotsBtn, participantsBtn, editButton, togglePublishBtn, reactivateBtn, cancelBtn, archiveBtn, unarchiveBtn);
+
         return actions;
     }
 
@@ -278,6 +307,74 @@ public class EventManagementView extends BaseView {
             workshop.setStatus(WorkshopStatus.ARCHIVED);
             workshopService.saveWorkshop(workshop);
             Notification.show("Event wurde archiviert", 3000, Notification.Position.MIDDLE)
+                    .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+            updateGrid();
+        });
+        dialog.open();
+    }
+
+    private void publishEvent(Workshop workshop) {
+        ConfirmDialog dialog = new ConfirmDialog();
+        dialog.setHeader("Event veröffentlichen");
+        dialog.setText("Möchten Sie das Event \"" + workshop.getTitle() + "\" veröffentlichen?");
+        dialog.setCancelable(true);
+        dialog.setCancelText("Abbrechen");
+        dialog.setConfirmText("Veröffentlichen");
+        dialog.addConfirmListener(e -> {
+            workshop.setStatus(WorkshopStatus.PUBLISHED);
+            workshopService.saveWorkshop(workshop);
+            Notification.show("Event wurde veröffentlicht", 3000, Notification.Position.MIDDLE)
+                    .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+            updateGrid();
+        });
+        dialog.open();
+    }
+
+    private void unpublishEvent(Workshop workshop) {
+        ConfirmDialog dialog = new ConfirmDialog();
+        dialog.setHeader("Event zurücksetzen");
+        dialog.setText("Möchten Sie das Event \"" + workshop.getTitle() + "\" zurück in den Entwurf-Status setzen?");
+        dialog.setCancelable(true);
+        dialog.setCancelText("Abbrechen");
+        dialog.setConfirmText("Zurücksetzen");
+        dialog.addConfirmListener(e -> {
+            workshop.setStatus(WorkshopStatus.DRAFT);
+            workshopService.saveWorkshop(workshop);
+            Notification.show("Event ist wieder ein Entwurf", 3000, Notification.Position.MIDDLE)
+                    .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+            updateGrid();
+        });
+        dialog.open();
+    }
+
+    private void unarchiveEvent(Workshop workshop) {
+        ConfirmDialog dialog = new ConfirmDialog();
+        dialog.setHeader("Event wiederherstellen");
+        dialog.setText("Möchten Sie das Event \"" + workshop.getTitle() + "\" wiederherstellen? " +
+                "Das Event wird wieder als 'Aktiv' markiert.");
+        dialog.setCancelable(true);
+        dialog.setCancelText("Abbrechen");
+        dialog.setConfirmText("Wiederherstellen");
+        dialog.addConfirmListener(e -> {
+            workshop.setStatus(WorkshopStatus.PUBLISHED);
+            workshopService.saveWorkshop(workshop);
+            Notification.show("Event wurde wiederhergestellt", 3000, Notification.Position.MIDDLE)
+                    .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+            updateGrid();
+        });
+        dialog.open();
+    }
+    private void reactivateEvent(Workshop workshop) {
+        ConfirmDialog dialog = new ConfirmDialog();
+        dialog.setHeader("Event reaktivieren");
+        dialog.setText("Möchten Sie das abgesagte Event \"" + workshop.getTitle() + "\" wieder aktivieren?");
+        dialog.setCancelable(true);
+        dialog.setCancelText("Abbrechen");
+        dialog.setConfirmText("Reaktivieren");
+        dialog.addConfirmListener(e -> {
+            workshop.setStatus(WorkshopStatus.PUBLISHED);
+            workshopService.saveWorkshop(workshop);
+            Notification.show("Event wurde reaktiviert", 3000, Notification.Position.MIDDLE)
                     .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
             updateGrid();
         });
