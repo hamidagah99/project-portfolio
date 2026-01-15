@@ -9,12 +9,10 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
-import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 
-@Route(value = "users", layout = de.ateam.veranstaltungsmanagement.views.base.MainLayout.class)
 public class UserManagementView extends BaseView {
 
     private final UserRepository userRepository;
