@@ -148,18 +148,6 @@ public class WorkshopManagementView extends BaseView {
                 .setSortable(true);
 
 
-        //
-        grid.addComponentColumn(workshop -> {
-            Button manageParticipantsBtn = new Button(new Icon(VaadinIcon.USERS));
-            manageParticipantsBtn.addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_CONTRAST);
-            manageParticipantsBtn.setTooltipText("Teilnehmer verwalten");
-
-            // Navigation zur Teilnehmerübersicht
-            manageParticipantsBtn.addClickListener(e -> e.getSource().getUI().ifPresent(ui ->
-                    ui.navigate(TeilnehmerUebersichtView.class)
-            ));
-            return manageParticipantsBtn;
-        }).setHeader("Teilnehmer").setAutoWidth(true).setFlexGrow(0);
 
         // Implementierung für /F11/ und /F12/
         grid.addComponentColumn(workshop -> {
@@ -172,15 +160,9 @@ public class WorkshopManagementView extends BaseView {
             publishBtn.setTooltipText(getTranslation("publish"));
             WorkshopStatus status = workshop.getStatus();
             if (status == null) workshop.setStatus(WorkshopStatus.DRAFT);
-            publishBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PRESET || workshop.getStatus() == WorkshopStatus.DRAFT || workshop.getStatus() == WorkshopStatus.ARCHIVED || workshop.getStatus() == WorkshopStatus.CANCELLED);
+            publishBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PRESET);
             publishBtn.addClickListener(e -> publishWorkshop(workshop));
 
-            // Button fürs Zurücknehmen /F12/
-            Button cancelBtn = new Button(new Icon(VaadinIcon.CLOSE));
-            cancelBtn.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_SMALL);
-            cancelBtn.setTooltipText(getTranslation("wdraw"));
-            cancelBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PUBLISHED);
-            cancelBtn.addClickListener(e -> cancelWorkshop(workshop));
 
             // Button für Duplizieren /F13/
             Button duplicateBtn = new Button(new Icon(VaadinIcon.COPY));
@@ -198,7 +180,7 @@ public class WorkshopManagementView extends BaseView {
             deleteButton.setTooltipText(getTranslation("del"));
             deleteButton.addClickListener(e -> deleteWorkshop(workshop));
 
-            actions.add(publishBtn, cancelBtn, duplicateBtn, editButton, deleteButton);
+            actions.add(publishBtn, duplicateBtn, editButton, deleteButton);
             return actions;
 
 
@@ -249,7 +231,7 @@ public class WorkshopManagementView extends BaseView {
         dialog.setCancelText(getTranslation("cancel"));
         dialog.setConfirmText(getTranslation("publish"));
         dialog.addConfirmListener(e -> {
-            boolean success = workshopService.publishWorkshop(workshop.getUuid());
+            boolean success = workshopService.publishWorkshop(workshop);
             if (success) {
                 Notification.show(getTranslation("wspub"), 3000, Notification.Position.MIDDLE)
                         .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
@@ -297,7 +279,7 @@ public class WorkshopManagementView extends BaseView {
         dialog.addConfirmListener(e -> {
             try {
                 // Aufruf der Backend-Logik
-                Workshop duplicated = workshopService.duplicateWorkshop(originalWorkshop);
+                Workshop duplicated = workshopService.duplicateWorkshop(originalWorkshop, true);
 
                 if (duplicated != null) {
                     Notification.show(" \"" + duplicated.getTitle() + getTranslation("ws.succ"),

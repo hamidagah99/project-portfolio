@@ -62,7 +62,7 @@ public class WorkshopService {
     }
 
     @Transactional
-    public Workshop duplicateWorkshop(Workshop originalWorkshop) {
+    public Workshop duplicateWorkshop(Workshop originalWorkshop, boolean changeName) {
         if (originalWorkshop == null) {
             return null;
         }
@@ -71,7 +71,11 @@ public class WorkshopService {
         Workshop newWorkshop = new Workshop();
 
         // 2. Copy all relevant metadata
-        newWorkshop.setTitle("KOPIE - " + originalWorkshop.getTitle());
+        if (changeName)
+            newWorkshop.setTitle("KOPIE - " + originalWorkshop.getTitle());
+        else
+            newWorkshop.setTitle(originalWorkshop.getTitle());
+        newWorkshop.setStatus(originalWorkshop.getStatus());
         newWorkshop.setDescription(originalWorkshop.getDescription());
         newWorkshop.setFormat(originalWorkshop.getFormat());
         newWorkshop.setWorkshopType(originalWorkshop.getWorkshopType());
@@ -87,16 +91,11 @@ public class WorkshopService {
         // 3. Copy collections (Trainer, Certificate, Goals)
         newWorkshop.setTrainers(originalWorkshop.getTrainers());
         newWorkshop.setCertificates(originalWorkshop.getCertificates());
-        newWorkshop.setLearningGoals(originalWorkshop.getLearningGoals());
+        newWorkshop.setLearningGoal1(originalWorkshop.getLearningGoal1());
+        newWorkshop.setLearningGoal2(originalWorkshop.getLearningGoal2());
+        newWorkshop.setLearningGoal3(originalWorkshop.getLearningGoal3());
 
-        // 4. F13 Post-Condition: Set status to DRAFT
-        newWorkshop.setStatus(de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus.DRAFT);
-
-        // 5. Essential: Do NOT copy time slots or participants
-        newWorkshop.setTimeSlots(null);
-        newWorkshop.setParticipants(null);
-
-        // 6. Save the new workshop
+        // 4. Save the new workshop
         return workshopRepository.save(newWorkshop);
     }
 
@@ -114,10 +113,10 @@ public class WorkshopService {
 
 
     // 4. Publish a workshop
-    public boolean publishWorkshop(UUID uuid) {
-        return workshopRepository.findById(uuid).map(workshop -> {
-            workshop.setStatus(WorkshopStatus.PUBLISHED);
-            workshopRepository.save(workshop);
+    public boolean publishWorkshop(Workshop workshop) {
+        return workshopRepository.findById(duplicateWorkshop(workshop, false).getUuid()).map(w -> {
+            w.setStatus(WorkshopStatus.PUBLISHED);
+            workshopRepository.save(w);
             return true;
         }).orElse(false);
     }

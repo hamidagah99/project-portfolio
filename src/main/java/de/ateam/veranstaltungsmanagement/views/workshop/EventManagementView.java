@@ -17,7 +17,6 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
-import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
 import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
@@ -26,15 +25,10 @@ import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.Route;
-import jakarta.annotation.security.RolesAllowed;
-import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 
 import java.time.format.DateTimeFormatter;
 import java.util.stream.Collectors;
 
-@Route(value = "event-management", layout = MainLayout.class)
-@RolesAllowed({"ADMIN", "CERTIFICATE_COORDINATOR"})
 @PageTitle("Event-Verwaltung")
 
 public class EventManagementView extends BaseView {
