@@ -1,6 +1,5 @@
 package de.ateam.veranstaltungsmanagement.views.auth;
 
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
@@ -12,7 +11,7 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.server.VaadinSession;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.service.AuthService;
-import de.ateam.veranstaltungsmanagement.views.base.UserProfileCard;
+import de.ateam.veranstaltungsmanagement.views.user.UserProfileCard;
 
 public class LogoutConfirmDialog extends Dialog {
 

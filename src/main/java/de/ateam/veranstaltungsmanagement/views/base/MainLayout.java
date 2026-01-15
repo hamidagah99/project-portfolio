@@ -20,6 +20,7 @@ import de.ateam.veranstaltungsmanagement.views.auth.LoginView;
 import de.ateam.veranstaltungsmanagement.views.auth.LogoutConfirmDialog;
 import de.ateam.veranstaltungsmanagement.views.auth.RegisterView;
 import de.ateam.veranstaltungsmanagement.views.user.ProfileView;
+import de.ateam.veranstaltungsmanagement.views.user.UserProfileCard;
 
 import java.time.LocalDate;
 import java.util.Locale;
@@ -118,6 +119,8 @@ public final class MainLayout extends AppLayout implements Translatable {
             userCard.addClickListener(e -> UI.getCurrent().navigate(ProfileView.class));
             userCard.getStyle().set("cursor", "pointer");
 
+            userCard.avatar.getStyle().set("cursor", "pointer");
+
             userCard.logoutButton.addClickListener(event -> {
                 LogoutConfirmDialog logoutConfirmDialog = new LogoutConfirmDialog(authService);
                 logoutConfirmDialog.confirmButton.addClickListener(e -> {
@@ -128,7 +131,6 @@ public final class MainLayout extends AppLayout implements Translatable {
                 logoutConfirmDialog.cancelButton.addClickListener(e -> logoutConfirmDialog.close());
                 logoutConfirmDialog.open();
             });
-
 
             userCard.addClassNames(Margin.MEDIUM);
             layout.add(userCard);
