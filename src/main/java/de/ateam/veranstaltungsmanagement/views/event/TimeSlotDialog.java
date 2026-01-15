@@ -1,4 +1,4 @@
-package de.ateam.veranstaltungsmanagement.views.workshop;
+package de.ateam.veranstaltungsmanagement.views.event;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;

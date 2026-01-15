@@ -16,14 +16,10 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEvent;
 import com.vaadin.flow.router.HasUrlParameter;
 import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.Route;
 import de.ateam.veranstaltungsmanagement.data.entity.TimeSlot;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
 import de.ateam.veranstaltungsmanagement.data.service.TimeSlotService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
-import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
-import de.ateam.veranstaltungsmanagement.views.workshop.TimeSlotDialog;
-import jakarta.annotation.security.RolesAllowed;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
