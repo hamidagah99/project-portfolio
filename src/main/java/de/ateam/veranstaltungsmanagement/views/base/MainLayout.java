@@ -123,6 +123,8 @@ public final class MainLayout extends AppLayout implements Translatable {
             userCard.addClickListener(e -> UI.getCurrent().navigate(ProfileView.class));
             userCard.getStyle().set("cursor", "pointer");
 
+            userCard.avatar.getStyle().set("cursor", "pointer");
+
             userCard.logoutButton.addClickListener(event -> {
                 LogoutConfirmDialog logoutConfirmDialog = new LogoutConfirmDialog(authService);
                 logoutConfirmDialog.confirmButton.addClickListener(e -> {
@@ -133,7 +135,6 @@ public final class MainLayout extends AppLayout implements Translatable {
                 logoutConfirmDialog.cancelButton.addClickListener(e -> logoutConfirmDialog.close());
                 logoutConfirmDialog.open();
             });
-
 
             userCard.addClassNames(Margin.MEDIUM);
             layout.add(userCard);
