@@ -40,8 +40,8 @@ public interface WorkshopRepository extends JpaRepository<Workshop, UUID> {
     @Query("SELECT w FROM Workshop w LEFT JOIN FETCH w.timeSlots")
     List<Workshop> findAllWithTimeSlots();
 
-    @Query("SELECT w FROM Workshop w LEFT JOIN FETCH w.trainers LEFT JOIN FETCH w.certificates WHERE w.uuid = :uuid")
-    Workshop getByUuidWithTrainersAndCertificates(UUID uuid);
+    @Query("SELECT w FROM Workshop w LEFT JOIN FETCH w.trainers t LEFT JOIN FETCH t.user LEFT JOIN FETCH w.certificates WHERE w.uuid = :uuid")
+    Workshop getByUuidWithTrainersAndCertificates(@Param("uuid") UUID uuid);
 
     @Query("SELECT w FROM Workshop w LEFT JOIN FETCH w.certificates WHERE w.uuid = :uuid")
     Workshop getByUuidWithCertificates(UUID uuid);

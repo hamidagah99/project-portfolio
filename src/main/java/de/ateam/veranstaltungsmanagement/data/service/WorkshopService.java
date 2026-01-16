@@ -114,7 +114,9 @@ public class WorkshopService {
 
     // 4. Publish a workshop
     public boolean publishWorkshop(Workshop workshop) {
-        return workshopRepository.findById(duplicateWorkshop(workshop, false).getUuid()).map(w -> {
+        Workshop workshopWithDetails = workshopRepository.getByUuidWithTrainersAndCertificates(workshop.getUuid());
+
+        return workshopRepository.findById(duplicateWorkshop(workshopWithDetails, false).getUuid()).map(w -> {
             w.setStatus(WorkshopStatus.PUBLISHED);
             workshopRepository.save(w);
             return true;
