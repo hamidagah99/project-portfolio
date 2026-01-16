@@ -365,20 +365,39 @@ public class ParticipantManagementView extends VerticalLayout {
         workshopBox.setItemLabelGenerator(Workshop::getTitle);
 
         // Die aktuell zugeordneten Workshops des Teilnehmers vorselektieren
-        if (participant.getWorkshop() != null) {
-            workshopBox.setValue(new HashSet<>(participant.getWorkshop()));
-        }
+        // WICHTIG: Null-Check, falls die Liste leer ist
+        Set<Workshop> currentWorkshops = participant.getWorkshop() != null
+                ? new HashSet<>(participant.getWorkshop())
+                : new HashSet<>();
+
+        workshopBox.setValue(currentWorkshops);
 
         Button saveBtn = new Button("Speichern", e -> {
-            // Hinzufügen/Entfernen Logik:
-            // Die neue Auswahl aus der ComboBox überschreibt die alte Liste
-            participant.setWorkshop(new HashSet<>(workshopBox.getValue()));
+            Set<Workshop> selectedWorkshops = workshopBox.getValue();
 
-            // Speichern der Änderung in der Datenbank
-            participantRepository.saveAndFlush(participant);
+            // 1. Berechnen, was HINZUGEFÜGT wurde (Selected - Current)
+            Set<Workshop> toAdd = new HashSet<>(selectedWorkshops);
+            toAdd.removeAll(currentWorkshops);
+
+            // 2. Berechnen, was ENTFERNT wurde (Current - Selected)
+            Set<Workshop> toRemove = new HashSet<>(currentWorkshops);
+            toRemove.removeAll(selectedWorkshops);
+
+            // 3. Änderungen über den Service durchführen
+            // Hinzufügen:
+            for (Workshop w : toAdd) {
+                // Der Service erwartet UUID und User
+                workshopService.addParticipant(w.getUuid(), participant.getUser());
+            }
+
+            // Entfernen:
+            for (Workshop w : toRemove) {
+                // Der Service erwartet UUID und Participant
+                workshopService.removeParticipant(w.getUuid(), participant);
+            }
 
             Notification.show("Workshop-Zuordnung erfolgreich aktualisiert");
-            refreshGrid(); // Grid aktualisieren, um Änderungen anzuzeigen
+            refreshGrid(); // Grid aktualisieren
             dialog.close();
         });
         saveBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
@@ -390,5 +409,4 @@ public class ParticipantManagementView extends VerticalLayout {
         dialog.getFooter().add(cancelBtn, saveBtn);
 
         dialog.open();
-    }
-}
+    }}
