@@ -137,7 +137,8 @@ public class WorkshopService {
         List<WorkshopStatus> eventStatuses = List.of(
                 WorkshopStatus.PUBLISHED,
                 WorkshopStatus.ARCHIVED,
-                WorkshopStatus.CANCELLED
+                WorkshopStatus.CANCELLED,
+                WorkshopStatus.DRAFT
         );
         return workshopRepository.searchWorkshopsByStatusList(searchTerm, eventStatuses);
     }

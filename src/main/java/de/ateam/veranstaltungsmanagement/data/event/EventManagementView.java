@@ -1,4 +1,4 @@
-package de.ateam.veranstaltungsmanagement.views.workshop;
+package de.ateam.veranstaltungsmanagement.data.event;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
@@ -25,6 +25,8 @@ import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 import com.vaadin.flow.router.PageTitle;
+import de.ateam.veranstaltungsmanagement.views.workshop.TeilnehmerUebersichtView;
+import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopFormatDialog;
 
 import java.time.format.DateTimeFormatter;
 import java.util.stream.Collectors;
@@ -201,7 +203,7 @@ public class EventManagementView extends BaseView {
         participantsBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
         participantsBtn.setTooltipText("Teilnehmer verwalten");
         participantsBtn.addClickListener(e -> {
-            getUI().ifPresent(ui -> ui.navigate("workshop-participants/" + workshop.getUuid().toString()));
+            getUI().ifPresent(ui -> ui.navigate(TeilnehmerUebersichtView.class));
         });
 
         // Button für Bearbeiten
@@ -225,36 +227,38 @@ public class EventManagementView extends BaseView {
         togglePublishBtn.setEnabled(workshop.getStatus() == WorkshopStatus.DRAFT ||
                 workshop.getStatus() == WorkshopStatus.PUBLISHED);
 
-        // Button für Absagen (nur wenn PUBLISHED)
-        Button cancelBtn = new Button(new Icon(VaadinIcon.CLOSE));
-        cancelBtn.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_SMALL);
-        cancelBtn.setTooltipText("Event absagen");
-        cancelBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PUBLISHED);
-        cancelBtn.addClickListener(e -> cancelEvent(workshop));
 
-        // Button für Archivieren
-        Button archiveBtn = new Button(new Icon(VaadinIcon.ARCHIVE));
-        archiveBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
-        archiveBtn.setTooltipText("Archivieren");
-        archiveBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PUBLISHED ||
+        Button toggleArchiveBtn = new Button(new Icon(VaadinIcon.ARCHIVE));
+        toggleArchiveBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
+        if (workshop.getStatus() == WorkshopStatus.ARCHIVED) {
+            toggleArchiveBtn.setIcon(new Icon(VaadinIcon.REFRESH));
+            toggleArchiveBtn.setTooltipText("Wiederherstellen");
+            toggleArchiveBtn.addClickListener(e -> unarchiveEvent(workshop));
+        } else {
+            toggleArchiveBtn.setTooltipText("Archivieren");
+            toggleArchiveBtn.addClickListener(e -> archiveEvent(workshop));
+        }
+        toggleArchiveBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PUBLISHED ||
+                workshop.getStatus() == WorkshopStatus.CANCELLED ||
+                workshop.getStatus() == WorkshopStatus.ARCHIVED);
+
+        // Button für Absagen / Reaktivieren
+        Button toggleCancelBtn = new Button(new Icon(VaadinIcon.CLOSE));
+        toggleCancelBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
+        if (workshop.getStatus() == WorkshopStatus.CANCELLED) {
+            toggleCancelBtn.setIcon(new Icon(VaadinIcon.CHECK));
+            toggleCancelBtn.addThemeVariants(ButtonVariant.LUMO_SUCCESS, ButtonVariant.LUMO_SMALL);
+            toggleCancelBtn.setTooltipText("Reaktivieren");
+            toggleCancelBtn.addClickListener(e -> reactivateEvent(workshop));
+        } else {
+            toggleCancelBtn.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_SMALL);
+            toggleCancelBtn.setTooltipText("Event absagen");
+            toggleCancelBtn.addClickListener(e -> cancelEvent(workshop));
+        }
+        toggleCancelBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PUBLISHED ||
                 workshop.getStatus() == WorkshopStatus.CANCELLED);
-        archiveBtn.addClickListener(e -> archiveEvent(workshop));
 
-        // Button für Wiederherstellen (De-Archivieren)
-        Button unarchiveBtn = new Button(new Icon(VaadinIcon.REFRESH));
-        unarchiveBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
-        unarchiveBtn.setTooltipText("Wiederherstellen");
-        unarchiveBtn.setEnabled(workshop.getStatus() == WorkshopStatus.ARCHIVED);
-        unarchiveBtn.addClickListener(e -> unarchiveEvent(workshop));
-
-        // Button für Reaktivieren (nach Absage)
-        Button reactivateBtn = new Button(new Icon(VaadinIcon.CHECK));
-        reactivateBtn.addThemeVariants(ButtonVariant.LUMO_SUCCESS, ButtonVariant.LUMO_SMALL);
-        reactivateBtn.setTooltipText("Reaktivieren");
-        reactivateBtn.setEnabled(workshop.getStatus() == WorkshopStatus.CANCELLED);
-        reactivateBtn.addClickListener(e -> reactivateEvent(workshop));
-
-        actions.add(timeSlotsBtn, participantsBtn, editButton, togglePublishBtn, reactivateBtn, cancelBtn, archiveBtn, unarchiveBtn);
+        actions.add(timeSlotsBtn, participantsBtn, editButton, togglePublishBtn, toggleArchiveBtn, toggleCancelBtn);
 
         return actions;
     }

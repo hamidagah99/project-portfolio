@@ -14,7 +14,7 @@ import de.ateam.veranstaltungsmanagement.views.landing.DashboardView;
 import de.ateam.veranstaltungsmanagement.views.workshop.TeilnehmerUebersichtView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopCalenderView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopManagementView;
-import de.ateam.veranstaltungsmanagement.views.workshop.EventManagementView;
+import de.ateam.veranstaltungsmanagement.data.event.EventManagementView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopsDetailView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopsView;
 import de.ateam.veranstaltungsmanagement.views.workshopType.WorkshopTypeManagementView;

@@ -29,6 +29,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import com.vaadin.flow.router.Route;
+
+@Route("workshop-participants")
 public class TeilnehmerUebersichtView extends VerticalLayout {
 
     private final WorkshopService workshopService;
@@ -388,6 +391,7 @@ public class TeilnehmerUebersichtView extends VerticalLayout {
         VerticalLayout layout = new VerticalLayout(workshopBox);
         dialog.add(layout);
         dialog.getFooter().add(cancelBtn, saveBtn);
+
 
         dialog.open();
     }
