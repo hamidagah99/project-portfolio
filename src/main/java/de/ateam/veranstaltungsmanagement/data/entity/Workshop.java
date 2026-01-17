@@ -41,14 +41,15 @@ public class Workshop {
     @ManyToMany
     private Set<Certificate> certificates;
 
-    @ManyToMany
-    private Set<LearningGoal> learningGoals;
-
     @ManyToOne
     private WorkshopType workshopType;
 
     @ManyToOne
     private User federfuehrung;
+
+    private String learningGoal1;
+    private String learningGoal2;
+    private String learningGoal3;
 
     private WorkshopStatus status;
 
@@ -145,14 +146,6 @@ public class Workshop {
         this.registrationLink = registrationLink;
     }
 
-    public Set<LearningGoal> getLearningGoals() {
-        return learningGoals;
-    }
-
-    public void setLearningGoals(Set<LearningGoal> learningGoals) {
-        this.learningGoals = learningGoals;
-    }
-
     public WorkshopStatus getStatus() {
         return status;
     }
@@ -232,13 +225,7 @@ public class Workshop {
     public void setZoomLink(String zoomLink) {
         this.zoomLink = zoomLink;
     }
-    // Inside Workshop.java
 
-    private String learningGoal1;
-    private String learningGoal2;
-    private String learningGoal3;
-
-    // Getters and Setters
     public String getLearningGoal1() {
         return learningGoal1;
     }

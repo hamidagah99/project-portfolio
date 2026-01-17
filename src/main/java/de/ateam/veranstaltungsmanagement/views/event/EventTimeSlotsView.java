@@ -25,16 +25,16 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
 
-@PageTitle("Terminverwaltung | EventFlow")
+@PageTitle("Terminverwaltung")
 public class EventTimeSlotsView extends VerticalLayout implements HasUrlParameter<String> {
 
     private final TimeSlotService timeSlotService;
     private final WorkshopService workshopService;
 
     private Grid<TimeSlot> grid;
-    private H2 title;
+    private final H2 title;
     private Workshop currentWorkshop;
-    private TimeSlotDialog timeSlotDialog;
+    private final TimeSlotDialog timeSlotDialog;
 
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
@@ -88,9 +88,7 @@ public class EventTimeSlotsView extends VerticalLayout implements HasUrlParamete
         });
 
         Button backButton = new Button("Zurück zur Übersicht", new Icon(VaadinIcon.ARROW_LEFT));
-        backButton.addClickListener(e -> {
-            getUI().ifPresent(ui -> ui.navigate("workshop-management"));
-        });
+        backButton.addClickListener(e -> getUI().ifPresent(ui -> ui.navigate(EventManagementView.class)));
 
         HorizontalLayout toolbar = new HorizontalLayout(backButton, addButton);
         toolbar.setSpacing(true);

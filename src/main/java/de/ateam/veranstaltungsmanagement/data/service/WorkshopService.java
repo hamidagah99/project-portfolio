@@ -3,6 +3,7 @@ package de.ateam.veranstaltungsmanagement.data.service;
 import de.ateam.veranstaltungsmanagement.data.entity.Participant;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.enums.ParticipantStatus;
 import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
 import de.ateam.veranstaltungsmanagement.data.repository.ParticipantRepository;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
@@ -62,16 +63,23 @@ public class WorkshopService {
     }
 
     @Transactional
-    public Workshop duplicateWorkshop(Workshop originalWorkshop) {
+    public Workshop duplicateWorkshop(Workshop originalWorkshop, boolean changeName) {
         if (originalWorkshop == null) {
             return null;
         }
+
+        // Get the fully loaded workshop
+        originalWorkshop = workshopRepository.getByUuidWithTrainersAndCertificates(originalWorkshop.getUuid());
 
         // 1. Create a brand-new Workshop instance
         Workshop newWorkshop = new Workshop();
 
         // 2. Copy all relevant metadata
-        newWorkshop.setTitle("KOPIE - " + originalWorkshop.getTitle());
+        if (changeName)
+            newWorkshop.setTitle("KOPIE - " + originalWorkshop.getTitle());
+        else
+            newWorkshop.setTitle(originalWorkshop.getTitle());
+        newWorkshop.setStatus(originalWorkshop.getStatus());
         newWorkshop.setDescription(originalWorkshop.getDescription());
         newWorkshop.setFormat(originalWorkshop.getFormat());
         newWorkshop.setWorkshopType(originalWorkshop.getWorkshopType());
@@ -87,16 +95,11 @@ public class WorkshopService {
         // 3. Copy collections (Trainer, Certificate, Goals)
         newWorkshop.setTrainers(originalWorkshop.getTrainers());
         newWorkshop.setCertificates(originalWorkshop.getCertificates());
-        newWorkshop.setLearningGoals(originalWorkshop.getLearningGoals());
+        newWorkshop.setLearningGoal1(originalWorkshop.getLearningGoal1());
+        newWorkshop.setLearningGoal2(originalWorkshop.getLearningGoal2());
+        newWorkshop.setLearningGoal3(originalWorkshop.getLearningGoal3());
 
-        // 4. F13 Post-Condition: Set status to DRAFT
-        newWorkshop.setStatus(de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus.DRAFT);
-
-        // 5. Essential: Do NOT copy time slots or participants
-        newWorkshop.setTimeSlots(null);
-        newWorkshop.setParticipants(null);
-
-        // 6. Save the new workshop
+        // 4. Save the new workshop
         return workshopRepository.save(newWorkshop);
     }
 
@@ -117,10 +120,12 @@ public class WorkshopService {
     }
 
     // 4. Publish a workshop
-    public boolean publishWorkshop(UUID uuid) {
-        return workshopRepository.findById(uuid).map(workshop -> {
-            workshop.setStatus(WorkshopStatus.PUBLISHED);
-            workshopRepository.save(workshop);
+    public boolean publishWorkshop(Workshop workshop) {
+        Workshop workshopWithDetails = workshopRepository.getByUuidWithTrainersAndCertificates(workshop.getUuid());
+
+        return workshopRepository.findById(duplicateWorkshop(workshopWithDetails, false).getUuid()).map(w -> {
+            w.setStatus(WorkshopStatus.PUBLISHED);
+            workshopRepository.save(w);
             return true;
         }).orElse(false);
     }
@@ -132,6 +137,17 @@ public class WorkshopService {
             workshopRepository.save(workshop);
             return true;
         }).orElse(false);
+    }
+
+    // Events suchen (PUBLISHED, ARCHIVED, CANCELLED)
+    public List<Workshop> searchEventWorkshops(String searchTerm) {
+        List<WorkshopStatus> eventStatuses = List.of(
+                WorkshopStatus.PUBLISHED,
+                WorkshopStatus.ARCHIVED,
+                WorkshopStatus.CANCELLED,
+                WorkshopStatus.DRAFT
+        );
+        return workshopRepository.searchWorkshopsByStatusList(searchTerm, eventStatuses);
     }
 
     public List<Workshop> findAll() {
@@ -154,7 +170,7 @@ public class WorkshopService {
         return workshopRepository.getByUuidWithCertificates(workshopUuid);
     }
 
-    public int getCurrentParticipants(Workshop workshop) {
-        return workshopRepository.getByUuidWithParticipants(workshop.getUuid()).getParticipants().size();
+    public int getRegisteredParticipants(Workshop workshop) {
+        return workshopRepository.getByUuidWithParticipants(workshop.getUuid()).getParticipants().stream().filter(participant -> participant.getStatus() == ParticipantStatus.REGISTERED).toList().size();
     }
 }

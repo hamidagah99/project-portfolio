@@ -408,5 +408,7 @@ public class ParticipantManagementView extends VerticalLayout {
         dialog.add(layout);
         dialog.getFooter().add(cancelBtn, saveBtn);
 
+
         dialog.open();
-    }}
+    }
+}
