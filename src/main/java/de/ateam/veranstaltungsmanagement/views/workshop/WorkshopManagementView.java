@@ -24,7 +24,6 @@ import de.ateam.veranstaltungsmanagement.data.service.TrainerService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 import de.ateam.veranstaltungsmanagement.views.base.BaseView;
-import de.ateam.veranstaltungsmanagement.views.participant.ParticipantManagementView;
 
 import java.util.stream.Collectors;
 
@@ -148,20 +147,6 @@ public class WorkshopManagementView extends BaseView {
                 .setHeader(getTranslation("cert"))
                 .setSortable(true);
 
-
-        //
-        grid.addComponentColumn(workshop -> {
-            Button manageParticipantsBtn = new Button(new Icon(VaadinIcon.USERS));
-            manageParticipantsBtn.addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_CONTRAST);
-            manageParticipantsBtn.setTooltipText("Teilnehmer verwalten");
-
-            // Navigation zur Teilnehmerübersicht
-            manageParticipantsBtn.addClickListener(e -> e.getSource().getUI().ifPresent(ui ->
-                    ui.navigate(ParticipantManagementView.class)
-            ));
-            return manageParticipantsBtn;
-        }).setHeader("Teilnehmer").setAutoWidth(true).setFlexGrow(0);
-
         // Implementierung für /F11/ und /F12/
         grid.addComponentColumn(workshop -> {
             HorizontalLayout actions = new HorizontalLayout();
@@ -175,7 +160,6 @@ public class WorkshopManagementView extends BaseView {
             if (status == null) workshop.setStatus(WorkshopStatus.DRAFT);
             publishBtn.setEnabled(workshop.getStatus() == WorkshopStatus.PRESET);
             publishBtn.addClickListener(e -> publishWorkshop(workshop));
-
 
             // Button für Duplizieren /F13/
             Button duplicateBtn = new Button(new Icon(VaadinIcon.COPY));
@@ -195,8 +179,6 @@ public class WorkshopManagementView extends BaseView {
 
             actions.add(publishBtn, duplicateBtn, editButton, deleteButton);
             return actions;
-
-
         })
 
                 .setHeader(getTranslation("header.action"))
@@ -257,27 +239,6 @@ public class WorkshopManagementView extends BaseView {
         dialog.open();
     }
 
-    // /F12/ Workshop zurücknehmen
-    private void cancelWorkshop(Workshop workshop) {
-        ConfirmDialog dialog = new ConfirmDialog();
-        dialog.setHeader("Workshop zurücknehmen");
-        dialog.setText(workshop.getTitle() +getTranslation( "frage.withdraw"));
-        dialog.setCancelable(true);
-        dialog.setCancelText(getTranslation("cancel"));
-        dialog.setConfirmText(getTranslation("withdraw"));
-        dialog.addConfirmListener(e -> {
-            boolean success = workshopService.cancelWorkshop(workshop.getUuid());
-            if (success) {
-                Notification.show(getTranslation("wswithdraw"), 3000, Notification.Position.MIDDLE)
-                        .addThemeVariants(NotificationVariant.LUMO_SUCCESS);
-                updateGrid();
-            } else {
-                Notification.show(getTranslation("error.withdraw"), 3000, Notification.Position.MIDDLE)
-                        .addThemeVariants(NotificationVariant.LUMO_ERROR);
-            }
-        });
-        dialog.open();
-    }
     // /F13/ Workshop duplizieren
     private void duplicateWorkshop(Workshop originalWorkshop) {
 

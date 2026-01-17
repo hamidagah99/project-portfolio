@@ -25,7 +25,7 @@ import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 import de.ateam.veranstaltungsmanagement.views.base.BaseView;
 import com.vaadin.flow.router.PageTitle;
-import de.ateam.veranstaltungsmanagement.views.workshop.TeilnehmerUebersichtView;
+import de.ateam.veranstaltungsmanagement.views.participant.ParticipantManagementView;
 import de.ateam.veranstaltungsmanagement.views.workshop.WorkshopFormatDialog;
 
 import java.time.format.DateTimeFormatter;
@@ -194,17 +194,13 @@ public class EventManagementView extends BaseView {
         Button timeSlotsBtn = new Button(new Icon(VaadinIcon.CALENDAR_CLOCK));
         timeSlotsBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_SMALL);
         timeSlotsBtn.setTooltipText("Termine verwalten");
-        timeSlotsBtn.addClickListener(e -> {
-            getUI().ifPresent(ui -> ui.navigate("event-timeslots/" + workshop.getUuid().toString()));
-        });
+        timeSlotsBtn.addClickListener(e -> getUI().ifPresent(ui -> ui.navigate(EventTimeSlotsView.class, workshop.getUuid().toString())));
 
         // Button für Teilnehmer verwalten
         Button participantsBtn = new Button(new Icon(VaadinIcon.USERS));
         participantsBtn.addThemeVariants(ButtonVariant.LUMO_SMALL);
         participantsBtn.setTooltipText("Teilnehmer verwalten");
-        participantsBtn.addClickListener(e -> {
-            getUI().ifPresent(ui -> ui.navigate(TeilnehmerUebersichtView.class));
-        });
+        participantsBtn.addClickListener(e -> getUI().ifPresent(ui -> ui.navigate(ParticipantManagementView.class)));
 
         // Button für Bearbeiten
         Button editButton = new Button(new Icon(VaadinIcon.EDIT));

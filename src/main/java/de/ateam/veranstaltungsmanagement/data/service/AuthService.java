@@ -10,6 +10,7 @@ import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
 import de.ateam.veranstaltungsmanagement.views.base.MainLayout;
 import de.ateam.veranstaltungsmanagement.views.base.Translatable;
 import de.ateam.veranstaltungsmanagement.views.certificate.CertificateManagementView;
+import de.ateam.veranstaltungsmanagement.views.event.EventTimeSlotsView;
 import de.ateam.veranstaltungsmanagement.views.landing.DashboardView;
 import de.ateam.veranstaltungsmanagement.views.participant.ParticipantManagementView;
 import de.ateam.veranstaltungsmanagement.views.user.ProfileView;
@@ -79,6 +80,7 @@ public class AuthService implements Translatable {
         userRepository.save(user);
     }
 
+    @SuppressWarnings("unchecked")
     private void createRoutes(User user) {
         getAuthorizedRoutes(user)
                 .forEach(route -> RouteConfiguration.forSessionScope().setRoute(route.path, route.view, MainLayout.class));    }
@@ -93,8 +95,9 @@ public class AuthService implements Translatable {
         if(user.isAdmin()) {
             routes.add(new AuthorizedRoute("workshop", getTranslation("verwalten"), WorkshopManagementView.class, true, VaadinIcon.COG));
             routes.add(new AuthorizedRoute("type", getTranslation("workshoptype.view.title"), WorkshopTypeManagementView.class, true, VaadinIcon.COGS));
-            routes.add(new AuthorizedRoute("event-management", "Event-Verwaltung", EventManagementView.class, true, VaadinIcon.CALENDAR_CLOCK));
-            routes.add(new AuthorizedRoute("certificate", getTranslation("certificate.view.menu.title"), CertificateManagementView.class, true, VaadinIcon.SCALE_UNBALANCE));
+            routes.add(new AuthorizedRoute("event", getTranslation("event.view.title"), EventManagementView.class, true, VaadinIcon.CALENDAR_CLOCK));
+            routes.add(new AuthorizedRoute("timeslot", getTranslation("timeslot.view.title"), EventTimeSlotsView.class, false, null));
+            routes.add(new AuthorizedRoute("certificate", getTranslation("certificate.view.title"), CertificateManagementView.class, true, VaadinIcon.SCALE_UNBALANCE));
             routes.add(new AuthorizedRoute("calender", getTranslation("view.calendar.title"), WorkshopCalenderView.class, true, VaadinIcon.CALENDAR_O));
             routes.add(new AuthorizedRoute("participant", getTranslation("participant.view.title"), ParticipantManagementView.class, true, VaadinIcon.USERS));
             routes.add(new AuthorizedRoute("user", getTranslation("user.view.title"), UserManagementView.class, true, VaadinIcon.USERS));

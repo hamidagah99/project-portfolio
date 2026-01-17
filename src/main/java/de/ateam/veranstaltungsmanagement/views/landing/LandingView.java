@@ -85,11 +85,11 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
         section.setWidthFull();
 
         Div grid = new Div();
+        grid.setMaxWidth("100%");
         grid.addClassName("workshop-grid");
         grid.getStyle().set("display", "grid");
         grid.getStyle().set("grid-template-columns", "repeat(auto-fit, minmax(300px, 1fr))");
         grid.getStyle().set("gap", "1rem");
-        grid.setWidthFull();
         List<Workshop> workshops = workshopService.findByStatusWithTimeSlots(WorkshopStatus.PUBLISHED);
 
         workshops.stream().limit(4).forEach(workshop -> grid.add(createWorkshopCard(workshop)));
@@ -189,7 +189,6 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
 
         Card card = new Card();
         card.addThemeVariants(CardVariant.LUMO_COVER_MEDIA, CardVariant.LUMO_ELEVATED);
-        card.setMaxHeight("500px");
 
         Image image;
         File imageFile = workshop.getImage();
