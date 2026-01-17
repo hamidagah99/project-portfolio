@@ -1,4 +1,4 @@
-package de.ateam.veranstaltungsmanagement.data.event;
+package de.ateam.veranstaltungsmanagement.views.event;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
@@ -195,7 +195,7 @@ public class EventManagementView extends BaseView {
         timeSlotsBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_SMALL);
         timeSlotsBtn.setTooltipText("Termine verwalten");
         timeSlotsBtn.addClickListener(e -> {
-            getUI().ifPresent(ui -> ui.navigate("workshop-timeslots/" + workshop.getUuid().toString()));
+            getUI().ifPresent(ui -> ui.navigate("event-timeslots/" + workshop.getUuid().toString()));
         });
 
         // Button für Teilnehmer verwalten
