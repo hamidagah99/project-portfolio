@@ -3,6 +3,7 @@ package de.ateam.veranstaltungsmanagement.data.service;
 import de.ateam.veranstaltungsmanagement.data.entity.Participant;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.enums.ParticipantStatus;
 import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
 import de.ateam.veranstaltungsmanagement.data.repository.ParticipantRepository;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
@@ -166,7 +167,7 @@ public class WorkshopService {
         return workshopRepository.getByUuidWithCertificates(workshopUuid);
     }
 
-    public int getCurrentParticipants(Workshop workshop) {
-        return workshopRepository.getByUuidWithParticipants(workshop.getUuid()).getParticipants().size();
+    public int getRegisteredParticipants(Workshop workshop) {
+        return workshopRepository.getByUuidWithParticipants(workshop.getUuid()).getParticipants().stream().filter(participant -> participant.getStatus() == ParticipantStatus.REGISTERED).toList().size();
     }
 }

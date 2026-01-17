@@ -1,9 +1,10 @@
 package de.ateam.veranstaltungsmanagement.data.enums;
 
 public enum ParticipantStatus {
+    WAITLIST("Auf der Warteliste"),
     REGISTERED("Registriert"),
     CANCELLED("Zurückgetreten"),
-    WAITLIST("Auf der Warteliste");
+    ABANDONED("Abgelehnt");
 
     private final String label;
 

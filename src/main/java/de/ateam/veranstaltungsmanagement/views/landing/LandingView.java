@@ -128,12 +128,12 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
     }
 
     private Component createParticipantBadge(Workshop workshop) {
-        int currentParticipants = workshopService.getCurrentParticipants(workshop);
+        int registeredParticipants = workshopService.getRegisteredParticipants(workshop);
 
         String text = "";
         switch (getStatus(workshop)) {
-            case NEEDED -> text = (workshop.getMinParticipants() - currentParticipants) + " " + getTranslation("landing.workshops.badge.needed");
-            case AVAILABLE -> text = (workshop.getMaxParticipants() - currentParticipants) + " " + getTranslation("landing.workshops.badge.available");
+            case NEEDED -> text = (workshop.getMinParticipants() - registeredParticipants) + " " + getTranslation("landing.workshops.badge.needed");
+            case AVAILABLE -> text = (workshop.getMaxParticipants() - registeredParticipants) + " " + getTranslation("landing.workshops.badge.available");
             case FULL -> text = getTranslation("landing.workshops.badge.full");
         }
         Span badge = new Span(text);
@@ -145,8 +145,8 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
 
         String detailText = "";
         switch (getStatus(workshop)) {
-            case NEEDED -> detailText = (workshop.getMinParticipants() - currentParticipants) + " " + getTranslation("landing.workshops.badge.needed.description");
-            case AVAILABLE -> detailText = (workshop.getMaxParticipants() - currentParticipants) + " " + getTranslation("landing.workshops.badge.available.description");
+            case NEEDED -> detailText = (workshop.getMinParticipants() - registeredParticipants) + " " + getTranslation("landing.workshops.badge.needed.description");
+            case AVAILABLE -> detailText = (workshop.getMaxParticipants() - registeredParticipants) + " " + getTranslation("landing.workshops.badge.available.description");
             case FULL -> detailText = getTranslation("landing.workshops.badge.full.description");
         }
         Tooltip.forComponent(badge).withText(detailText).setFocusDelay(0);
@@ -219,7 +219,7 @@ public class LandingView extends BaseView implements BeforeEnterObserver {
     }
 
     private WorkshopParticipantStatus getStatus(Workshop workshop) {
-        int currentParticipants = workshopService.getCurrentParticipants(workshop);
+        int currentParticipants = workshopService.getRegisteredParticipants(workshop);
 
         if (currentParticipants < workshop.getMinParticipants()) {
             return WorkshopParticipantStatus.NEEDED;

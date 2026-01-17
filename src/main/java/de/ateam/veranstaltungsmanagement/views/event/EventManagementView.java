@@ -18,6 +18,7 @@ import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import de.ateam.veranstaltungsmanagement.data.entity.Certificate;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.enums.ParticipantStatus;
 import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
 import de.ateam.veranstaltungsmanagement.data.service.CertificateService;
 import de.ateam.veranstaltungsmanagement.data.service.TrainerService;
@@ -136,14 +137,23 @@ public class EventManagementView extends BaseView {
                 .setHeader("Termine")
                 .setAutoWidth(true);
 
-        // Teilnehmer-Anzahl
+        // Registered Teilnehmer-Anzahl
         grid.addColumn(workshop -> {
                     Workshop ws = workshopService.getWorkshopWithParticipants(workshop.getUuid());
-                    int current = ws.getParticipants() != null ? ws.getParticipants().size() : 0;
+                    int current = ws.getParticipants() != null ? ws.getParticipants().stream().filter(participant -> participant.getStatus() == ParticipantStatus.REGISTERED).toList().size() : 0;
                     int max = workshop.getMaxParticipants();
                     return current + " / " + max;
                 })
-                .setHeader("Teilnehmer")
+                .setHeader("Registrierte")
+                .setAutoWidth(true);
+
+
+        // Wartelisten-Anzahl
+        grid.addColumn(workshop -> {
+                    Workshop ws = workshopService.getWorkshopWithParticipants(workshop.getUuid());
+                    return ws.getParticipants() != null ? ws.getParticipants().stream().filter(participant -> participant.getStatus() == ParticipantStatus.WAITLIST).toList().size() : 0;
+                })
+                .setHeader("Auf Warteliste")
                 .setAutoWidth(true);
 
         // Trainer
