@@ -68,6 +68,9 @@ public class WorkshopService {
             return null;
         }
 
+        // Get the fully loaded workshop
+        originalWorkshop = workshopRepository.getByUuidWithTrainersAndCertificates(originalWorkshop.getUuid());
+
         // 1. Create a brand-new Workshop instance
         Workshop newWorkshop = new Workshop();
 
