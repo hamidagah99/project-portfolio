@@ -6,10 +6,10 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
@@ -35,17 +35,18 @@ public class LoginView extends BaseView implements BeforeEnterObserver {
 
         this.authService = authService;
 
-        this.setSizeFull();
-        this.setJustifyContentMode(JustifyContentMode.CENTER);
-        this.setAlignItems(FlexComponent.Alignment.CENTER);
+        setSizeFull();
+        setJustifyContentMode(JustifyContentMode.CENTER);
+        setAlignItems(FlexComponent.Alignment.CENTER);
 
         Div box = new Div();
-        box.setText(getTranslation("login.title"));
         box.getStyle().set("padding", "20px");
         box.getStyle().set("background", "#f0f0f0");
         box.getStyle().set("border-radius", "8px");
+        box.getStyle().set("max-width", "calc(100% - 40px)");
 
-        this.add(box);
+        H2 header = new H2(getTranslation("login.title"));
+        box.add(header);
 
         TextField email = new TextField(getTranslation("login.field.email"));
         email.setRequired(true);
@@ -80,8 +81,10 @@ public class LoginView extends BaseView implements BeforeEnterObserver {
         submitButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         submitButton.getElement().setAttribute("autofocus", "true");
         submitButton.addClickShortcut(Key.ENTER);
+        submitButton.setWidthFull();
 
         Button switchToRegister = new Button("Register instead?", e -> UI.getCurrent().navigate(RegisterView.class));
+        switchToRegister.setWidthFull();
 
         Binder<User> binderReset = new Binder<>(User.class);
 
@@ -95,23 +98,19 @@ public class LoginView extends BaseView implements BeforeEnterObserver {
                 Notification.show(getTranslation("login.notification.reset"));
             }
         });
+        forgotPasswordButton.setWidthFull();
 
         FormLayout loginForm = new FormLayout();
         loginForm.addFormRow(email, password);
         loginForm.addFormRow(error);
-        loginForm.setColspan(error, 2);
-
-        HorizontalLayout footer = new HorizontalLayout(forgotPasswordButton, switchToRegister, submitButton);
-        footer.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
-        footer.setWidthFull();
-        footer.getStyle().set("padding-top", "10px");
-
-        loginForm.setColspan(footer, 2);
-        loginForm.add(footer);
+        loginForm.addFormRow(forgotPasswordButton, submitButton);
+        loginForm.addFormRow(switchToRegister);
 
         loginForm.setAutoResponsive(true);
 
         box.add(loginForm);
+
+        add(box);
 
         if (VaadinSession.getCurrent().getAttribute(User.class) != null) {
             LogoutConfirmDialog logoutConfirmDialog = new LogoutConfirmDialog(authService);

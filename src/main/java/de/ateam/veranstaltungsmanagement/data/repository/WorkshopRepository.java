@@ -17,6 +17,7 @@ public interface WorkshopRepository extends JpaRepository<Workshop, UUID> {
     List<Workshop> findAll();
 
     List<Workshop> findByStatus(WorkshopStatus status);
+
     @Query(value = "SELECT u.* FROM app_user u " +
             "JOIN workshop_participants wp ON u.uuid = wp.user_uuid " +
             "WHERE wp.workshop_uuid = :workshopId", nativeQuery = true)
@@ -39,6 +40,9 @@ public interface WorkshopRepository extends JpaRepository<Workshop, UUID> {
 
     @Query("SELECT w FROM Workshop w LEFT JOIN FETCH w.timeSlots")
     List<Workshop> findAllWithTimeSlots();
+
+    @Query("SELECT w FROM Workshop w LEFT JOIN FETCH w.timeSlots WHERE w.status = :status")
+    List<Workshop> findByStatusWithTimeSlots( @Param("status") WorkshopStatus status);
 
     @Query("SELECT w FROM Workshop w LEFT JOIN FETCH w.trainers t LEFT JOIN FETCH t.user LEFT JOIN FETCH w.certificates WHERE w.uuid = :uuid")
     Workshop getByUuidWithTrainersAndCertificates(@Param("uuid") UUID uuid);

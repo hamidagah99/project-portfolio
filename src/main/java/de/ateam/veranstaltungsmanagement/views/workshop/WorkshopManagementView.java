@@ -24,6 +24,7 @@ import de.ateam.veranstaltungsmanagement.data.service.TrainerService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopService;
 import de.ateam.veranstaltungsmanagement.data.service.WorkshopTypeService;
 import de.ateam.veranstaltungsmanagement.views.base.BaseView;
+import de.ateam.veranstaltungsmanagement.views.participant.ParticipantManagementView;
 
 import java.util.stream.Collectors;
 
@@ -148,6 +149,18 @@ public class WorkshopManagementView extends BaseView {
                 .setSortable(true);
 
 
+        //
+        grid.addComponentColumn(workshop -> {
+            Button manageParticipantsBtn = new Button(new Icon(VaadinIcon.USERS));
+            manageParticipantsBtn.addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_CONTRAST);
+            manageParticipantsBtn.setTooltipText("Teilnehmer verwalten");
+
+            // Navigation zur Teilnehmerübersicht
+            manageParticipantsBtn.addClickListener(e -> e.getSource().getUI().ifPresent(ui ->
+                    ui.navigate(ParticipantManagementView.class)
+            ));
+            return manageParticipantsBtn;
+        }).setHeader("Teilnehmer").setAutoWidth(true).setFlexGrow(0);
 
         // Implementierung für /F11/ und /F12/
         grid.addComponentColumn(workshop -> {

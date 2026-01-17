@@ -1,9 +1,12 @@
 package de.ateam.veranstaltungsmanagement.views.auth;
 
+import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.textfield.PasswordField;
@@ -58,10 +61,13 @@ public class ResetPasswordView extends BaseView implements BeforeEnterObserver {
         this.setAlignItems(FlexComponent.Alignment.CENTER);
 
         Div box = new Div();
-        box.setText(getTranslation("resetPassword.title"));
         box.getStyle().set("padding", "20px");
         box.getStyle().set("background", "#f0f0f0");
         box.getStyle().set("border-radius", "8px");
+        box.getStyle().set("max-width", "calc(100% - 40px)");
+
+        H2 header = new H2(getTranslation("resetPassword.title"));
+        box.add(header);
 
         this.add(box);
 
@@ -106,6 +112,10 @@ public class ResetPasswordView extends BaseView implements BeforeEnterObserver {
                 } catch (AuthService.AuthException ignored) {}
             }
         });
+        submitButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        submitButton.getElement().setAttribute("autofocus", "true");
+        submitButton.addClickShortcut(Key.ENTER);
+        submitButton.setWidthFull();
 
         FormLayout loginForm = new FormLayout();
         loginForm.addFormRow(password, confirmPassword);
