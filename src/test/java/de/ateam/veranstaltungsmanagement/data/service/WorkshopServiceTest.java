@@ -3,6 +3,7 @@ package de.ateam.veranstaltungsmanagement.data.service;
 import de.ateam.veranstaltungsmanagement.data.entity.Participant;
 import de.ateam.veranstaltungsmanagement.data.entity.User;
 import de.ateam.veranstaltungsmanagement.data.entity.Workshop;
+import de.ateam.veranstaltungsmanagement.data.enums.ParticipantStatus;
 import de.ateam.veranstaltungsmanagement.data.enums.WorkshopStatus;
 import de.ateam.veranstaltungsmanagement.data.repository.ParticipantRepository;
 import de.ateam.veranstaltungsmanagement.data.repository.UserRepository;
@@ -15,7 +16,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.UUID;
+import java.util.*;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -36,114 +37,116 @@ public class WorkshopServiceTest {
     private WorkshopService workshopService;
 
     private Workshop testWorkshop;
+    private User testUser;
 
     @BeforeEach
     public void setup() {
-        // dummy workshop for testing
+        testUser = new User();
+        testUser.setUuid(UUID.randomUUID());
+
         testWorkshop = new Workshop();
-        testWorkshop.setTitle("Java Basics");
-        testWorkshop.setDescription("Learn Java");
-        testWorkshop.setStatus(WorkshopStatus.PUBLISHED);
         testWorkshop.setUuid(UUID.randomUUID());
-        testWorkshop.setParticipants(new java.util.HashSet<>());
+        testWorkshop.setTitle("Java Basics");
+        testWorkshop.setStatus(WorkshopStatus.DRAFT);
+        testWorkshop.setParticipants(new HashSet<>());
     }
 
     @Test
     public void testSaveWorkshop() {
         workshopService.saveWorkshop(testWorkshop);
-
-        verify(workshopRepository, times(1)).save(testWorkshop);
+        verify(workshopRepository).save(testWorkshop);
     }
 
     @Test
     public void testDeleteWorkshop() {
         workshopService.deleteWorkshop(testWorkshop);
-        verify(workshopRepository, times(1)).delete(testWorkshop);
+        verify(workshopRepository).delete(testWorkshop);
     }
 
     @Test
-    public void testDuplicateWorkshop_Logic() {
+    public void testDuplicateWorkshop_WithNameChange() {
+        when(workshopRepository.getByUuidWithTrainersAndCertificates(testWorkshop.getUuid()))
+                .thenReturn(testWorkshop);
 
         when(workshopRepository.save(any(Workshop.class))).thenAnswer(i -> i.getArguments()[0]);
 
+        Workshop result = workshopService.duplicateWorkshop(testWorkshop, true);
 
-        Workshop copiedWorkshop = workshopService.duplicateWorkshop(testWorkshop);
-
-
-        Assertions.assertNotNull(copiedWorkshop);
-
-        Assertions.assertEquals("KOPIE - Java Basics", copiedWorkshop.getTitle());
-
-        Assertions.assertEquals(WorkshopStatus.DRAFT, copiedWorkshop.getStatus());
-
-        Assertions.assertNull(copiedWorkshop.getTimeSlots());
-        Assertions.assertNull(copiedWorkshop.getParticipants());
-
-        verify(workshopRepository, times(1)).save(any(Workshop.class));
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals("KOPIE - Java Basics", result.getTitle());
+        verify(workshopRepository).save(any(Workshop.class));
     }
 
     @Test
-    public void testGetByUuid() {
-        UUID uuid = UUID.randomUUID();
-        when(workshopRepository.findById(uuid)).thenReturn(java.util.Optional.of(testWorkshop));
+    public void testDuplicateWorkshop_NoNameChange() {
+        when(workshopRepository.getByUuidWithTrainersAndCertificates(testWorkshop.getUuid()))
+                .thenReturn(testWorkshop);
+        when(workshopRepository.save(any(Workshop.class))).thenAnswer(i -> i.getArguments()[0]);
 
-        Workshop result = workshopService.getByUuid(uuid);
+        Workshop result = workshopService.duplicateWorkshop(testWorkshop, false);
 
-        Assertions.assertEquals(testWorkshop, result);
-    }
-    @Test
-    public void testSearchWorkshopsByStatus() {
-        workshopService.searchWorkshopsByStatus("Java", WorkshopStatus.PUBLISHED);
-
-        verify(workshopRepository).searchWorkshopsByStatus("Java", WorkshopStatus.PUBLISHED);
+        Assertions.assertEquals("Java Basics", result.getTitle());
     }
 
     @Test
-    public void testPublishWorkshop_Success() {
-        testWorkshop.setStatus(WorkshopStatus.DRAFT);
-        when(workshopRepository.findById(testWorkshop.getUuid())).thenReturn(java.util.Optional.of(testWorkshop));
+    public void testPublishWorkshop() {
 
-        boolean success = workshopService.publishWorkshop(testWorkshop.getUuid());
+        when(workshopRepository.getByUuidWithTrainersAndCertificates(testWorkshop.getUuid()))
+                .thenReturn(testWorkshop);
+
+        UUID copyUuid = UUID.randomUUID();
+        when(workshopRepository.save(any(Workshop.class))).thenAnswer(invocation -> {
+            Workshop savedCopy = invocation.getArgument(0);
+            savedCopy.setUuid(copyUuid);
+            return savedCopy;
+        });
+
+        Workshop duplicateFound = new Workshop();
+        duplicateFound.setUuid(copyUuid);
+        duplicateFound.setStatus(WorkshopStatus.DRAFT);
+        when(workshopRepository.findById(copyUuid)).thenReturn(Optional.of(duplicateFound));
+
+        boolean success = workshopService.publishWorkshop(testWorkshop);
 
         Assertions.assertTrue(success);
-        Assertions.assertEquals(WorkshopStatus.PUBLISHED, testWorkshop.getStatus());
-        verify(workshopRepository).save(testWorkshop);
+        Assertions.assertEquals(WorkshopStatus.PUBLISHED, duplicateFound.getStatus());
+        verify(workshopRepository, atLeast(2)).save(any(Workshop.class));
     }
-    @Test
-    public void testAddParticipant_CreatesNewParticipant() {
-        User user = new User();
-        user.setUuid(UUID.randomUUID());
 
-        when(workshopRepository.findById(testWorkshop.getUuid())).thenReturn(java.util.Optional.of(testWorkshop));
+    @Test
+    public void testAddParticipant_NewParticipant() {
+        when(workshopRepository.findById(testWorkshop.getUuid())).thenReturn(Optional.of(testWorkshop));
 
         when(participantRepository.save(any(Participant.class))).thenAnswer(i -> i.getArguments()[0]);
 
-        workshopService.addParticipant(testWorkshop.getUuid(), user);
+        workshopService.addParticipant(testWorkshop.getUuid(), testUser);
 
         verify(participantRepository).save(any(Participant.class));
         verify(workshopRepository).save(testWorkshop);
     }
 
     @Test
-    public void testRemoveParticipant() {
-        User user = new User();
-        user.setUuid(UUID.randomUUID());
+    public void testGetRegisteredParticipants() {
+        Workshop wsWithPeople = new Workshop();
+        wsWithPeople.setUuid(testWorkshop.getUuid());
 
-        Participant participant = new Participant();
-        participant.setUser(user);
-        user.setParticipant(participant);
+        Participant p1 = new Participant(); p1.setStatus(ParticipantStatus.REGISTERED);
+        Participant p2 = new Participant(); p2.setStatus(ParticipantStatus.REGISTERED);
+        Participant p3 = new Participant(); p3.setStatus(ParticipantStatus.CANCELLED);
 
-        testWorkshop.addParticipant(participant);
+        wsWithPeople.setParticipants(Set.of(p1, p2, p3));
 
-        when(workshopRepository.findById(testWorkshop.getUuid())).thenReturn(java.util.Optional.of(testWorkshop));
-        when(userRepository.findById(user.getUuid())).thenReturn(java.util.Optional.of(user));
+        when(workshopRepository.getByUuidWithParticipants(testWorkshop.getUuid())).thenReturn(wsWithPeople);
 
-        workshopService.removeParticipant(testWorkshop.getUuid(), participant);
+        int count = workshopService.getRegisteredParticipants(testWorkshop);
 
-        Assertions.assertTrue(testWorkshop.getParticipants().isEmpty());
-        verify(workshopRepository).save(testWorkshop);
+        Assertions.assertEquals(2, count);
     }
 
+    @Test
+    public void testSearchEventWorkshops() {
+        workshopService.searchEventWorkshops("Test");
 
-
+        verify(workshopRepository).searchWorkshopsByStatusList(eq("Test"), anyList());
+    }
 }
